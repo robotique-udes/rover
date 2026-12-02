@@ -43,7 +43,7 @@ class QUtilityBarTop : public QWidget
   signals:
     void updateBatteryUI(int16_t _percent);
     void updateAntennaUI(bool connected_, float rssi_, float upSpeed_, float downSpeed_);
-    void updateGNSS(uint8_t fix_, float heading_, uint8_t satNbr_, float long_, float lat_);
+    void updateGNSS(uint8_t fix_, float heading_, uint8_t satNbr_, float long_, float lat_, float alt_);
     void updateTimer(int secondsBeforeTimeOut_);
 
     void batteryPubCount();
@@ -59,7 +59,7 @@ class QUtilityBarTop : public QWidget
   private slots:
     void onUpdateBatteryUI(int16_t _percent);
     void onUpdateAntennaUI(bool connected_, float rssi_, float upSpeed_, float downSpeed_);
-    void onUpdateGNSS(uint8_t fix_, float heading_, uint8_t satNbr_, float long_, float lat_);
+    void onUpdateGNSS(uint8_t fix_, float heading_, uint8_t satNbr_, float long_, float lat_, float alt_);
     void onUpdateTimer(int secondsBeforeTimeOut_);
 
     void onBatteryPubCount();
