@@ -138,7 +138,7 @@ void QUtilityBarTop::initGNSS(void)
             QOS_DEFAULT,
             [this](rover_msgs::msg::Gps msg_)
             {
-                emit this->updateGNSS(msg_.fix_quality, msg_.heading, msg_.satellite, msg_.longitude, msg_.latitude);
+                emit this->updateGNSS(msg_.fix_quality, msg_.heading, msg_.satellite, msg_.longitude, msg_.latitude, msg_.altitude);
             });
 
         _timer_GNSSPub = _node->create_wall_timer(std::chrono::milliseconds(DELAY_CHECK_GNSS_PUB_COUNT_MS),
@@ -258,18 +258,20 @@ void QUtilityBarTop::onUpdateAntennaUI(bool connected_, float rssi_, float upSpe
     _ui.RSSILabel->setIcon(icon);
 }
 
-void QUtilityBarTop::onUpdateGNSS(uint8_t fix_, float heading_, uint8_t satNbr_, float long_, float lat_)
+void QUtilityBarTop::onUpdateGNSS(uint8_t fix_, float heading_, uint8_t satNbr_, float long_, float lat_, float alt_)
 {
     _ui.HeadingLabel->setText(QString::number((heading_), 'f', 2) + " deg   ");
     _ui.satellitesNbrLabel->setText(QString::number(static_cast<int>(satNbr_)) + "   ");
     _ui.latitudeLabel->setText("Lat: " + QString::number(static_cast<float>(lat_), 'f', 6));
     _ui.longitudeLabel->setText("Long: " + QString::number(static_cast<float>(long_), 'f', 6));
+    _ui.altitudeLabel->setText("Alt: " + QString::number(static_cast<float>(alt_), 'f', 2));
 
     _ui.satellliteIcon_pb->setIcon(QIcon(":/icons/GNSSIcon.svg"));
     _ui.headingIcon_pb->setIcon(QIcon(":/icons/HeadingIcon.svg"));
 
     _ui.longitudeLabel->setStyleSheet("QLabel { color : white; }");
     _ui.latitudeLabel->setStyleSheet("QLabel { color : white; }");
+    _ui.altitudeLabel->setStyleSheet("QLabel { color : white; }");
 
     std::string fixQuality;
 
@@ -363,6 +365,7 @@ void QUtilityBarTop::onGNSSPubCount()
         _ui.headingIcon_pb->setIcon(iconHeading);
         _ui.longitudeLabel->setStyleSheet("QLabel { color : orange; }");
         _ui.latitudeLabel->setStyleSheet("QLabel { color : orange; }");
+        _ui.altitudeLabel->setStyleSheet("QLabel { color : orange; }");
     }
 }
 
@@ -392,6 +395,7 @@ void QUtilityBarTop::onGNSSTimeout()
         _ui.headingIcon_pb->setIcon(iconHeading);
         _ui.longitudeLabel->setStyleSheet("QLabel { color : orange; }");
         _ui.latitudeLabel->setStyleSheet("QLabel { color : orange; }");
+        _ui.altitudeLabel->setStyleSheet("QLabel { color : orange; }");
     }
 }
 
