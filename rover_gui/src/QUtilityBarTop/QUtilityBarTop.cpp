@@ -133,13 +133,17 @@ void QUtilityBarTop::initGNSS(void)
 {
     if (_node)
     {
-        _sub_GNSS = _node->create_subscription<rover_msgs::msg::Gps>(
-            TOPIC_GNSS,
-            QOS_DEFAULT,
-            [this](rover_msgs::msg::Gps msg_)
-            {
-                emit this->updateGNSS(msg_.fix_quality, msg_.heading, msg_.satellite, msg_.longitude, msg_.latitude, msg_.altitude);
-            });
+        _sub_GNSS = _node->create_subscription<rover_msgs::msg::Gps>(TOPIC_GNSS,
+                                                                     QOS_DEFAULT,
+                                                                     [this](rover_msgs::msg::Gps msg_)
+                                                                     {
+                                                                         emit this->updateGNSS(msg_.fix_quality,
+                                                                                               msg_.heading,
+                                                                                               msg_.satellite,
+                                                                                               msg_.longitude,
+                                                                                               msg_.latitude,
+                                                                                               msg_.altitude);
+                                                                     });
 
         _timer_GNSSPub = _node->create_wall_timer(std::chrono::milliseconds(DELAY_CHECK_GNSS_PUB_COUNT_MS),
                                                   [this](void)
