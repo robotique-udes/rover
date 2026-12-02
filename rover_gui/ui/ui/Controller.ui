@@ -16,11 +16,14 @@
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>50</y>
+     <x>60</x>
+     <y>40</y>
      <width>801</width>
      <height>1121</height>
     </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: transparent;</string>
    </property>
    <property name="text">
     <string/>
@@ -59,7 +62,7 @@
     <rect>
      <x>330</x>
      <y>30</y>
-     <width>181</width>
+     <width>591</width>
      <height>19</height>
     </rect>
    </property>
@@ -70,13 +73,17 @@
   <widget class="QControllerDrawing" name="drawingWidget" native="true">
    <property name="geometry">
     <rect>
-     <x>80</x>
+     <x>90</x>
      <y>130</y>
      <width>691</width>
      <height>451</height>
     </rect>
    </property>
   </widget>
+  <zorder>drawingWidget</zorder>
+  <zorder>comboBox</zorder>
+  <zorder>label_2</zorder>
+  <zorder>label</zorder>
  </widget>
  <customwidgets>
   <customwidget>

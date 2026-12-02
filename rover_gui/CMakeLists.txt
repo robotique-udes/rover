@@ -27,6 +27,7 @@ set(CMAKE_AUTOUIC ON)
 
 include_directories(
   src
+  src/QController
   ui/include
   ${rover_msgs_INCLUDE_DIRS}
   ${LIBSSH_INCLUDE_DIR}
@@ -94,6 +95,7 @@ add_executable(main_gui src/gui.cpp
                    src/QScience/QScience.cpp
 
                    src/QController/QController.cpp
+                   src/QController/QControllerDrawing.cpp
 
                    src/QBmsData/QBmsData.cpp
                    src/QBmsData/QCellWidget.cpp

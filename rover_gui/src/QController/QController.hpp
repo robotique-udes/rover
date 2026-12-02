@@ -8,7 +8,6 @@
 // QT
 #include "ui_Controller.h"
 #include <QtWidgets/QWidget>
-#include <vector>
 
 class QController : public QWidget
 {
@@ -21,9 +20,6 @@ class QController : public QWidget
     std::shared_ptr<rclcpp::Node> _node;
     Ui::Controller _ui;
     rclcpp::Subscription<rover_msgs::msg::Joy>::SharedPtr _joySub;
-
-  signals:
-    void joyInputReceived(const std::vector<float>& joyData);
 };
 
 #endif  // QCONTROLLER_HPP

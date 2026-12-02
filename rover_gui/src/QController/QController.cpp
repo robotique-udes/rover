@@ -1,6 +1,8 @@
 #include "QController.hpp"
 #include "QControllerDrawing.hpp"
+#include <QMetaObject>
 #include <QPixmap>
+#include <vector>
 #include "rover_lib2/helpers/constants.hpp"
 
 QController::QController(std::shared_ptr<rclcpp::Node> guiNode_, QWidget* parent_):
@@ -9,22 +11,31 @@ QController::QController(std::shared_ptr<rclcpp::Node> guiNode_, QWidget* parent
 {
     _ui.setupUi(this);
 
+    connect(_ui.drawingWidget, &QControllerDrawing::coordinatesClicked, _ui.label_2, &QLabel::setText);
+
     _joySub = _node->create_subscription<rover_msgs::msg::Joy>(
         "/base/joy/secondary_formatted",
         QOS_DEFAULT,
         [this](const rover_msgs::msg::Joy& msg)
         {
-            
-            // On extrait le tableau brut (fixed-size array) du message pour en faire un std::vector<float>
-            std::vector<float> joyData(msg.joy_data.begin(), msg.joy_data.end());
+            QMetaObject::invokeMethod(
+                this,
+                [this, joyData = std::vector<float>(msg.joy_data.begin(), msg.joy_data.end())]()
+                {
+                    if (joyData.size() < rover_msgs::msg::Joy::MAX)
+                    {
+                        return;
+                    }
 
-            // On émet le signal Qt. C'est le pont sécurisé vers le thread principal de l'interface graphique.
-            emit joyInputReceived(joyData);
-            
+                    _ui.drawingWidget->setJoyData(joyData);
+                },
+                Qt::QueuedConnection);
         });
 
     connect(_ui.comboBox, qOverload<int>(&QComboBox::currentIndexChanged), this, [this](int index_)
     {
+        _ui.drawingWidget->setActiveController(index_);
+
         QString iconPath;
         switch (index_)
         {
@@ -42,25 +53,4 @@ QController::QController(std::shared_ptr<rclcpp::Node> guiNode_, QWidget* parent
 
         _ui.label->setPixmap(QPixmap(iconPath));
     });
-
-    // 4. RÉCEPTION ET TRAITEMENT DES DONNÉES DE LA MANETTE DANS L'UI
-    // Grâce à Qt::QueuedConnection, ce code s'exécute proprement dans le thread principal de Qt
-    connect(this, &QController::joyInputReceived, this,
-    [this](const std::vector<float>& joyData)
-    {
-        // Vérification de la taille du tableau
-        if (joyData.size() < rover_msgs::msg::Joy::MAX)
-        {
-            return;
-        }
-
-        // On transmet tout le tableau de 21 éléments au widget de dessin personnalisé
-        // (Assurez-vous d'avoir un widget nommé 'drawingWidget' promu dans votre UI)
-        _ui.drawingWidget->setJoyData(joyData);
-
-        // On demande à Qt de redessiner le widget graphique instantanément
-        _ui.drawingWidget->update();
-
-    },
-    Qt::QueuedConnection);
 }
