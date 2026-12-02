@@ -1,0 +1,24 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+ 
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+ 
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+ 
+diff_drive_controller:
+  ros__parameters:
+    left_wheel_names: ["left_front_wheel_joint", "left_rear_wheel_joint"]
+    right_wheel_names: ["right_front_wheel_joint", "right_rear_wheel_joint"]
+ 
+    wheel_separation: 0.40     # left to right (m); tune for skid-steer slip
+    wheel_radius: 0.05         # m
+ 
+    base_frame_id: base_link
+    odom_frame_id: odom
+    enable_odom_tf: true       # set false when an EKF publishes odom -> base_link
+    publish_rate: 50.0
+    cmd_vel_timeout: 0.5
+    open_loop: false

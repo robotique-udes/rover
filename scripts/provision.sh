@@ -15,6 +15,8 @@ sudo apt -y install ros-jazzy-desktop
 sudo apt -y install ros-jazzy-ros-base
 sudo apt -y install ros-dev-tools
 sudo apt -y install ros-jazzy-joy
+sudo apt -y install ros-jazzy-ros2-control
+sudo apt -y install ros-jazzy-ros2-controllers
 sudo apt -y install ros-jazzy-ament-clang-tidy
 sudo apt -y install can-utils
 sudo apt -y install qt6-base-dev
