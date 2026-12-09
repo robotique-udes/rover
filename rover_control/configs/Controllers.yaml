@@ -18,7 +18,7 @@ diff_drive_controller:
  
     base_frame_id: base_link
     odom_frame_id: odom
-    enable_odom_tf: true       # set false when an EKF publishes odom -> base_link
+    enable_odom_tf: false       # set false when an EKF publishes odom -> base_link
     publish_rate: 50.0
     cmd_vel_timeout: 0.5
     open_loop: false
