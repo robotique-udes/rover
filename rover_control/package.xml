@@ -8,6 +8,12 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
+  <depend>hardware_interface</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>rover_msgs</depend>
+
   <exec_depend>ros2_control</exec_depend>
   <exec_depend>ros2_controllers</exec_depend>
   <exec_depend>controller_manager</exec_depend>
@@ -16,7 +22,8 @@
   <exec_depend>diff_drive_controller</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
-
+  <exec_depend>rover_description</exec_depend>
+  
   <export>
     <build_type>ament_cmake</build_type>
   </export>
