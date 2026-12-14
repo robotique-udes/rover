@@ -31,14 +31,18 @@ namespace CameraManager
 
     void ManagerNode::CB_publishFilteredPtzCmd()
     {
+        rover_msgs::msg::CameraControlList controlList;
+
         for (size_t i = 0; i < std::to_underlying(Constants::CameraInfo::eCamNames::eLast); i++)
         {
             std::optional<rover_msgs::msg::CameraControl> cmd = _arbitration.getValidPTZcmdMsg(i);
             if (cmd.has_value())
             {
-                _publisher_filteredPTZCmd->publish(*cmd);
+                controlList.controls.push_back(*cmd);
             }
         }
+
+        _publisher_filteredPTZCmd->publish(controlList);
     }
 
     void ManagerNode::CB_publishFilteredZPtzConfig()
@@ -75,6 +79,8 @@ namespace CameraManager
 
     void ManagerNode::CB_publishFilteredPowerCmd()
     {
+        rover_msgs::msg::CameraControlList controlList;
+
         for (size_t idCam = 0; idCam < std::to_underlying(Constants::CameraInfo::eCamNames::eLast); ++idCam)
         {
             bool power_on = false;
@@ -88,8 +94,10 @@ namespace CameraManager
             rover_msgs::msg::CameraControl nextMsg;
             nextMsg.id_cam = idCam;
             nextMsg.power_on = power_on;
-            _publisher_filteredPowerCmd->publish(nextMsg);
+            controlList.controls.push_back(nextMsg);
         }
+
+        _publisher_filteredPowerCmd->publish(controlList);
     }
 
     void ManagerNode::initSubs()
@@ -138,7 +146,8 @@ namespace CameraManager
 
     void ManagerNode::initPubs()
     {
-        _publisher_filteredPTZCmd = this->create_publisher<rover_msgs::msg::CameraControl>(TOPIC_PTZ_COMMAND_MANAGER, QOS_CAMERA);
+        _publisher_filteredPTZCmd
+            = this->create_publisher<rover_msgs::msg::CameraControlList>(TOPIC_PTZ_COMMAND_MANAGER, QOS_CAMERA);
 
         _timer_filtredPTZCmdPub = this->create_wall_timer(
             std::chrono::milliseconds(static_cast<size_t>(1000 / Constants::CameraInfo::SEND_COMMAND_PTZ_FREQUENCY)),
@@ -158,7 +167,7 @@ namespace CameraManager
             });
 
         _publisher_filteredPowerCmd
-            = this->create_publisher<rover_msgs::msg::CameraControl>(TOPIC_POWER_COMMAND_MANAGER, QOS_CAMERA);
+            = this->create_publisher<rover_msgs::msg::CameraControlList>(TOPIC_POWER_COMMAND_MANAGER, QOS_CAMERA);
 
         _timer_filtredPowerCmdPub = this->create_wall_timer(
             std::chrono::milliseconds(static_cast<size_t>(1000.F / Constants::CameraInfo::SEND_COMMAND_POWER_FREQUENCY)),

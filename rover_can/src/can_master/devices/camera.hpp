@@ -10,6 +10,7 @@
 #include <rover_can2/msgs/PTZ_config.hpp>
 #include <rover_can2/msgs/PTZ_status.hpp>
 #include <rover_msgs/msg/camera_control.hpp>
+#include <rover_msgs/msg/camera_control_list.hpp>
 #include <rover_msgs/msg/camera_config.hpp>
 
 class Camera : public RoverCan2::Device<RoverCan2::Publisher<RoverCan2::Msgs::PowerCmd, 1>,
@@ -44,8 +45,8 @@ class Camera : public RoverCan2::Device<RoverCan2::Publisher<RoverCan2::Msgs::Po
     void CB_CAN_powerStatus(const RoverCan2::Msgs::PowerStatus& canMsg_);
     void CB_CAN_ptzStatus(const RoverCan2::Msgs::PtzStatus& canMsg_);
 
-    void CB_ROS_powerCmd(const rover_msgs::msg::CameraControl& rosMsg_);
-    void CB_ROS_ptzCmd(const rover_msgs::msg::CameraControl& rosMsg_);
+    void CB_ROS_powerCmd(const rover_msgs::msg::CameraControlList& rosMsg_);
+    void CB_ROS_ptzCmd(const rover_msgs::msg::CameraControlList& rosMsg_);
     void CB_ROS_ptzConfig(const rover_msgs::msg::CameraConfig& rosMsg_);
 
     void CB_sendCanPowerCmd(void);
@@ -61,8 +62,8 @@ class Camera : public RoverCan2::Device<RoverCan2::Publisher<RoverCan2::Msgs::Po
     rclcpp::Publisher<rover_msgs::msg::CameraControl>::SharedPtr _pub_powerStatus;
     rclcpp::Publisher<rover_msgs::msg::CameraControl>::SharedPtr _pub_ptzStatus;
 
-    rclcpp::Subscription<rover_msgs::msg::CameraControl>::SharedPtr _sub_powerCmd;
-    rclcpp::Subscription<rover_msgs::msg::CameraControl>::SharedPtr _sub_ptzCmd;
+    rclcpp::Subscription<rover_msgs::msg::CameraControlList>::SharedPtr _sub_powerCmd;
+    rclcpp::Subscription<rover_msgs::msg::CameraControlList>::SharedPtr _sub_ptzCmd;
     rclcpp::Subscription<rover_msgs::msg::CameraConfig>::SharedPtr _sub_ptzConfig;
 
     rclcpp::TimerBase::SharedPtr _timerCanSendPowerCmd;

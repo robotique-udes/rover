@@ -5,6 +5,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include "rover_lib2/helpers/constants.hpp"
 #include "rover_msgs/msg/camera_control.hpp"
+#include "rover_msgs/msg/camera_control_list.hpp"
 #include "rover_msgs/msg/camera_config.hpp"
 #include "rover_msgs/msg/topic_with_priority.hpp"
 #include "rover_msgs/srv/camera_ir.hpp"
@@ -57,9 +58,9 @@ namespace CameraManager
                    std::to_underlying(Constants::CameraInfo::eCamNames::eLast)>
             _lastPowerMsg;
 
-        rclcpp::Publisher<rover_msgs::msg::CameraControl>::SharedPtr _publisher_filteredPTZCmd;
+        rclcpp::Publisher<rover_msgs::msg::CameraControlList>::SharedPtr _publisher_filteredPTZCmd;
         rclcpp::Publisher<rover_msgs::msg::CameraConfig>::SharedPtr _publisher_filteredPTZConfig;
-        rclcpp::Publisher<rover_msgs::msg::CameraControl>::SharedPtr _publisher_filteredPowerCmd;
+        rclcpp::Publisher<rover_msgs::msg::CameraControlList>::SharedPtr _publisher_filteredPowerCmd;
 
         rclcpp::Publisher<rover_msgs::msg::TopicWithPriority>::SharedPtr _publisher_topicWithPriority;
 
