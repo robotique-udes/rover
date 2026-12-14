@@ -47,14 +47,18 @@ namespace CameraManager
 
     void ManagerNode::CB_publishFilteredZPtzConfig()
     {
+        rover_msgs::msg::CameraConfigList configList;
+
         for (size_t idCam = 0; idCam < std::to_underlying(Constants::CameraInfo::eCamNames::eLast); idCam++)
         {
             std::optional<rover_msgs::msg::CameraConfig> config = _arbitration.getValidPTZConfig(idCam);
             if (config.has_value())
             {
-                _publisher_filteredPTZConfig->publish(*config);
+                configList.configs.push_back(*config);
             }
         }
+
+        _publisher_filteredPTZConfig->publish(configList);
     }
 
     void ManagerNode::CB_storePowerCmd(rover_msgs::msg::CameraControl msg_, size_t topicIndex_)
@@ -157,7 +161,7 @@ namespace CameraManager
             });
 
         _publisher_filteredPTZConfig
-            = this->create_publisher<rover_msgs::msg::CameraConfig>(TOPIC_PTZ_CONFIG_MANAGER, QOS_CAMERA);
+            = this->create_publisher<rover_msgs::msg::CameraConfigList>(TOPIC_PTZ_CONFIG_MANAGER, QOS_CAMERA);
 
         _timer_filtredPTZConfigPub = this->create_wall_timer(
             std::chrono::milliseconds(static_cast<size_t>(1000.F / Constants::CameraInfo::SEND_CONFIG_PTZ_FREQUENCY)),

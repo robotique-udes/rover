@@ -46,6 +46,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/CameraControl.msg"
   "msg/CameraControlList.msg"
   "msg/CameraConfig.msg"
+  "msg/CameraConfigList.msg"
   "msg/CanDeviceStatus.msg"  
   "msg/Compass.msg"
   "msg/DDBControl.msg"
