@@ -25,7 +25,7 @@ class CameraTestPub : public rclcpp::Node
   private:
     void CB_receivePTZcmd(rover_msgs::msg::CameraControlList PTZcmd_)
     {
-        for (auto& cameraControl : PTZcmd_.controls)
+        for (rover_msgs::msg::CameraControl& cameraControl : PTZcmd_.controls)
         {
             size_t id = cameraControl.id_cam;
             if (id != SIMULATED_CAM_ID)
