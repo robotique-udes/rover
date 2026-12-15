@@ -2,7 +2,10 @@
     "url": "https://robotiqueudes.onshape.com/documents/c7a0c079c1b633917d43b890/w/b8298816d9153c5f5a1d7df4/e/2bb50fec802102bf68f9e1c9",
     "output_format": "urdf",
     "output_filename": "rover",
+    "assets_directory": "assets",
+    "configuration": "Configuration=Default",
     "robot_name": "rover",
+    "include_configuration_suffix": false,
     "post_import_commands" : [
         "echo 'Import done'"]
 }
