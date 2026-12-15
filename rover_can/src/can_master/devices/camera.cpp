@@ -117,7 +117,7 @@ void Camera::CB_CAN_ptzStatus(const RoverCan2::Msgs::PtzStatus& canMsg_)
 
 void Camera::CB_ROS_powerCmd(const rover_msgs::msg::CameraControlList& rosMsg_)
 {
-    for (auto& cameraControl : rosMsg_.controls)
+    for (const rover_msgs::msg::CameraControl& cameraControl : rosMsg_.controls)
     {
         if (cameraControl.id_cam != _idCamCameraControlMsg)
         {
@@ -141,7 +141,7 @@ void Camera::CB_ROS_powerCmd(const rover_msgs::msg::CameraControlList& rosMsg_)
 
 void Camera::CB_ROS_ptzCmd(const rover_msgs::msg::CameraControlList& rosMsg_)
 {
-    for (auto& cameraControl : rosMsg_.controls)
+    for (const rover_msgs::msg::CameraControl& cameraControl : rosMsg_.controls)
     {
         if (cameraControl.id_cam != _idCamCameraControlMsg)
         {
@@ -166,7 +166,7 @@ void Camera::CB_ROS_ptzCmd(const rover_msgs::msg::CameraControlList& rosMsg_)
 
 void Camera::CB_ROS_ptzConfig(const rover_msgs::msg::CameraConfigList& rosMsg_)
 {
-    for (auto& cameraConfig : rosMsg_.configs)
+    for (const rover_msgs::msg::CameraConfig& cameraConfig : rosMsg_.configs)
     {
         if (cameraConfig.id_cam != _idCamCameraControlMsg)
         {

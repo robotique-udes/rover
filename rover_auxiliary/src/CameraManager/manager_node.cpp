@@ -108,7 +108,7 @@ namespace CameraManager
     {
         size_t topicIndex = 0;  // == priority
 
-        for (auto& subscriber : _sub_PTZCmd)
+        for (std::shared_ptr<rclcpp::Subscription<rover_msgs::msg::CameraControl>>& subscriber : _sub_PTZCmd)
         {
             subscriber = this->create_subscription<rover_msgs::msg::CameraControl>(
                 Arbitration::PTZ_CMD_TOPIC[topicIndex],
@@ -122,7 +122,7 @@ namespace CameraManager
 
         topicIndex = 0;
 
-        for (auto& subscriber : _sub_PTZConfig)
+        for (std::shared_ptr<rclcpp::Subscription<rover_msgs::msg::CameraConfig>>& subscriber : _sub_PTZConfig)
         {
             subscriber = this->create_subscription<rover_msgs::msg::CameraConfig>(
                 Arbitration::PTZ_CONFIG_TOPIC[topicIndex],
@@ -135,7 +135,7 @@ namespace CameraManager
         }
 
         topicIndex = 0;
-        for (auto& subscriber : _sub_powerCmd)
+        for (std::shared_ptr<rclcpp::Subscription<rover_msgs::msg::CameraControl>>& subscriber : _sub_powerCmd)
         {
             subscriber = this->create_subscription<rover_msgs::msg::CameraControl>(
                 Arbitration::POWER_CMD_TOPIC[topicIndex],
