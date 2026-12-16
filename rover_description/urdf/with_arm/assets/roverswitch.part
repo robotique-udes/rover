@@ -1,0 +1,14 @@
+{
+    "configuration": "default",
+    "documentId": "982fdad82779e835b41d983c",
+    "documentMicroversion": "ca17bf17b0fd97f9be0813a8",
+    "documentVersion": "425dd1f8b4cb712b47345963",
+    "elementId": "1878382d7a49812631848728",
+    "fullConfiguration": "default",
+    "id": "M/6+nXLiU0FtXuN+8",
+    "isStandardContent": false,
+    "name": "roverSwitch <1>",
+    "partId": "KFX4",
+    "suppressed": false,
+    "type": "Part"
+}

@@ -1,0 +1,14 @@
+{
+    "configuration": "_Largeur=0.0254+meter",
+    "documentId": "a3364e098555b3e37a4ea895",
+    "documentMicroversion": "baeeaa4414f9c7b94ed6d7f8",
+    "documentVersion": "8a1d2bcd280740d58ba6e6b7",
+    "elementId": "8f7b1946f81750a9f7155675",
+    "fullConfiguration": "_Largeur=0.0254+meter",
+    "id": "MLv0bVhQURnSpiDe9",
+    "isStandardContent": false,
+    "name": "R2-FRM-PLW-005 <1>",
+    "partId": "R5QD",
+    "suppressed": false,
+    "type": "Part"
+}

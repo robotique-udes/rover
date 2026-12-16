@@ -1,0 +1,14 @@
+{
+    "configuration": "default",
+    "documentId": "a3364e098555b3e37a4ea895",
+    "documentMicroversion": "a5e9618191e954e604b404c4",
+    "documentVersion": "c54e39428c09399f3a4f5e3b",
+    "elementId": "b6076e060268a7fe5cbff788",
+    "fullConfiguration": "default",
+    "id": "MR1fg4hrVu1k4DKu5",
+    "isStandardContent": false,
+    "name": "tensionneur <1>",
+    "partId": "R5FD",
+    "suppressed": false,
+    "type": "Part"
+}
