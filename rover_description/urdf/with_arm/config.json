@@ -6,6 +6,14 @@
     "configuration": {
         "Configuration": "With arm"},
     "robot_name": "rover",
+    "rename_dofs": {
+        "rockers_v3_single_rocker_assembly_rocker_arm_assembly_wheel_1_1": "wheel_left_front",
+        "rockers_v3_single_rocker_assembly_rocker_arm_assembly_wheel_1_2": "wheel_left_back",
+        "rockers_v3_single_rocker_assembly_rocker_arm_assembly_wheel_2_1": "wheel_right_back",
+        "rockers_v3_single_rocker_assembly_rocker_arm_assembly_wheel_2_2": "wheel_right_front",
+        "rockers_v3_rocker_left": "rocker_left",
+        "rockers_v3_rocker_right": "rocker_right"
+    },
     "include_configuration_suffix": false,
     "post_import_commands" : [
         "echo 'Import done'"]
