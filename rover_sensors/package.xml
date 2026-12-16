@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
 <package format="3">
-  <name>rover_autonomous</name>
+  <name>rover_sensors</name>
   <version>0.0.1</version>
-  <description>Rover autonomous package</description>
+  <description>Rover sensors package (lidar, cameras, TF)</description>
   <maintainer email="lafc6481@usherbrooke.ca">Charles-Eloi Lafond</maintainer>
   <license>MIT</license>
 
