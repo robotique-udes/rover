@@ -9,8 +9,6 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-cmake_policy(SET CMP0079 NEW)
-
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rover_msgs REQUIRED)
@@ -30,7 +28,6 @@ include_directories(
   ${rover_msgs_INCLUDE_DIRS}
   ${GSTREAMER_INCLUDE_DIRS}
   ${Python3_INCLUDE_DIRS}
-  ${CMAKE_CURRENT_SOURCE_DIR}/rover_shared_libs/
 )
 
 set(CMAKE_AUTOUIC_SEARCH_PATHS
@@ -41,11 +38,6 @@ link_directories(${GSTREAMER_LIBRARY_DIRS})
 
 add_executable(main_gui
                    src/gui.cpp
-                   src/MainWindow.cpp
-                   src/SecondaryWindow.cpp
-                   src/QLogManager.cpp
-                   src/QScreenInhibitor.cpp
-
                    src/MainWindow.cpp
                    src/SecondaryWindow.cpp
                    src/QLogManager.cpp

@@ -9,8 +9,6 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-cmake_policy(SET CMP0079 NEW)
-
 find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 find_package(rclpy REQUIRED)
@@ -20,6 +18,12 @@ find_package(rover_msgs REQUIRED)
 add_subdirectory(
   ${CMAKE_CURRENT_SOURCE_DIR}/../deps/rover_lib
   ${CMAKE_CURRENT_BINARY_DIR}/rover_lib_build
+)
+
+install(PROGRAMS
+  scripts/arm_sim.py
+  scripts/arm_viz.py
+  DESTINATION lib/${PROJECT_NAME}
 )
 
 add_executable(gps_test src/gps_test_pub.cpp)

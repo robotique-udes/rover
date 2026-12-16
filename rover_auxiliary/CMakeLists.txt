@@ -9,8 +9,6 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-cmake_policy(SET CMP0079 NEW)
-
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rover_msgs REQUIRED)
@@ -62,7 +60,6 @@ ament_target_dependencies(ddb_control
                           rcl_interfaces)
 
 ament_target_dependencies(camera_manager rclcpp rover_msgs rcl_interfaces)
-target_link_libraries(camera_manager rover_shared_libs ${OpenCV_LIBS})
 
 ament_target_dependencies(bms_info
                           rclcpp

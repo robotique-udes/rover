@@ -9,8 +9,6 @@ if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
 
-cmake_policy(SET CMP0079 NEW)
-
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
@@ -24,18 +22,16 @@ add_subdirectory(
   ${CMAKE_CURRENT_BINARY_DIR}/rover_lib_build
 )
 
-include_directories(
-  include
-  ${Eigen3_INCLUDE_DURS}
-  )
 
 add_executable(teleop src/teleop.cpp)
+
+target_include_directories(teleop PRIVATE include)
 
 ament_target_dependencies(teleop
                           rclcpp
                           std_msgs
-                          rover_msgs
-                          Eigen3)
+                          rover_msgs)
+
 target_link_libraries(teleop
   Eigen3::Eigen
   rover_shared_libs
