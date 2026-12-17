@@ -25,26 +25,26 @@ void Camera::rosElementInit()
     _pub_ptzStatus
         = this->getAttachedNode()->create_publisher<rover_msgs::msg::CameraControl>(TOPIC_CAMERA_PTZ_STATUS, QOS_CAMERA);
 
-    _sub_powerCmd = this->getAttachedNode()->create_subscription<rover_msgs::msg::CameraControl>(
+    _sub_powerCmd = this->getAttachedNode()->create_subscription<rover_msgs::msg::CameraControlList>(
         TOPIC_CAMERA_POWER_COMMAND,
         QOS_CAMERA,
-        [this](const rover_msgs::msg::CameraControl& rosMsg_)
+        [this](const rover_msgs::msg::CameraControlList& rosMsg_)
         {
             this->CB_ROS_powerCmd(rosMsg_);
         });
 
-    _sub_ptzCmd = this->getAttachedNode()->create_subscription<rover_msgs::msg::CameraControl>(
+    _sub_ptzCmd = this->getAttachedNode()->create_subscription<rover_msgs::msg::CameraControlList>(
         TOPIC_CAMERA_PTZ_COMMAND_MANAGER,
         QOS_CAMERA,
-        [this](const rover_msgs::msg::CameraControl& rosMsg_)
+        [this](const rover_msgs::msg::CameraControlList& rosMsg_)
         {
             this->CB_ROS_ptzCmd(rosMsg_);
         });
 
-    _sub_ptzConfig = this->getAttachedNode()->create_subscription<rover_msgs::msg::CameraConfig>(
+    _sub_ptzConfig = this->getAttachedNode()->create_subscription<rover_msgs::msg::CameraConfigList>(
         TOPIC_CAMERA_PTZ_CONFIG_MANAGER,
         QOS_CAMERA,
-        [this](const rover_msgs::msg::CameraConfig& rosMsg_)
+        [this](const rover_msgs::msg::CameraConfigList& rosMsg_)
         {
             this->CB_ROS_ptzConfig(rosMsg_);
         });
@@ -115,73 +115,82 @@ void Camera::CB_CAN_ptzStatus(const RoverCan2::Msgs::PtzStatus& canMsg_)
     _pub_ptzStatus->publish(rosMsg);
 }
 
-void Camera::CB_ROS_powerCmd(const rover_msgs::msg::CameraControl& rosMsg_)
+void Camera::CB_ROS_powerCmd(const rover_msgs::msg::CameraControlList& rosMsg_)
 {
-    if (rosMsg_.id_cam != _idCamCameraControlMsg)
+    for (const rover_msgs::msg::CameraControl& cameraControl : rosMsg_.controls)
     {
-        // Not concerned
-        return;
-    }
+        if (cameraControl.id_cam != _idCamCameraControlMsg)
+        {
+            // Not concerned
+            continue;
+        }
 
-    _nextPowerCanMsg.data().onState = rosMsg_.power_on;
+        _nextPowerCanMsg.data().onState = cameraControl.power_on;
 
-    if (!_timerCanSendPowerCmd && this->getAttachedNode())
-    {
-        _timerCanSendPowerCmd = this->getAttachedNode()->create_wall_timer(
-            std::chrono::milliseconds(static_cast<size_t>(1000 / CAMERA_POWER_STATUS_PUB_FREQ)),
-            [this](void)
-            {
-                this->CB_sendCanPowerCmd();
-            });
+        if (!_timerCanSendPowerCmd && this->getAttachedNode())
+        {
+            _timerCanSendPowerCmd = this->getAttachedNode()->create_wall_timer(
+                std::chrono::milliseconds(static_cast<size_t>(1000 / CAMERA_POWER_STATUS_PUB_FREQ)),
+                [this](void)
+                {
+                    this->CB_sendCanPowerCmd();
+                });
+        }
     }
 }
 
-void Camera::CB_ROS_ptzCmd(const rover_msgs::msg::CameraControl& rosMsg_)
+void Camera::CB_ROS_ptzCmd(const rover_msgs::msg::CameraControlList& rosMsg_)
 {
-    if (rosMsg_.id_cam != _idCamCameraControlMsg)
+    for (const rover_msgs::msg::CameraControl& cameraControl : rosMsg_.controls)
     {
-        // Not concerned
-        return;
-    }
+        if (cameraControl.id_cam != _idCamCameraControlMsg)
+        {
+            // Not concerned
+            continue;
+        }
 
-    _nextPtzCmd.data().pan = rosMsg_.yaw;
-    _nextPtzCmd.data().tilt = rosMsg_.pitch;
+        _nextPtzCmd.data().pan = cameraControl.yaw;
+        _nextPtzCmd.data().tilt = cameraControl.pitch;
 
-    if (!_timerCanSendPtzCmd && this->getAttachedNode())
-    {
-        _timerCanSendPtzCmd = this->getAttachedNode()->create_wall_timer(
-            std::chrono::milliseconds(static_cast<size_t>(1000 / CAMERA_PTZ_CMD_PUB_FREQ)),
-            [this](void)
-            {
-                this->CB_sendCanPtzCmd();
-            });
+        if (!_timerCanSendPtzCmd && this->getAttachedNode())
+        {
+            _timerCanSendPtzCmd = this->getAttachedNode()->create_wall_timer(
+                std::chrono::milliseconds(static_cast<size_t>(1000 / CAMERA_PTZ_CMD_PUB_FREQ)),
+                [this](void)
+                {
+                    this->CB_sendCanPtzCmd();
+                });
+        }
     }
 }
 
-void Camera::CB_ROS_ptzConfig(const rover_msgs::msg::CameraConfig& rosMsg_)
+void Camera::CB_ROS_ptzConfig(const rover_msgs::msg::CameraConfigList& rosMsg_)
 {
-    if (rosMsg_.id_cam != _idCamCameraControlMsg)
+    for (const rover_msgs::msg::CameraConfig& cameraConfig : rosMsg_.configs)
     {
-        // Not concerned
-        return;
-    }
+        if (cameraConfig.id_cam != _idCamCameraControlMsg)
+        {
+            // Not concerned
+            continue;
+        }
 
-    _nextPtzConfig.data().panMaxPosition = rosMsg_.pan_max_position;
-    _nextPtzConfig.data().panMinPosition = rosMsg_.pan_min_position;
-    _nextPtzConfig.data().panMaxSpeed = rosMsg_.pan_max_speed;
+        _nextPtzConfig.data().panMaxPosition = cameraConfig.pan_max_position;
+        _nextPtzConfig.data().panMinPosition = cameraConfig.pan_min_position;
+        _nextPtzConfig.data().panMaxSpeed = cameraConfig.pan_max_speed;
 
-    _nextPtzConfig.data().tiltMaxPosition = rosMsg_.tilt_max_position;
-    _nextPtzConfig.data().tiltMinPosition = rosMsg_.tilt_min_position;
-    _nextPtzConfig.data().tiltMaxSpeed = rosMsg_.tilt_max_speed;
+        _nextPtzConfig.data().tiltMaxPosition = cameraConfig.tilt_max_position;
+        _nextPtzConfig.data().tiltMinPosition = cameraConfig.tilt_min_position;
+        _nextPtzConfig.data().tiltMaxSpeed = cameraConfig.tilt_max_speed;
 
-    if (!_timerCanSendPtzConfig && this->getAttachedNode())
-    {
-        _timerCanSendPtzConfig = this->getAttachedNode()->create_wall_timer(
-            std::chrono::milliseconds(static_cast<size_t>(1000 / CAMERA_PTZ_CONFIG_PUB_FREQ)),
-            [this](void)
-            {
-                this->CB_sendCanPtzConfig();
-            });
+        if (!_timerCanSendPtzConfig && this->getAttachedNode())
+        {
+            _timerCanSendPtzConfig = this->getAttachedNode()->create_wall_timer(
+                std::chrono::milliseconds(static_cast<size_t>(1000 / CAMERA_PTZ_CONFIG_PUB_FREQ)),
+                [this](void)
+                {
+                    this->CB_sendCanPtzConfig();
+                });
+        }
     }
 }
 
