@@ -7,3 +7,6 @@
 [submodule "deps/rover_lib"]
 	path = deps/rover_lib
 	url = git@github.com:robotique-udes/rover_lib.git
+[submodule "unilidar_sdk"]
+	path = deps/unilidar_sdk
+	url = git@github.com:robotique-udes/unilidar_sdk.git
