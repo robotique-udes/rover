@@ -28,7 +28,6 @@ include_directories(
   ${rover_msgs_INCLUDE_DIRS}
   ${GSTREAMER_INCLUDE_DIRS}
   ${Python3_INCLUDE_DIRS}
-  ${CMAKE_CURRENT_SOURCE_DIR}/rover_shared_libs/
 )
 
 set(CMAKE_AUTOUIC_SEARCH_PATHS
@@ -37,8 +36,8 @@ set(CMAKE_AUTOUIC_SEARCH_PATHS
 
 link_directories(${GSTREAMER_LIBRARY_DIRS})
 
-add_executable(main_gui src/gui.cpp
-
+add_executable(main_gui
+                   src/gui.cpp
                    src/MainWindow.cpp
                    src/SecondaryWindow.cpp
                    src/QLogManager.cpp
@@ -69,7 +68,7 @@ add_executable(main_gui src/gui.cpp
                    src/QUtilityBarBottom/QUtilityBarBottom.cpp
 
                    src/QUtilityBarTop/QUtilityBarTop.cpp
-                                           
+
                    src/QVideoPlayer/Worker/QGStreamerWorker.cpp
                    src/QVideoPlayer/QVideoManagerWidget.cpp
                    src/QVideoPlayer/QVideoPlayerWidget.cpp
@@ -77,7 +76,7 @@ add_executable(main_gui src/gui.cpp
                    src/QVideoPlayer/Worker/QPlayerWorker.cpp
                    src/QVideoPlayer/Worker/QRecordingWorker.cpp
                    src/QVideoPlayer/Worker/QPanoramaWorker.cpp
-                   
+
                    src/QScience/QScience.cpp
 
                    src/QBmsData/QBmsData.cpp
@@ -88,7 +87,10 @@ add_executable(main_gui src/gui.cpp
                    ui/icons.qrc
                 )
 
-add_subdirectory(../rover_shared_libs/ .build)
+add_subdirectory(
+  ${CMAKE_CURRENT_SOURCE_DIR}/../deps/rover_lib
+  ${CMAKE_CURRENT_BINARY_DIR}/rover_lib_build
+)
 
 ament_target_dependencies(main_gui
   rclcpp
@@ -96,7 +98,7 @@ ament_target_dependencies(main_gui
   rcl_interfaces
 )
 
-target_link_libraries(main_gui 
+target_link_libraries(main_gui
   Qt6::Core
   Qt6::Widgets
   Qt6::Gui
@@ -111,7 +113,6 @@ target_link_libraries(main_gui
 )
 
 target_sources(main_gui PRIVATE ${RESOURCES})
-                      
 
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME}/)
 

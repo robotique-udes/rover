@@ -16,11 +16,20 @@ find_package(OpenCV REQUIRED)
 find_package(jsoncpp REQUIRED)
 find_package(CURL REQUIRED)
 
-add_subdirectory(../deps/cpr cpr_build)
-add_subdirectory(../rover_shared_libs/ .build)
+add_subdirectory(
+  ${CMAKE_CURRENT_SOURCE_DIR}/../deps/cpr
+  ${CMAKE_CURRENT_BINARY_DIR}/cpr_build
+)
 
-include_directories(${OpenCV_INCLUDE_DIRS})
-include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
+add_subdirectory(
+  ${CMAKE_CURRENT_SOURCE_DIR}/../deps/rover_lib
+  ${CMAKE_CURRENT_BINARY_DIR}/rover_lib_build
+)
+
+include_directories(
+  ${OpenCV_INCLUDE_DIRS}
+  ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
 
 add_executable(ddb_control src/DDB/ddb_control_node.cpp)
 
@@ -50,10 +59,7 @@ ament_target_dependencies(ddb_control
                           rover_msgs
                           rcl_interfaces)
 
-ament_target_dependencies(camera_manager
-                          rclcpp
-                          rover_msgs
-                          rcl_interfaces)
+ament_target_dependencies(camera_manager rclcpp rover_msgs rcl_interfaces)
 
 ament_target_dependencies(bms_info
                           rclcpp
@@ -67,8 +73,6 @@ ament_target_dependencies(antenna
 
 
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME}/)
-# install(DIRECTORY include DESTINATION share/${PROJECT_NAME}/)
-# install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
 
 install(TARGETS
         ddb_control
