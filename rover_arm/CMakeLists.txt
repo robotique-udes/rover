@@ -15,28 +15,33 @@ find_package(std_msgs REQUIRED)
 find_package(joy REQUIRED)
 find_package(rover_msgs REQUIRED)
 find_package(rover_joy REQUIRED)
-find_package (Eigen3 REQUIRED)
+find_package(Eigen3 REQUIRED)
 
-include_directories(
-  include
-  ${EIGEN3_INCLUDE_DIRS}
+add_subdirectory(
+  ${CMAKE_CURRENT_SOURCE_DIR}/../deps/rover_lib
+  ${CMAKE_CURRENT_BINARY_DIR}/rover_lib_build
 )
 
-add_subdirectory(../rover_shared_libs/ .build)
 
 add_executable(teleop src/teleop.cpp)
+
+target_include_directories(teleop PRIVATE include)
+
 ament_target_dependencies(teleop
                           rclcpp
                           std_msgs
-                          rover_msgs
-                          Eigen3)
-target_link_libraries(teleop Eigen3::Eigen rover_shared_libs rover_joy::rover_joy_headers)
+                          rover_msgs)
+
+target_link_libraries(teleop
+  Eigen3::Eigen
+  rover_shared_libs
+  rover_joy::rover_joy_headers
+)
 
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME}/)
-# install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
 
-install(TARGETS
-          teleop
+install(TARGETS 
+        teleop
         DESTINATION lib/${PROJECT_NAME})
-    
+
 ament_package()

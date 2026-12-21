@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.8)
 project(rover_sim)
 
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 23)
+endif()
+
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
@@ -11,7 +15,10 @@ find_package(rclpy REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rover_msgs REQUIRED)
 
-add_subdirectory(../rover_shared_libs/ .build)
+add_subdirectory(
+  ${CMAKE_CURRENT_SOURCE_DIR}/../deps/rover_lib
+  ${CMAKE_CURRENT_BINARY_DIR}/rover_lib_build
+)
 
 install(PROGRAMS
   scripts/arm_sim.py
@@ -25,29 +32,23 @@ add_executable(camera_test_pub src/camera_test_pub.cpp)
 add_executable(connection_speed_test src/connection_speed_test_pub.cpp)
 add_executable(bms_data_logger_test src/bms_data_logger_test_pub.cpp)
 
-ament_target_dependencies(gps_test
-                          rclcpp
+ament_target_dependencies(gps_test 
+                          rclcpp 
                           rover_msgs)
-
-ament_target_dependencies(camera_interface_test
-                          rclcpp
+ament_target_dependencies(camera_interface_test 
+                          rclcpp 
                           rover_msgs)
-
 ament_target_dependencies(camera_test_pub
                           rclcpp
                           rover_msgs)
-
 ament_target_dependencies(connection_speed_test
                           rclcpp
                           rover_msgs)
-                          
 ament_target_dependencies(bms_data_logger_test
                           rclcpp
                           rover_msgs)              
 
-
-target_link_libraries(camera_interface_test 
-                        rover_shared_libs)
+target_link_libraries(camera_interface_test rover_shared_libs)
 
 install(TARGETS
         connection_speed_test
