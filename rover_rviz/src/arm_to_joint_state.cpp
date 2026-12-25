@@ -23,21 +23,19 @@ class ArmToJointStateNode : public rclcpp::Node
     static constexpr float J1_OFFSET = -0.695398;
     static constexpr float J2_OFFSET = -2.170796;
 
-    public:
-        ArmToJointStateNode();
+  public:
+    ArmToJointStateNode();
 
-    private:
-        void cbArmToJoint(const rover_msgs::msg::ArmMsg& msg_);
-        static constexpr std::string_view getJointName(const eJointIndex joint_);
-        float getJointPos(const eJointIndex joint_, const rover_msgs::msg::ArmMsg& msg_);
+  private:
+    void cbArmToJoint(const rover_msgs::msg::ArmMsg& msg_);
+    static constexpr std::string_view getJointName(const eJointIndex joint_);
+    float getJointPos(const eJointIndex joint_, const rover_msgs::msg::ArmMsg& msg_);
 
-        rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr _publisher;
-        rclcpp::Subscription<rover_msgs::msg::ArmMsg>::SharedPtr _subArmMsg;
-
-
+    rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr _publisher;
+    rclcpp::Subscription<rover_msgs::msg::ArmMsg>::SharedPtr _subArmMsg;
 };
 
-ArmToJointStateNode::ArmToJointStateNode(): 
+ArmToJointStateNode::ArmToJointStateNode():
     Node("arm_to_joint_state")
 {
     _publisher = create_publisher<sensor_msgs::msg::JointState>(TOPIC_JOINT_STATE, QOS_DEFAULT);
@@ -45,10 +43,8 @@ ArmToJointStateNode::ArmToJointStateNode():
                                                               QOS_DEFAULT,
                                                               [this](const rover_msgs::msg::ArmMsg& msg_)
                                                               {
-                                                                this->cbArmToJoint(msg_);
-                                                              }
-                                                              );
-    
+                                                                  this->cbArmToJoint(msg_);
+                                                              });
 }
 
 void ArmToJointStateNode::cbArmToJoint(const rover_msgs::msg::ArmMsg& msg_)
@@ -57,7 +53,7 @@ void ArmToJointStateNode::cbArmToJoint(const rover_msgs::msg::ArmMsg& msg_)
 
     jointMsg.header.stamp = now();
 
-    for (size_t i=0; i<std::to_underlying(eJointIndex::eLAST); i++)
+    for (size_t i = 0; i < std::to_underlying(eJointIndex::eLAST); i++)
     {
         jointMsg.name.emplace_back(getJointName(static_cast<eJointIndex>(i)));
         jointMsg.position.emplace_back(getJointPos(static_cast<eJointIndex>(i), msg_));
