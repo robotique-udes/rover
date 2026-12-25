@@ -64,5 +64,11 @@ def generate_launch_description():
             PythonLaunchDescriptionSource([
                 PathJoinSubstitution([FindPackageShare('rover_camera'), 'launch', 'camera.launch.py'])
             ])
+        ),
+
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource([
+                PathJoinSubstitution([FindPackageShare('rover_rviz'), 'launch', 'arm_v2.launch.py'])
+            ])
         )
     ])
