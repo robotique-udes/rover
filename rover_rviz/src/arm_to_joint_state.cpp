@@ -1,6 +1,7 @@
 #include "rover_msgs/msg/arm_msg.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/joint_state.hpp"
+
 #include <rover_lib2/helpers/constants.hpp>
 
 enum class eJointIndex : size_t
@@ -19,17 +20,16 @@ class ArmToJointStateNode : public rclcpp::Node
 {
     static constexpr const char* TOPIC_JOINT_STATE = "joint_states";
     static constexpr const char* TOPIC_ARM_STATUS = "/rover/arm/joints_status";
-    static constexpr float PI = 3.14159265358979;
-    static constexpr float HARD_FIX_J1_POS = 0.09;
-    static constexpr float HARD_FIX_J2_POS = -0.6;
+    static constexpr float J1_OFFSET = -0.695398;
+    static constexpr float J2_OFFSET = -2.170796;
 
     public:
         ArmToJointStateNode();
 
     private:
-        void cbArmToJoint(rover_msgs::msg::ArmMsg msg_);
-        static constexpr std::string_view getJointName(eJointIndex joint_);
-        float getJointPos(eJointIndex joint_, rover_msgs::msg::ArmMsg msg_);
+        void cbArmToJoint(const rover_msgs::msg::ArmMsg& msg_);
+        static constexpr std::string_view getJointName(const eJointIndex joint_);
+        float getJointPos(const eJointIndex joint_, const rover_msgs::msg::ArmMsg& msg_);
 
         rclcpp::Publisher<sensor_msgs::msg::JointState>::SharedPtr _publisher;
         rclcpp::Subscription<rover_msgs::msg::ArmMsg>::SharedPtr _subArmMsg;
@@ -43,7 +43,7 @@ ArmToJointStateNode::ArmToJointStateNode():
     _publisher = create_publisher<sensor_msgs::msg::JointState>(TOPIC_JOINT_STATE, QOS_DEFAULT);
     _subArmMsg = create_subscription<rover_msgs::msg::ArmMsg>(TOPIC_ARM_STATUS,
                                                               QOS_DEFAULT,
-                                                              [this](const rover_msgs::msg::ArmMsg msg_)
+                                                              [this](const rover_msgs::msg::ArmMsg& msg_)
                                                               {
                                                                 this->cbArmToJoint(msg_);
                                                               }
@@ -51,7 +51,7 @@ ArmToJointStateNode::ArmToJointStateNode():
     
 }
 
-void ArmToJointStateNode::cbArmToJoint(rover_msgs::msg::ArmMsg msg_)
+void ArmToJointStateNode::cbArmToJoint(const rover_msgs::msg::ArmMsg& msg_)
 {
     sensor_msgs::msg::JointState jointMsg;
 
@@ -67,7 +67,7 @@ void ArmToJointStateNode::cbArmToJoint(rover_msgs::msg::ArmMsg msg_)
     _publisher->publish(jointMsg);
 }
 
-constexpr std::string_view ArmToJointStateNode::getJointName(eJointIndex joint_)
+constexpr std::string_view ArmToJointStateNode::getJointName(const eJointIndex joint_)
 {
     switch (joint_)
     {
@@ -91,28 +91,18 @@ constexpr std::string_view ArmToJointStateNode::getJointName(eJointIndex joint_)
     std::unreachable();
 }
 
-float ArmToJointStateNode::getJointPos(eJointIndex joint_, rover_msgs::msg::ArmMsg msg_)
+float ArmToJointStateNode::getJointPos(const eJointIndex joint_, const rover_msgs::msg::ArmMsg& msg_)
 {
+    const float pos = msg_.current_position[std::to_underlying(joint_)];
     switch (joint_)
     {
-        case eJointIndex::JL:
-            return msg_.current_position[std::to_underlying(eJointIndex::JL)];
-        case eJointIndex::J0:
-            return msg_.current_position[std::to_underlying(eJointIndex::J0)];
         case eJointIndex::J1:
-            return msg_.current_position[std::to_underlying(eJointIndex::J1)]- (PI/4) + HARD_FIX_J1_POS;
+            return pos + J1_OFFSET;
         case eJointIndex::J2:
-            return msg_.current_position[std::to_underlying(eJointIndex::J2)]- (PI/2) + HARD_FIX_J2_POS;
-        case eJointIndex::GRIPPER_TILT:
-            return msg_.current_position[std::to_underlying(eJointIndex::GRIPPER_TILT)];
-        case eJointIndex::GRIPPER_ROT:
-            return msg_.current_position[std::to_underlying(eJointIndex::GRIPPER_ROT)];
-        case eJointIndex::GRIPPER_CLOSE:
-            return msg_.current_position[std::to_underlying(eJointIndex::GRIPPER_CLOSE)];
-        case eJointIndex::eLAST:
-            return 0;
+            return pos + J2_OFFSET;
+        default:
+            return pos;
     }
-    std::unreachable();
 }
 
 int main(int argc_, char** argv_)
