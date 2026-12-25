@@ -14,7 +14,10 @@ find_package(rclcpp REQUIRED)
 find_package(rover_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 
-add_subdirectory(../rover_shared_libs/ .build)
+add_subdirectory(
+  ${CMAKE_CURRENT_SOURCE_DIR}/../deps/rover_lib
+  ${CMAKE_CURRENT_BINARY_DIR}/rover_lib_build
+)
 
 add_executable(arm_to_joint_state src/arm_to_joint_state.cpp)
 
