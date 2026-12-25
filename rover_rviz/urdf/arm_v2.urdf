@@ -13651,10 +13651,24 @@
         <parent link="parallel_2" />
         <child link="hex" />
     </joint>
-    <joint name="parallèle_1" type="fixed">
-        <origin xyz="-0.0332 1.74357e-06 0.421801" rpy="3.14159 -1.23025e-15 1.5708" />
-        <axis xyz="1 0 0" />
+    <link name="gripper_tilt_link" />
+    <link name="gripper_rot_link" />
+    <joint name="GRIPPER_TILT" type="revolute">
+        <origin xyz="-0.0211997103 1.78764953e-06 0.251382918" rpy="0 0 0" />
+        <axis xyz="0 1 0" />
         <parent link="tubecarbone_42x42x1_5" />
+        <child link="gripper_tilt_link" />
+        <limit effort="1" velocity="1" lower="-1.5708" upper="1.5708" />
+    </joint>
+    <joint name="GRIPPER_ROT" type="continuous">
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <axis xyz="0 0 1" />
+        <parent link="gripper_tilt_link" />
+        <child link="gripper_rot_link" />
+    </joint>
+    <joint name="gripper_hand_fixed" type="fixed">
+        <origin xyz="-0.0120002897 -4.40795254e-08 0.170418082" rpy="3.14159 0 1.5708" />
+        <parent link="gripper_rot_link" />
         <child link="parallèle_1_2" />
     </joint>
     <joint name="parallèle_1_1" type="fixed">
@@ -14304,10 +14318,9 @@
         <parent link="cam_pivot" />
         <child link="cam_mount_mount" />
     </joint>
-    <joint name="revolute_2" type="fixed">
-        <origin xyz="-1.38778e-17 -5.55112e-17 -0.00891248" rpy="3.45557e-15 1.31434e-15 2.78911e-16" />
-        <axis xyz="-0 -0 -1" />
-        <parent link="bague_6mm" />
+    <joint name="gripper_carrier_fixed" type="fixed">
+        <origin xyz="0 0 0.061258594" rpy="3.14159 0 1.5708" />
+        <parent link="gripper_tilt_link" />
         <child link="retainer" />
     </joint>
     <joint name="revolute_3" type="fixed">
