@@ -13,5 +13,6 @@ install/
 log/
 rover_gui/log/
 
-# onshape-to-robot intermediate data (--retrieve / --save-pickle)
+# onshape-to-robot intermediate data (--retrieve / --save-pickle) and part metadata
 robot.pkl
+*.part

@@ -13,6 +13,8 @@ PACKAGES=(
     clang-tidy
     ros-jazzy-desktop
     ros-dev-tools
+    ros-jazzy-joint-state-publisher-gui
+    ros-jazzy-xacro
     ros-jazzy-joy
     ros-jazzy-ros2-control
     ros-jazzy-ros2-controllers
