@@ -20,14 +20,6 @@ class ArmSimulation(Node):
 
         self.current_position_publisher = self.create_publisher(
             ArmMsg, "/rover/arm/joints_status", 10)
-                
-        self.fig = plt.figure(figsize=(8, 8))
-        self.ax_top = self.fig.add_subplot(2, 2, 1)
-        self.ax_3d = self.fig.add_subplot(2, 2, 2, projection='3d')
-        self.ax_front = self.fig.add_subplot(2, 2, 3)
-        self.ax_right = self.fig.add_subplot(2, 2, 4)
-        plt.ion()
-        plt.show()
 
         self.JL_pos = 0.0
         self.J1_pos = 0.0
@@ -64,12 +56,11 @@ class ArmSimulation(Node):
         ])
 
         pointPos = self.computeDirectKin(qPosition)
-        self.plot(pointPos)
         self.publish_joint_positions()
 
     def publish_joint_positions(self):
         msg = ArmMsg()
-        msg.target_speed = [
+        msg.current_position = [
             self.JL_pos,    # JL
             0.0,            # BASE (unused)
             self.J1_pos,    # J1
@@ -82,13 +73,12 @@ class ArmSimulation(Node):
         self.current_position_publisher.publish(msg)
 
         qPosition = np.array([
-            msg.target_speed[ArmMsg.JL],
-            msg.target_speed[ArmMsg.J1],
-            msg.target_speed[ArmMsg.J2],
-            msg.target_speed[ArmMsg.GRIPPER_TILT]
+            msg.current_position[ArmMsg.JL],
+            msg.current_position[ArmMsg.J1],
+            msg.current_position[ArmMsg.J2],
+            msg.current_position[ArmMsg.GRIPPER_TILT]
         ])
         pointPos = self.computeDirectKin(qPosition)
-        self.plot(pointPos)
 
     def computeDirectKin(self, qPosition):
         pointPos = np.zeros((4, 3))
@@ -120,53 +110,6 @@ class ArmSimulation(Node):
 
         return pointPos
 
-    def plot(self, pointPos):
-        xs = pointPos[:, 0]
-        ys = pointPos[:, 1]
-        zs = pointPos[:, 2]
-        
-        self.ax_top.clear()
-        self.ax_3d.clear()
-        self.ax_front.clear()
-        self.ax_right.clear()
-
-        self.ax_top.plot(xs, ys, marker='o')
-        self.ax_top.set_title("Top view (x-y plane)")
-        self.ax_top.set_xlabel('x')
-        self.ax_top.set_ylabel('y')
-        self.ax_top.set_xlim(-2, 2)
-        self.ax_top.set_ylim(-2, 2)
-        self.ax_top.grid(True)
-
-        self.ax_3d.plot(xs, ys, zs, marker='o')
-        self.ax_3d.set_title("3D view")
-        self.ax_3d.set_xlabel('x')
-        self.ax_3d.set_ylabel('y')
-        self.ax_3d.set_zlabel('z')
-        self.ax_3d.set_xlim3d(-2, 2)
-        self.ax_3d.set_ylim3d(-2, 2)
-        self.ax_3d.set_zlim3d(-2, 2)
-        self.ax_3d.grid(True)
-
-        self.ax_front.plot(ys, zs, marker='o')
-        self.ax_front.set_title("Front view (y-z plane)")
-        self.ax_front.set_xlabel('y')
-        self.ax_front.set_ylabel('z')
-        self.ax_front.set_xlim(-2, 2)
-        self.ax_front.set_ylim(-2, 2)
-        self.ax_front.grid(True)
-
-        self.ax_right.plot(xs, zs, marker='o')
-        self.ax_right.set_title("Right view (x-z plane)")
-        self.ax_right.set_xlabel('x')
-        self.ax_right.set_ylabel('z')
-        self.ax_right.set_xlim(-2, 2)
-        self.ax_right.set_ylim(-2, 2)
-        self.ax_right.grid(True)
-
-        plt.tight_layout()
-        plt.draw()
-        plt.pause(0.001)
 
 def main(args=None):
     rclpy.init(args=args)
