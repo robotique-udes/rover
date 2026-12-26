@@ -1,6 +1,7 @@
 #include "rover_control/rover_system.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <map>
 
@@ -12,6 +13,10 @@ namespace rover_control
     namespace
     {
         using rover_msgs::msg::PropulsionMotor;
+
+        // Keep equal to TELEOP_DEADLINE and TELEOP_LEASE_DURATION in rover_drive_train/src/arbitration.cpp
+        constexpr std::chrono::milliseconds COMMAND_DEADLINE{200};
+        constexpr std::chrono::milliseconds COMMAND_LEASE_DURATION{300};
     }  // namespace
 
     hardware_interface::CallbackReturn RoverSystem::on_init(const hardware_interface::HardwareComponentInterfaceParams& params)
@@ -107,7 +112,17 @@ namespace rover_control
     hardware_interface::CallbackReturn RoverSystem::on_configure(const rclcpp_lifecycle::State&)
     {
         node_ = rclcpp::Node::make_shared("rover_hardware_interface");
-        pub_ = node_->create_publisher<PropulsionMotor>(command_topic_, rclcpp::QoS(10));
+
+        // Must offer at least what rover_drive_train/arbitration requests, otherwise it receives nothing.
+        // Lets arbitration stop the motors if ros2_control crashes or freezes.
+        rclcpp::QoS commandQos(rclcpp::KeepLast(1));
+        commandQos.reliable();
+        commandQos.durability_volatile();
+        commandQos.deadline(COMMAND_DEADLINE);
+        commandQos.liveliness(rclcpp::LivelinessPolicy::Automatic);
+        commandQos.liveliness_lease_duration(COMMAND_LEASE_DURATION);
+        pub_ = node_->create_publisher<PropulsionMotor>(command_topic_, commandQos);
+
         RCLCPP_INFO(node_->get_logger(), "Publishing wheel targets on %s", command_topic_.c_str());
         return CallbackReturn::SUCCESS;
     }
