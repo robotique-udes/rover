@@ -69,9 +69,22 @@ void PropulsionMotor::CB_CAN_propSpeedStatus(const RoverCan2::Msgs::PropSpeedSta
 void PropulsionMotor::CB_ROS_propSpeedCmd(const rover_msgs::msg::PropulsionMotor& rosMsg_)
 {
     _nextPropCmdMsg.data().target_speed = rosMsg_.target_speed[_rosPropSpeedMsgId];
+    _cmdWatchdog.reset();
+    _cmdTimedOut = false;
 }
 
 void PropulsionMotor::CB_ROS_canSend(void)
 {
+    if (!_cmdTimedOut && !_cmdWatchdog.isOk())
+    {
+        _cmdTimedOut = true;
+        _nextPropCmdMsg.data().target_speed = 0.0F;
+        RCLCPP_WARN(this->getAttachedNode()->get_logger(),
+                    "No command received on %s for %lu ms, stopping motor %u",
+                    PROPULSION_MOTOR_CMD_TOPIC,
+                    CMD_TIMEOUT_MS,
+                    _rosPropSpeedMsgId);
+    }
+
     this->sendMsg(_nextPropCmdMsg);
 }
