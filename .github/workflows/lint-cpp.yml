@@ -4,9 +4,11 @@ on:
   pull_request:
     branches:
       - release/**  # Triggers on pull requests targeting release branches
+      - staging/**
   push:
     branches:
       - release/**  # Triggers on pushes to release branches, including merges
+      - staging/**
   merge_group:
     types: [checks_requested]
 
