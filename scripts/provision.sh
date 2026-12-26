@@ -14,6 +14,8 @@ PACKAGES=(
     ros-jazzy-desktop
     ros-dev-tools
     ros-jazzy-joy
+    ros-jazzy-ros2-control
+    ros-jazzy-ros2-controllers
     ros-jazzy-ament-clang-tidy
     can-utils
     qt6-base-dev
