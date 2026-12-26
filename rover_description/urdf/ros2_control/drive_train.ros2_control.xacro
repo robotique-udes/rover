@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="wheel_interfaces" params="name">
+    <joint name="${name}">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="drive_train_ros2_control" params="use_mock_hardware">
+    <ros2_control name="DriveTrain" type="system">
+      <hardware>
+        <xacro:if value="${use_mock_hardware}">
+          <plugin>mock_components/GenericSystem</plugin>
+          <param name="calculate_dynamics">true</param>
+        </xacro:if>
+        <xacro:unless value="${use_mock_hardware}">
+          <plugin>rover_control/RoverSystem</plugin>
+          <!-- Keep wheel_radius equal to the one in rover_control/config/Controllers.yaml -->
+          <param name="wheel_radius">0.128</param>
+          <!-- TODO: measure, speed of the rover (m/s) when the motors receive a target_speed of 1.0 -->
+          <param name="max_speed">1.0</param>
+          <param name="front_left_joint">wheel_left_front</param>
+          <param name="rear_left_joint">wheel_left_back</param>
+          <param name="front_right_joint">wheel_right_front</param>
+          <param name="rear_right_joint">wheel_right_back</param>
+        </xacro:unless>
+      </hardware>
+      <xacro:wheel_interfaces name="wheel_left_front"/>
+      <xacro:wheel_interfaces name="wheel_left_back"/>
+      <xacro:wheel_interfaces name="wheel_right_front"/>
+      <xacro:wheel_interfaces name="wheel_right_back"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>
