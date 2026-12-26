@@ -1,14 +1,14 @@
 {
-    "configuration": "List_MM9UJEY2CZu57D=Default",
-    "documentId": "a3364e098555b3e37a4ea895",
-    "documentMicroversion": "a5e9618191e954e604b404c4",
-    "documentVersion": "c54e39428c09399f3a4f5e3b",
-    "elementId": "31624d6b2b904127cfe3d511",
-    "fullConfiguration": "List_MM9UJEY2CZu57D=Default",
-    "id": "MYvMyZPROcDNm6uwq",
+    "configuration": "default",
+    "documentId": "d8e62bba830c2d1d337225ab",
+    "documentMicroversion": "9e896b9f624f763f1f818950",
+    "documentVersion": "6b8b5d4cd71c77f4e2b335da",
+    "elementId": "ba28ed1f802d87e5e5a9bbd6",
+    "fullConfiguration": "default",
+    "id": "MC4JUb1IP8o9Uv2QN",
     "isStandardContent": false,
     "name": "motor mount <1>",
-    "partId": "RDRD",
+    "partId": "RSBD",
     "suppressed": false,
     "type": "Part"
 }

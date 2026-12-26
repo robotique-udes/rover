@@ -3,12 +3,12 @@
     "documentId": "d8e62bba830c2d1d337225ab",
     "documentMicroversion": "9e896b9f624f763f1f818950",
     "documentVersion": "6b8b5d4cd71c77f4e2b335da",
-    "elementId": "ba28ed1f802d87e5e5a9bbd6",
+    "elementId": "f9f8494e25a073e8f14ab6da",
     "fullConfiguration": "default",
-    "id": "MC4JUb1IP8o9Uv2QN",
+    "id": "MCMxhUgG4QCqkOsdo",
     "isStandardContent": false,
-    "name": "motor mount <1>",
-    "partId": "RSBD",
+    "name": "Motor mount <1>",
+    "partId": "JRD",
     "suppressed": false,
     "type": "Part"
 }
