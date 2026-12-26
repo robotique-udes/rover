@@ -170,9 +170,12 @@ class CartesianController : public RobotController
         //     desiredCartesianVec(_desiredCartesian.data()); desiredCartesianVec = rotationMatrix * desiredCartesianVec;
         // }
 
+        // Eigen::Map doesn't own its data: the array must be a named variable to outlive the map
+        const std::array<float, TO_UNDERLYING(eCartesianInput::eLAST) * TO_UNDERLYING(eCartesianQ::eLAST)> jacobianArray
+            = this->computeJacobian(_jointPositions);
         Eigen::Map<
-            Eigen::Matrix<float, TO_UNDERLYING(eCartesianInput::eLAST), TO_UNDERLYING(eCartesianQ::eLAST), Eigen::RowMajor>>
-            jacobian(this->computeJacobian(_jointPositions).data());
+            const Eigen::Matrix<float, TO_UNDERLYING(eCartesianInput::eLAST), TO_UNDERLYING(eCartesianQ::eLAST), Eigen::RowMajor>>
+            jacobian(jacobianArray.data());
         Eigen::Map<Eigen::Vector<float, TO_UNDERLYING(eCartesianInput::eLAST)>> desiredCartesianVector(_desiredCartesian.data());
 
         Eigen::Matrix<float, TO_UNDERLYING(eCartesianInput::eLAST), TO_UNDERLYING(eCartesianQ::eLAST)> inverseJacobian
