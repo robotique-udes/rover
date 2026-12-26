@@ -1,24 +1,50 @@
 controller_manager:
   ros__parameters:
     update_rate: 100
- 
+
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
- 
+
     diff_drive_controller:
       type: diff_drive_controller/DiffDriveController
- 
+
+    rocker_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    arm_controller:
+      type: forward_command_controller/ForwardCommandController
+
+# Wheels, commanded with a TwistStamped on /diff_drive_controller/cmd_vel
 diff_drive_controller:
   ros__parameters:
-    left_wheel_names: ["left_front_wheel_joint", "left_rear_wheel_joint"]
-    right_wheel_names: ["right_front_wheel_joint", "right_rear_wheel_joint"]
- 
-    wheel_separation: 0.40     # left to right (m); tune for skid-steer slip
-    wheel_radius: 0.05         # m
- 
+    left_wheel_names: ["wheel_left_front", "wheel_left_back"]
+    right_wheel_names: ["wheel_right_front", "wheel_right_back"]
+
+    wheel_separation: 0.67            # left to right (m), measured on the CAD
+    wheel_separation_multiplier: 1.0  # TODO: tune on the real rover, skid-steer slip usually needs more than 1.0
+    wheel_radius: 0.128               # m, measured on the CAD, keep equal to drive_train.ros2_control.xacro
+
     base_frame_id: base_link
     odom_frame_id: odom
-    enable_odom_tf: false       # set false when an EKF publishes odom -> base_link
+    enable_odom_tf: false             # keep false when an EKF publishes odom -> base_link
     publish_rate: 50.0
     cmd_vel_timeout: 0.5
     open_loop: false
+
+    linear.x.max_velocity: 1.0        # m/s, keep lower or equal to max_speed in drive_train.ros2_control.xacro
+    linear.x.min_velocity: -1.0
+    angular.z.max_velocity: 3.0       # rad/s, about max_speed / (wheel_separation / 2)
+    angular.z.min_velocity: -3.0
+
+# Rockers, commanded with a Float64MultiArray [left, right] in rad on /rocker_controller/commands
+rocker_controller:
+  ros__parameters:
+    joints: ["rocker_left", "rocker_right"]
+    interface_name: position
+
+# Arm (only started with tool:=arm), commanded with a Float64MultiArray of velocities on /arm_controller/commands,
+# in the same order as rover_msgs/ArmMsg
+arm_controller:
+  ros__parameters:
+    joints: ["JL", "J0", "J1", "J2", "GRIPPER_TILT", "GRIPPER_ROT", "GRIPPER_CLOSE"]
+    interface_name: velocity

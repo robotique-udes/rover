@@ -1,98 +1,94 @@
+"""Starts ros2_control for the rover, with simulated hardware by default.
+
+    ros2 launch rover_control control.launch.py use_rviz:=true
+"""
 import os
- 
+
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction, RegisterEventHandler
-from launch.event_handlers import OnProcessExit
-from launch.substitutions import LaunchConfiguration
+from launch.actions import DeclareLaunchArgument
+from launch.conditions import IfCondition
+from launch.substitutions import Command, EqualsSubstitution, LaunchConfiguration
 from launch_ros.actions import Node
- 
-# Must match the joint names in the URDF and in config/controllers.yaml
-WHEEL_JOINTS = [
-    'left_front_wheel_joint',
-    'left_rear_wheel_joint',
-    'right_front_wheel_joint',
-    'right_rear_wheel_joint',
-]
- 
- 
-def ros2_control_block():
-    joints = ''.join(
-        f'''
-    <joint name="{j}">
-      <command_interface name="velocity"/>
-      <state_interface name="position"/>
-      <state_interface name="velocity"/>
-    </joint>''' for j in WHEEL_JOINTS)
-    return f'''
-  <ros2_control name="DiffBotSystem" type="system">
-    <hardware>
-      <plugin>mock_components/GenericSystem</plugin>
-      <param name="calculate_dynamics">true</param>
-    </hardware>{joints}
-  </ros2_control>
-'''
- 
- 
-def launch_setup(context):
-    pkg = get_package_share_directory('diffbot_description')
- 
-    urdf_path = LaunchConfiguration('urdf').perform(context)
-    if not urdf_path:
-        urdf_path = os.path.join(pkg, 'urdf', 'diffbot.urdf')
-    with open(urdf_path) as f:
-        urdf = f.read()
- 
-    # Inject mock hardware unless the URDF already has its own block
-    if '<ros2_control' not in urdf:
-        urdf = urdf.replace('</robot>', ros2_control_block() + '</robot>')
- 
-    robot_description = {'robot_description': urdf}
-    controllers_yaml = os.path.join(pkg, 'config', 'controllers.yaml')
- 
+from launch_ros.parameter_descriptions import ParameterValue
+
+
+def generate_launch_description():
+    description_pkg = get_package_share_directory('rover_description')
+    control_pkg = get_package_share_directory('rover_control')
+
+    tool = LaunchConfiguration('tool')
+    use_mock_hardware = LaunchConfiguration('use_mock_hardware')
+
+    robot_description = ParameterValue(
+        Command([
+            'xacro ', os.path.join(description_pkg, 'urdf', 'rover.urdf.xacro'),
+            ' tool:=', tool,
+            ' use_mock_hardware:=', use_mock_hardware,
+        ]),
+        value_type=str,
+    )
+
     robot_state_publisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        parameters=[robot_description],
+        parameters=[{'robot_description': robot_description}],
     )
- 
+
     controller_manager = Node(
         package='controller_manager',
         executable='ros2_control_node',
-        parameters=[controllers_yaml],
-        remappings=[('~/robot_description', '/robot_description')],
+        parameters=[os.path.join(control_pkg, 'config', 'Controllers.yaml')],
         output='screen',
     )
- 
-    joint_state_broadcaster = Node(
+
+    # The spawner waits for the controller manager and starts the controllers in order
+    controllers_spawner = Node(
         package='controller_manager',
         executable='spawner',
-        arguments=['joint_state_broadcaster'],
+        arguments=['joint_state_broadcaster', 'diff_drive_controller'],
     )
- 
-    diff_drive_controller = Node(
+
+    # The rockers have no actuator on the real rover, they can only be moved in simulation
+    rocker_spawner = Node(
         package='controller_manager',
         executable='spawner',
-        arguments=['diff_drive_controller'],
+        arguments=['rocker_controller'],
+        condition=IfCondition(use_mock_hardware),
     )
- 
-    # Start the drive controller after the broadcaster spawner has finished
-    delay_diff_drive = RegisterEventHandler(
-        OnProcessExit(
-            target_action=joint_state_broadcaster,
-            on_exit=[diff_drive_controller],
-        )
+
+    arm_spawner = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['arm_controller'],
+        condition=IfCondition(EqualsSubstitution(tool, 'arm')),
     )
- 
-    return [robot_state_publisher, controller_manager,
-            joint_state_broadcaster, delay_diff_drive]
- 
- 
-def generate_launch_description():
+
+    rviz = Node(
+        package='rviz2',
+        executable='rviz2',
+        arguments=['-d', os.path.join(description_pkg, 'rviz', 'rover.rviz')],
+        condition=IfCondition(LaunchConfiguration('use_rviz')),
+    )
+
     return LaunchDescription([
         DeclareLaunchArgument(
-            'urdf', default_value='',
-            description='Path to a URDF file (default: built-in mock)'),
-        OpaqueFunction(function=launch_setup),
+            'tool',
+            default_value='none',
+            choices=['none', 'arm', 'science'],
+            description='Module mounted on the rover, it must have been imported in urdf/<tool>/',
+        ),
+        DeclareLaunchArgument(
+            'use_mock_hardware',
+            default_value='true',
+            choices=['true', 'false'],
+            description='true: simulated hardware, false: real motors through rover_control/RoverSystem',
+        ),
+        DeclareLaunchArgument('use_rviz', default_value='false', choices=['true', 'false']),
+        robot_state_publisher,
+        controller_manager,
+        controllers_spawner,
+        rocker_spawner,
+        arm_spawner,
+        rviz,
     ])
- 

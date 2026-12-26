@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="arm_joint_interfaces" params="name">
+    <joint name="${name}">
+      <command_interface name="velocity"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Same joints and order as rover_msgs/ArmMsg. Every joint must move in urdf/arm/arm.urdf,
+       otherwise the controller manager refuses to start.
+       TODO: always simulated for now, there is no ros2_control plugin for the arm motors yet. -->
+  <xacro:macro name="arm_ros2_control">
+    <ros2_control name="Arm" type="system">
+      <hardware>
+        <plugin>mock_components/GenericSystem</plugin>
+        <param name="calculate_dynamics">true</param>
+      </hardware>
+      <xacro:arm_joint_interfaces name="JL"/>
+      <xacro:arm_joint_interfaces name="J0"/>
+      <xacro:arm_joint_interfaces name="J1"/>
+      <xacro:arm_joint_interfaces name="J2"/>
+      <xacro:arm_joint_interfaces name="GRIPPER_TILT"/>
+      <xacro:arm_joint_interfaces name="GRIPPER_ROT"/>
+      <xacro:arm_joint_interfaces name="GRIPPER_CLOSE"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

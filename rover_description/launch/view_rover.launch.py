@@ -1,40 +1,36 @@
-"""Test launch: shows rover.urdf in RViz with joint sliders.
+"""Test launch: shows the rover in RViz with joint sliders (no controllers).
 
-Expected layout:
-    launch/view_rover.launch.py
-    urdf/rover.urdf
-    urdf/assets/*.stl
-
-Run from the launch/ folder:
-    ros2 launch ./view_rover.launch.py
+    ros2 launch rover_description view_rover.launch.py tool:=arm
 """
 import os
 
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction
-from launch.substitutions import LaunchConfiguration
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 
-def launch_setup(context):
-    here = os.path.dirname(os.path.realpath(__file__))
-    urdf_dir = os.path.join(here, '..', 'urdf')
-    config_name = LaunchConfiguration('config_dir').perform(context)
-    config_dir = os.path.normpath(os.path.join(urdf_dir, config_name))
-    urdf_path = os.path.normpath(os.path.join(config_dir, 'rover.urdf'))
+def generate_launch_description():
+    pkg = get_package_share_directory('rover_description')
+    xacro_path = os.path.join(pkg, 'urdf', 'rover.urdf.xacro')
+    robot_description = ParameterValue(
+        Command(['xacro ', xacro_path, ' tool:=', LaunchConfiguration('tool')]),
+        value_type=str,
+    )
 
-    # The URDF uses package://assets/..., which only resolves if "assets" is a
-    # ROS package. Rewrite it to absolute file:// paths so RViz finds the STLs.
-    assets_dir = os.path.normpath(os.path.join(config_dir, 'assets'))
-    assets_uri = 'file://' + assets_dir + '/'
-    with open(urdf_path, 'r') as f:
-        urdf = f.read().replace('package://assets/', assets_uri)
-
-    return [
+    return LaunchDescription([
+        DeclareLaunchArgument(
+            'tool',
+            default_value='none',
+            choices=['none', 'arm', 'science'],
+            description='Module mounted on the rover, it must have been imported in urdf/<tool>/',
+        ),
         Node(
             package='robot_state_publisher',
             executable='robot_state_publisher',
-            parameters=[{'robot_description': urdf}],
+            parameters=[{'robot_description': robot_description}],
         ),
         Node(
             package='joint_state_publisher_gui',
@@ -43,19 +39,6 @@ def launch_setup(context):
         Node(
             package='rviz2',
             executable='rviz2',
-            arguments=['-d', os.path.normpath(
-                os.path.join(here, '..', 'rviz', 'rover.rviz'))],
+            arguments=['-d', os.path.join(pkg, 'rviz', 'rover.rviz')],
         ),
-    ]
-
-
-def generate_launch_description():
-    return LaunchDescription([
-        DeclareLaunchArgument(
-            'config_dir',
-            default_value='default',
-            choices=['default', 'with_arm', 'with_science'],
-            description='Select which generated rover configuration to display',
-        ),
-        OpaqueFunction(function=launch_setup),
     ])

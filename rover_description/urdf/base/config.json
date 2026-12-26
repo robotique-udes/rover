@@ -1,10 +1,10 @@
 {
     "url": "https://robotiqueudes.onshape.com/documents/c7a0c079c1b633917d43b890/w/b8298816d9153c5f5a1d7df4/e/2bb50fec802102bf68f9e1c9",
     "output_format": "urdf",
-    "output_filename": "rover",
+    "output_filename": "base",
     "assets_directory": "assets",
     "configuration": "Configuration=Default",
-    "robot_name": "rover",
+    "robot_name": "base",
     "rename_dofs": {
         "rockers_v3_single_rocker_assembly_rocker_arm_assembly_wheel_1_1": "wheel_left_front",
         "rockers_v3_single_rocker_assembly_rocker_arm_assembly_wheel_1_2": "wheel_left_back",
@@ -15,5 +15,6 @@
     },
     "include_configuration_suffix": false,
     "post_import_commands" : [
+        "cd $(git rev-parse --show-toplevel)/rover_description && python3 scripts/normalize_urdf.py urdf/base/base.urdf",
         "echo 'Import done'"]
 }
