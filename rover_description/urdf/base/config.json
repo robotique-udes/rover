@@ -5,6 +5,8 @@
     "assets_directory": "assets",
     "configuration": "Configuration=Default",
     "robot_name": "base",
+    "simplify_stls": true,
+    "max_stl_size": 0.25,
     "rename_dofs": {
         "rockers_v3_single_rocker_assembly_rocker_arm_assembly_wheel_1_1": "wheel_left_front",
         "rockers_v3_single_rocker_assembly_rocker_arm_assembly_wheel_1_2": "wheel_left_back",
