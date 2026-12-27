@@ -11,7 +11,7 @@ The module name is the name of the folder. The script can safely be run many tim
     3. base only: orients the wheel axes so that a positive velocity always drives the rover forward
     4. base only: orients the rocker axes the same way and links the rockers, the differential bar makes them
        turn by opposite angles. Their zero is where the front and back wheels are level with the chassis,
-       whatever their angle was in the CAD
+       whatever their angle was in the CAD. They are limited to +/- ROCKER_LIMIT
     5. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base
     6. warns when expected joints are missing or fixed
 """
@@ -26,6 +26,8 @@ BASE_MODULE = 'base'
 WHEEL_JOINTS = ['wheel_left_front', 'wheel_left_back', 'wheel_right_front', 'wheel_right_back']
 # The first rocker is free, the second one mimics it
 ROCKER_JOINTS = ['rocker_left', 'rocker_right']
+# Past this angle (rad) a wheel goes over the chassis
+ROCKER_LIMIT = 0.3
 
 # Joints that must move in each module, keep equal to urdf/ros2_control/<module>.ros2_control.xacro
 EXPECTED_JOINTS = {
@@ -151,6 +153,14 @@ def zero_rockers(urdf):
     return urdf
 
 
+def limit_rockers(urdf):
+    for joint_name in ROCKER_JOINTS:
+        pattern = rf'(<joint name="{joint_name}"(?:(?!</joint>).)*?<limit [^>]*?lower=")[^"]*(" upper=")[^"]*'
+        urdf = re.sub(pattern, lambda match: f'{match.group(1)}{-ROCKER_LIMIT:g}{match.group(2)}{ROCKER_LIMIT:g}',
+                      urdf, count=1, flags=re.DOTALL)
+    return urdf
+
+
 def link_rockers(urdf):
     leader, follower = ROCKER_JOINTS
 
@@ -181,7 +191,7 @@ def normalize(urdf, module):
     if module == BASE_MODULE:
         urdf = rename_links(urdf, lambda name: 'chassis' if name == root_link else name)
         urdf = orient_joints_left(urdf, robot, WHEEL_JOINTS + ROCKER_JOINTS)
-        return link_rockers(zero_rockers(urdf))
+        return link_rockers(limit_rockers(zero_rockers(urdf)))
 
     prefix = f'{module}_'
     urdf = rename_links(urdf, lambda name: f'{prefix}base' if name == root_link else add_prefix(name, prefix))

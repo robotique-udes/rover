@@ -2504,7 +2504,7 @@
     <parent link="chassis"/>
     <child link="single_rocker_assembly"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="10" velocity="10" lower="-3.14159265359" upper="3.14159265359"/>
+    <limit effort="10" velocity="10" lower="-0.3" upper="0.3"/>
     <mimic joint="rocker_left" multiplier="-1"/>
   </joint>
   <!-- Link single_rocker_assembly_2 -->
@@ -3465,6 +3465,6 @@
     <parent link="chassis"/>
     <child link="single_rocker_assembly_2"/>
     <axis xyz="0 0 1"/>
-    <limit effort="10" velocity="10" lower="-3.14159265359" upper="3.14159265359"/>
+    <limit effort="10" velocity="10" lower="-0.3" upper="0.3"/>
   </joint>
 </robot>
