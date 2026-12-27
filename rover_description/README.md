@@ -32,6 +32,7 @@ Don't edit `urdf/base/base.urdf` by hand, the next import overwrites it. Change 
    ```bash
    sudo apt install pipx
    pipx install onshape-to-robot    # or: pipx upgrade onshape-to-robot
+   pipx inject onshape-to-robot pymeshlab
    ```
 2. In Onshape, open the rover assembly and export it with the **onshape-to-robot** extension from the App Store.
 3. Replace `urdf/base/robot.pkl` and the `urdf/base/assets/` folder with the exported ones. Both must come from the same export.
@@ -41,6 +42,8 @@ Don't edit `urdf/base/base.urdf` by hand, the next import overwrites it. Change 
    onshape-to-robot base --convert
    ```
    **Don't forget `--convert`**, without it everything is downloaded again with your API keys.
+
+   It also simplifies the meshes bigger than 0.25 MB (`max_stl_size` in `config.json`). If you see "No pymeshlab", the meshes were **not** simplified: run the `pipx inject` command above, then convert again.
 5. View the model to check it, then commit `base.urdf` and `assets/` together. `robot.pkl` and the `.part` files are ignored by git.
 
 Only commit a new import when the model really changed: every version of the meshes stays in the git history.
