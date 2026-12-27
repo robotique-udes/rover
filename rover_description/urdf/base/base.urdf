@@ -2500,11 +2500,12 @@
   </joint>
   <!-- Joint from center_tube_772 to single_rocker_assembly -->
   <joint name="rocker_right" type="revolute">
-    <origin xyz="-0.358953 -0.172058 0.0172136" rpy="-1.5708 -0.0127814 1.5708"/>
+    <origin xyz="-0.358953 -0.172058 0.0172136" rpy="-1.5708 0.00110621717 1.57079995"/>
     <parent link="chassis"/>
     <child link="single_rocker_assembly"/>
-    <axis xyz="0 0 1"/>
+    <axis xyz="0 0 -1"/>
     <limit effort="10" velocity="10" lower="-3.14159265359" upper="3.14159265359"/>
+    <mimic joint="rocker_left" multiplier="-1"/>
   </joint>
   <!-- Link single_rocker_assembly_2 -->
   <link name="single_rocker_assembly_2">
@@ -3460,7 +3461,7 @@
   </joint>
   <!-- Joint from center_tube_772 to single_rocker_assembly_2 -->
   <joint name="rocker_left" type="revolute">
-    <origin xyz="0.353047 -0.172058 0.0172136" rpy="-1.5708 0.0140653 -1.5708"/>
+    <origin xyz="0.353047 -0.172058 0.0172136" rpy="-1.5708 0.00110621717 -1.57079995"/>
     <parent link="chassis"/>
     <child link="single_rocker_assembly_2"/>
     <axis xyz="0 0 1"/>

@@ -9,7 +9,7 @@ bs rover_description
 ros2 launch rover_description view_rover.launch.py
 ```
 
-RViz opens with sliders to move the wheels and the rockers.
+RViz opens with sliders to move the wheels and the rockers. The rockers have a single slider (`rocker_left`): the differential bar makes `rocker_right` turn by the opposite angle.
 
 ## What's inside
 

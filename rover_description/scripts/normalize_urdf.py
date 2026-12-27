@@ -9,8 +9,11 @@ The module name is the name of the folder. The script can safely be run many tim
     2. renames the root link (its name comes from a CAD part and can change): "chassis" for the base,
        "<module>_base" for the others
     3. base only: orients the wheel axes so that a positive velocity always drives the rover forward
-    4. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base
-    5. warns when expected joints are missing or fixed
+    4. base only: orients the rocker axes the same way and links the rockers, the differential bar makes them
+       turn by opposite angles. Their zero is where the front and back wheels are level with the chassis,
+       whatever their angle was in the CAD
+    5. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base
+    6. warns when expected joints are missing or fixed
 """
 import re
 import sys
@@ -21,15 +24,17 @@ import numpy as np
 
 BASE_MODULE = 'base'
 WHEEL_JOINTS = ['wheel_left_front', 'wheel_left_back', 'wheel_right_front', 'wheel_right_back']
+# The first rocker is free, the second one mimics it
+ROCKER_JOINTS = ['rocker_left', 'rocker_right']
 
 # Joints that must move in each module, keep equal to urdf/ros2_control/<module>.ros2_control.xacro
 EXPECTED_JOINTS = {
-    BASE_MODULE: WHEEL_JOINTS + ['rocker_left', 'rocker_right'],
+    BASE_MODULE: WHEEL_JOINTS + ROCKER_JOINTS,
     'arm': ['JL', 'J0', 'J1', 'J2', 'GRIPPER_TILT', 'GRIPPER_ROT', 'GRIPPER_CLOSE'],
 }
 
 # In the CAD, the rover faces -Y with Z up, so its left side is +X.
-# A wheel turning around the left axis (right-hand rule) drives forward.
+# A wheel turning around the left axis (right-hand rule) drives forward, a rocker lowers its front.
 CAD_LEFT = np.array([1.0, 0.0, 0.0])
 
 
@@ -44,6 +49,14 @@ def rotation_from_rpy(rpy):
     return rot_z @ rot_y @ rot_x
 
 
+def rpy_from_rotation(rotation):
+    return np.array([
+        np.arctan2(rotation[2, 1], rotation[2, 2]),
+        np.arctan2(-rotation[2, 0], np.hypot(rotation[2, 1], rotation[2, 2])),
+        np.arctan2(rotation[1, 0], rotation[0, 0]),
+    ])
+
+
 def parse_vector(text):
     return np.array([float(value) for value in text.split()])
 
@@ -54,6 +67,18 @@ def find_root_link(robot):
     if len(roots) != 1:
         sys.exit(f'ERROR: expected exactly one root link, found {roots}')
     return roots[0]
+
+
+def position_in_root_frame(robot, joint_name):
+    joints = {joint.get('name'): joint for joint in robot.findall('joint')}
+    joint_by_child = {joint.find('child').get('link'): joint for joint in joints.values()}
+    joint = joints[joint_name]
+    position = np.zeros(3)
+    while joint is not None:
+        origin = joint.find('origin')
+        position = rotation_from_rpy(parse_vector(origin.get('rpy'))) @ position + parse_vector(origin.get('xyz'))
+        joint = joint_by_child.get(joint.find('parent').get('link'))
+    return position
 
 
 def axis_in_root_frame(robot, joint_name):
@@ -91,14 +116,50 @@ def add_prefix(name, prefix):
     return name if name.startswith(prefix) else prefix + name
 
 
-def orient_wheels(urdf, robot):
-    for joint_name in WHEEL_JOINTS:
+def orient_joints_left(urdf, robot, joint_names):
+    for joint_name in joint_names:
         alignment = axis_in_root_frame(robot, joint_name) @ CAD_LEFT
         if abs(alignment) < 0.9:
             sys.exit(f'ERROR: "{joint_name}" does not turn around the left-right axis of the rover')
         if alignment < 0.0:
             urdf = flip_axis(urdf, joint_name)
     return urdf
+
+
+def zero_rockers(urdf):
+    robot = ET.fromstring(urdf.encode('utf-8'))
+    for joint_name in ROCKER_JOINTS:
+        wheel = joint_name.replace('rocker', 'wheel')
+        back_to_front = position_in_root_frame(robot, f'{wheel}_front') - position_in_root_frame(robot, f'{wheel}_back')
+        # Angle around CAD_LEFT, positive when the front is too low (the rover faces -Y)
+        angle = np.arctan2(-back_to_front[2], -back_to_front[1])
+        if abs(angle) < 1e-6:
+            continue
+
+        # The axis is +Z or -Z in the joint frame, so the correction is a rotation around Z
+        joint = next(joint for joint in robot.findall('joint') if joint.get('name') == joint_name)
+        axis = parse_vector(joint.find('axis').get('xyz'))
+        if not np.allclose(np.abs(axis), [0.0, 0.0, 1.0]):
+            sys.exit(f'ERROR: the axis of "{joint_name}" must be Z or -Z, got {axis}')
+        rotation = rotation_from_rpy(parse_vector(joint.find('origin').get('rpy')))
+        rotation = rotation @ rotation_from_rpy([0.0, 0.0, -angle * axis[2]])
+
+        rpy = ' '.join(f'{value:.9g}' for value in rpy_from_rotation(rotation))
+        pattern = rf'(<joint name="{joint_name}"(?:(?!</joint>).)*?<origin [^>]*rpy=")[^"]*'
+        urdf = re.sub(pattern, lambda match: match.group(1) + rpy, urdf, count=1, flags=re.DOTALL)
+        print(f'"{joint_name}" was {np.degrees(angle):+.2f} deg from level in the CAD, corrected')
+    return urdf
+
+
+def link_rockers(urdf):
+    leader, follower = ROCKER_JOINTS
+
+    def set_mimic(match):
+        joint = re.sub(r'\s*<mimic [^>]*/>', '', match.group(1))
+        return f'{joint}\n    <mimic joint="{leader}" multiplier="-1"/>{match.group(2)}'
+
+    pattern = rf'(<joint name="{follower}"(?:(?!</joint>).)*?)(\s*</joint>)'
+    return re.sub(pattern, set_mimic, urdf, count=1, flags=re.DOTALL)
 
 
 def warn_missing_joints(robot, module):
@@ -119,7 +180,8 @@ def normalize(urdf, module):
 
     if module == BASE_MODULE:
         urdf = rename_links(urdf, lambda name: 'chassis' if name == root_link else name)
-        return orient_wheels(urdf, robot)
+        urdf = orient_joints_left(urdf, robot, WHEEL_JOINTS + ROCKER_JOINTS)
+        return link_rockers(zero_rockers(urdf))
 
     prefix = f'{module}_'
     urdf = rename_links(urdf, lambda name: f'{prefix}base' if name == root_link else add_prefix(name, prefix))
