@@ -37,7 +37,7 @@
   <joint name="base_link_to_chassis" type="fixed">
     <parent link="base_link"/>
     <child link="chassis"/>
-    <origin xyz="-0.170 0.003 -0.0172" rpy="0 0 ${pi / 2}"/>
+    <origin xyz="-0.172 0.003 -0.0172" rpy="0 0 ${pi / 2}"/>
   </joint>
 
   <!-- Arm -->

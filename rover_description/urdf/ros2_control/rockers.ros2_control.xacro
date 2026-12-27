@@ -1,25 +1,27 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="rocker_interfaces" params="name">
-    <joint name="${name}">
-      <command_interface name="position"/>
-      <state_interface name="position">
-        <param name="initial_value">0.0</param>
-      </state_interface>
-      <state_interface name="velocity"/>
-    </joint>
-  </xacro:macro>
-
   <!-- Always simulated: the rover has no rocker motor or encoder on the CAN bus.
-       Replace the plugin if rocker hardware is added. -->
+       Replace the plugin if rocker hardware is added.
+       rocker_right has no command: it mimics rocker_left with a -1 ratio (see <mimic> in base.urdf). -->
   <xacro:macro name="rockers_ros2_control">
     <ros2_control name="Rockers" type="system">
       <hardware>
         <plugin>mock_components/GenericSystem</plugin>
         <param name="calculate_dynamics">true</param>
       </hardware>
-      <xacro:rocker_interfaces name="rocker_left"/>
-      <xacro:rocker_interfaces name="rocker_right"/>
+      <joint name="rocker_left">
+        <command_interface name="position"/>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="rocker_right">
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+      </joint>
     </ros2_control>
   </xacro:macro>
 </robot>
