@@ -36,10 +36,11 @@ diff_drive_controller:
     angular.z.max_velocity: 3.0       # rad/s, about max_speed / (wheel_separation / 2)
     angular.z.min_velocity: -3.0
 
-# Rockers, commanded with a Float64MultiArray [left, right] in rad on /rocker_controller/commands
+# Rockers, commanded with a Float64MultiArray [left] in rad on /rocker_controller/commands
+# rocker_right follows with the opposite angle (<mimic> in rover_description/urdf/base/base.urdf)
 rocker_controller:
   ros__parameters:
-    joints: ["rocker_left", "rocker_right"]
+    joints: ["rocker_left"]
     interface_name: position
 
 # Arm (only started with tool:=arm), commanded with a Float64MultiArray of velocities on /arm_controller/commands,
