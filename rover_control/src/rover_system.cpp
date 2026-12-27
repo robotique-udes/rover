@@ -1,21 +1,14 @@
 #include "rover_control/rover_system.hpp"
 
 #include <algorithm>
-#include <chrono>
 #include <cmath>
 #include <map>
+#include <optional>
 
 #include <pluginlib/class_list_macros.hpp>
 
 namespace rover_control
 {
-
-    namespace
-    {
-        // Keep equal to TELEOP_DEADLINE and TELEOP_LEASE_DURATION in rover_drive_train/src/arbitration.cpp
-        constexpr std::chrono::milliseconds COMMAND_DEADLINE{200};
-        constexpr std::chrono::milliseconds COMMAND_LEASE_DURATION{300};
-    }  // namespace
 
     hardware_interface::CallbackReturn RoverSystem::on_init(const hardware_interface::HardwareComponentInterfaceParams& params_)
     {
@@ -24,42 +17,57 @@ namespace rover_control
             return CallbackReturn::ERROR;
         }
 
-        auto param = [this](const std::string& key_, const std::string& fallback_)
+        const rclcpp::Logger logger = rclcpp::get_logger("RoverSystem");
+
+        auto param = [this](const std::string& key_) -> std::optional<std::string>
         {
             auto it = info_.hardware_parameters.find(key_);
-            return it != info_.hardware_parameters.end() ? it->second : fallback_;
+            if (it == info_.hardware_parameters.end())
+            {
+                return std::nullopt;
+            }
+            return it->second;
         };
+
+        for (const char* key :
+             {"wheel_radius", "max_speed", "front_left_joint", "rear_left_joint", "front_right_joint", "rear_right_joint"})
+        {
+            if (!param(key))
+            {
+                RCLCPP_FATAL(logger, "Missing hardware parameter '%s'", key);
+                return CallbackReturn::ERROR;
+            }
+        }
 
         try
         {
-            _wheelRadius = std::stod(param("wheel_radius", "0.05"));
-            _maxSpeed = std::stod(param("max_speed", "1.0"));
+            _wheelRadiusM = std::stod(*param("wheel_radius"));
+            _maxSpeedMps = std::stod(*param("max_speed"));
         }
         catch (const std::exception& e)
         {
-            RCLCPP_FATAL(rclcpp::get_logger("RoverSystem"), "Bad numeric hardware parameter: %s", e.what());
+            RCLCPP_FATAL(logger, "Bad numeric hardware parameter: %s", e.what());
             return CallbackReturn::ERROR;
         }
-        if (_wheelRadius <= 0.0 || _maxSpeed <= 0.0)
+        if (_wheelRadiusM <= 0.0 || _maxSpeedMps <= 0.0)
         {
-            RCLCPP_FATAL(rclcpp::get_logger("RoverSystem"), "wheel_radius and max_speed must be > 0");
+            RCLCPP_FATAL(logger, "wheel_radius and max_speed must be > 0");
             return CallbackReturn::ERROR;
         }
-        _commandTopic = param("command_topic", _commandTopic);
+        _commandTopic = param("command_topic").value_or(_commandTopic);
 
-        // Joint name -> motor slot. Names can be overridden with hardware parameters.
+        if (info_.joints.size() != WHEEL_COUNT)
+        {
+            RCLCPP_FATAL(logger, "Expected %zu wheel joints, got %zu", WHEEL_COUNT, info_.joints.size());
+            return CallbackReturn::ERROR;
+        }
+
         const std::map<std::string, int> nameToMotor = {
-            {param("front_left_joint", "left_front_wheel_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_FRONT_LEFT},
-            {param("rear_left_joint", "left_rear_wheel_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_REAR_LEFT},
-            {param("front_right_joint", "right_front_wheel_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_FRONT_RIGHT},
-            {param("rear_right_joint", "right_rear_wheel_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_REAR_RIGHT},
+            {*param("front_left_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_FRONT_LEFT},
+            {*param("rear_left_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_REAR_LEFT},
+            {*param("front_right_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_FRONT_RIGHT},
+            {*param("rear_right_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_REAR_RIGHT},
         };
-
-        if (info_.joints.size() != 4)
-        {
-            RCLCPP_FATAL(rclcpp::get_logger("RoverSystem"), "Expected 4 wheel joints, got %zu", info_.joints.size());
-            return CallbackReturn::ERROR;
-        }
 
         _motorIndex.clear();
         for (const auto& joint : info_.joints)
@@ -67,22 +75,21 @@ namespace rover_control
             auto it = nameToMotor.find(joint.name);
             if (it == nameToMotor.end())
             {
-                RCLCPP_FATAL(rclcpp::get_logger("RoverSystem"), "Unknown joint '%s'", joint.name.c_str());
+                RCLCPP_FATAL(logger, "Unknown joint '%s'", joint.name.c_str());
                 return CallbackReturn::ERROR;
             }
             if (joint.command_interfaces.size() != 1 || joint.command_interfaces[0].name != hardware_interface::HW_IF_VELOCITY)
             {
-                RCLCPP_FATAL(rclcpp::get_logger("RoverSystem"),
-                             "Joint '%s' needs exactly one velocity command interface",
-                             joint.name.c_str());
+                RCLCPP_FATAL(logger, "Joint '%s' needs exactly one velocity command interface", joint.name.c_str());
                 return CallbackReturn::ERROR;
             }
             _motorIndex.push_back(it->second);
         }
 
-        _hwCommands.assign(4, 0.0);
-        _hwPositions.assign(4, 0.0);
-        _hwVelocities.assign(4, 0.0);
+        _hwCommandsRadPerSec.assign(WHEEL_COUNT, 0.0);
+        _hwPositionsRad.assign(WHEEL_COUNT, 0.0);
+        _hwVelocitiesRadPerSec.assign(WHEEL_COUNT, 0.0);
+        _sentVelocitiesRadPerSec.assign(WHEEL_COUNT, 0.0);
         return CallbackReturn::SUCCESS;
     }
 
@@ -91,8 +98,8 @@ namespace rover_control
         std::vector<hardware_interface::StateInterface> out;
         for (size_t i = 0; i < info_.joints.size(); ++i)
         {
-            out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_POSITION, &_hwPositions[i]);
-            out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_VELOCITY, &_hwVelocities[i]);
+            out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_POSITION, &_hwPositionsRad[i]);
+            out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_VELOCITY, &_hwVelocitiesRadPerSec[i]);
         }
         return out;
     }
@@ -102,7 +109,7 @@ namespace rover_control
         std::vector<hardware_interface::CommandInterface> out;
         for (size_t i = 0; i < info_.joints.size(); ++i)
         {
-            out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_VELOCITY, &_hwCommands[i]);
+            out.emplace_back(info_.joints[i].name, hardware_interface::HW_IF_VELOCITY, &_hwCommandsRadPerSec[i]);
         }
         return out;
     }
@@ -111,8 +118,7 @@ namespace rover_control
     {
         _node = rclcpp::Node::make_shared("rover_hardware_interface");
 
-        // Must offer at least what rover_drive_train/arbitration requests, otherwise it receives nothing.
-        // Lets arbitration stop the motors if ros2_control crashes or freezes.
+        // Must match what arbitration requests, otherwise it receives nothing
         rclcpp::QoS commandQos(rclcpp::KeepLast(1));
         commandQos.reliable();
         commandQos.durability_volatile();
@@ -134,27 +140,27 @@ namespace rover_control
 
     hardware_interface::CallbackReturn RoverSystem::on_activate(const rclcpp_lifecycle::State&)
     {
-        std::fill(_hwCommands.begin(), _hwCommands.end(), 0.0);
-        std::fill(_hwVelocities.begin(), _hwVelocities.end(), 0.0);
+        std::fill(_hwCommandsRadPerSec.begin(), _hwCommandsRadPerSec.end(), 0.0);
+        std::fill(_hwVelocitiesRadPerSec.begin(), _hwVelocitiesRadPerSec.end(), 0.0);
+        std::fill(_sentVelocitiesRadPerSec.begin(), _sentVelocitiesRadPerSec.end(), 0.0);
         return CallbackReturn::SUCCESS;
     }
 
     hardware_interface::CallbackReturn RoverSystem::on_deactivate(const rclcpp_lifecycle::State&)
     {
-        std::fill(_hwCommands.begin(), _hwCommands.end(), 0.0);
+        std::fill(_hwCommandsRadPerSec.begin(), _hwCommandsRadPerSec.end(), 0.0);
         this->publishZero();
         return CallbackReturn::SUCCESS;
     }
 
     hardware_interface::return_type RoverSystem::read(const rclcpp::Time&, const rclcpp::Duration& period_)
     {
-        // TODO: replace with real feedback from the CAN node (wheel position/velocity in rad, rad/s).
-        // Until then the state is a loopback of the command, so odometry is open-loop.
-        const double dt = period_.seconds();
-        for (size_t i = 0; i < _hwCommands.size(); ++i)
+        // TODO: read the wheel positions and velocities from the CAN node, this loopback makes the odometry open-loop
+        const double dtSec = period_.seconds();
+        for (size_t i = 0; i < _sentVelocitiesRadPerSec.size(); ++i)
         {
-            _hwVelocities[i] = _hwCommands[i];
-            _hwPositions[i] += _hwCommands[i] * dt;
+            _hwVelocitiesRadPerSec[i] = _sentVelocitiesRadPerSec[i];
+            _hwPositionsRad[i] += _sentVelocitiesRadPerSec[i] * dtSec;
         }
         return return_type::OK;
     }
@@ -163,36 +169,47 @@ namespace rover_control
     {
         if (!_pub_motorCmd)
         {
+            std::fill(_sentVelocitiesRadPerSec.begin(), _sentVelocitiesRadPerSec.end(), 0.0);
             return return_type::OK;
         }
 
-        rover_msgs::msg::PropulsionMotor msg;
-        for (size_t i = 0; i < _hwCommands.size(); ++i)
+        if (!std::all_of(_hwCommandsRadPerSec.begin(),
+                         _hwCommandsRadPerSec.end(),
+                         [](double cmd_)
+                         {
+                             return std::isfinite(cmd_);
+                         }))
         {
-            double cmd = _hwCommands[i];
-            if (!std::isfinite(cmd))
-            {
-                cmd = 0.0;
-            }
-            const double normalized = cmd * _wheelRadius / _maxSpeed;  // rad/s -> m/s -> -1..1
-            msg.target_speed[_motorIndex[i]] = static_cast<float>(std::clamp(normalized, -1.0, 1.0));
+            this->publishZero();
+            return return_type::OK;
+        }
+
+        std::vector<double> normalized(_hwCommandsRadPerSec.size());
+        double fastest = 1.0;
+        for (size_t i = 0; i < _hwCommandsRadPerSec.size(); ++i)
+        {
+            normalized[i] = _hwCommandsRadPerSec[i] * _wheelRadiusM / _maxSpeedMps;
+            fastest = std::max(fastest, std::abs(normalized[i]));
+        }
+
+        // Scale every wheel by the same ratio to keep the turning radius
+        rover_msgs::msg::PropulsionMotor msg;
+        for (size_t i = 0; i < normalized.size(); ++i)
+        {
+            msg.target_speed[_motorIndex[i]] = static_cast<float>(normalized[i] / fastest);
+            _sentVelocitiesRadPerSec[i] = _hwCommandsRadPerSec[i] / fastest;
         }
         _pub_motorCmd->publish(msg);
         return return_type::OK;
     }
 
-    void RoverSystem::publishZero()
+    void RoverSystem::publishZero(void)
     {
-        if (!_pub_motorCmd)
+        std::fill(_sentVelocitiesRadPerSec.begin(), _sentVelocitiesRadPerSec.end(), 0.0);
+        if (_pub_motorCmd)
         {
-            return;
+            _pub_motorCmd->publish(rover_msgs::msg::PropulsionMotor());
         }
-        rover_msgs::msg::PropulsionMotor msg;
-        for (auto& s : msg.target_speed)
-        {
-            s = 0.0f;
-        }
-        _pub_motorCmd->publish(msg);
     }
 
 }  // namespace rover_control

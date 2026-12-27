@@ -1,6 +1,6 @@
 #pragma once
 
-#include <array>
+#include <chrono>
 #include <string>
 #include <vector>
 
@@ -18,6 +18,11 @@ namespace rover_control
 
     class RoverSystem : public hardware_interface::SystemInterface
     {
+        static constexpr size_t WHEEL_COUNT = 4UL;
+        // Keep equal to TELEOP_DEADLINE and TELEOP_LEASE_DURATION in rover_drive_train/src/arbitration.cpp
+        static constexpr std::chrono::milliseconds COMMAND_DEADLINE{200};
+        static constexpr std::chrono::milliseconds COMMAND_LEASE_DURATION{300};
+
       public:
         using CallbackReturn = hardware_interface::CallbackReturn;
         using return_type = hardware_interface::return_type;
@@ -35,18 +40,19 @@ namespace rover_control
         return_type write(const rclcpp::Time& time_, const rclcpp::Duration& period_) override;
 
       private:
-        void publishZero();
+        void publishZero(void);
 
-        // Hardware parameters (set in the <ros2_control><hardware> block)
-        double _wheelRadius{0.05};  // m
-        double _maxSpeed{1.0};      // m/s that corresponds to a normalized target of 1.0
-        std::string _commandTopic{"/rover/drive_train/wheels_cmd_telelop"};
+        double _wheelRadiusM = 0.0;
+        double _maxSpeedMps = 0.0;  // Sent as a target_speed of 1.0
+        // TODO: wheels_cmd_request once arbitration is before ros2_control
+        std::string _commandTopic = "/rover/drive_train/wheels_cmd_telelop";
 
-        // Per joint (same order as info_.joints)
-        std::vector<double> _hwCommands;    // rad/s
-        std::vector<double> _hwPositions;   // rad
-        std::vector<double> _hwVelocities;  // rad/s
-        std::vector<int> _motorIndex;       // index into PropulsionMotor::target_speed
+        // Indexed like info_.joints
+        std::vector<double> _hwCommandsRadPerSec;
+        std::vector<double> _hwPositionsRad;
+        std::vector<double> _hwVelocitiesRadPerSec;
+        std::vector<double> _sentVelocitiesRadPerSec;
+        std::vector<int> _motorIndex;
 
         rclcpp::Node::SharedPtr _node;
         rclcpp::Publisher<rover_msgs::msg::PropulsionMotor>::SharedPtr _pub_motorCmd;
