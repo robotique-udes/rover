@@ -19,6 +19,12 @@ struct sCoordinate
     float longitude = 0.0F;
 };
 
+struct sSweep
+{
+    float startAngle;  // rad
+    float speed;       // rad/s
+};
+
 class PanoramaProcessor
 {
   private:
@@ -28,7 +34,8 @@ class PanoramaProcessor
     static constexpr float MAX_PAN_ANGLE = 360.0F;               // deg
     static constexpr float MIDDLE_PAN_ANGLE = 180.0F;            // degs
     static constexpr float POSITION_TOLERANCE = 0.05F;           // rad
-    static constexpr const std::chrono::milliseconds STITCH_TIMEOUT_MS = std::chrono::milliseconds(2'000U);
+    static constexpr float PTZ_MAX_SPEED = 10.0F;                // rad/s, same as the GUI, limited by the servo
+    static constexpr uint64_t FRAME_PERIOD_MS = 500UL;           // Stitching time grows quickly with the number of frames
     static constexpr const std::chrono::milliseconds ANGLE_WAIT_TIMEOUT_MS = std::chrono::milliseconds(2'500U);
     static constexpr const std::chrono::milliseconds SHUTDOWN_LIMIT_MS = std::chrono::milliseconds(6'000U);
     static constexpr float CROP_PERCENT = 0.10F;
@@ -67,6 +74,8 @@ class PanoramaProcessor
     bool validateRequest(const rover_msgs::srv::Panorama::Request& request_, rover_msgs::srv::Panorama::Response& response_);
     bool captureFrames(const rover_msgs::srv::Panorama::Request& request_,
                        rover_msgs::srv::Panorama::Response& response_,
+                       Constants::CameraInfo::eCamNames id_,
+                       sSweep sweep_,
                        std::vector<cv::Mat>& frames_);
     void annotatePanorama(cv::Mat& pano_, const std::string& name_, sCoordinate coordinates_);
     bool prepareOutputPath(const rover_msgs::srv::Panorama::Request& request_,
@@ -74,7 +83,8 @@ class PanoramaProcessor
                            std::string& filename_);
     bool savePanorama(rover_msgs::srv::Panorama::Response& response_, const std::string& filename_, const cv::Mat& pano_);
     std::optional<cv::Mat> warpCorrection(const cv::Mat& pano_, rover_msgs::srv::Panorama::Response& response_);
-    void rotateCamera(std::chrono::milliseconds duration_, Constants::CameraInfo::eCamNames id_);
+    sSweep moveToStart(std::chrono::milliseconds duration_, Constants::CameraInfo::eCamNames id_);
+    void setPanCmd(Constants::CameraInfo::eCamNames id_, float angle_);
     void waitForAngle(Constants::CameraInfo::eCamNames id_, float angle_);
     std::optional<std::string> getFolderPath(const std::string& basePath_);
     std::optional<cv::Mat> stitchFrames(std::vector<cv::Mat>& frames_, rover_msgs::srv::Panorama::Response& response_);

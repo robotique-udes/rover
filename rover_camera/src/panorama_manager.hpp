@@ -1,6 +1,7 @@
 #include "panorama_processor.hpp"
 
 #include <array>
+#include <mutex>
 #include <rclcpp/rclcpp.hpp>
 #include <rover_msgs/msg/gps.hpp>
 
@@ -22,8 +23,12 @@ class PanoramaManager : public rclcpp::Node
     void CB_srvPanorama(const rover_msgs::srv::Panorama::Request& request_, rover_msgs::srv::Panorama::Response& response_);
     void setGpsPosition(const rover_msgs::msg::Gps& gpsMessage_);
 
+    // The panorama service blocks for several seconds. It needs its own group so that the default group (CameraInterface timers,
+    // PTZ status and GPS) keeps running meanwhile. Must be stored, the node only keeps a weak reference.
+    rclcpp::CallbackGroup::SharedPtr _cbGroup_panorama;
     rclcpp::Service<rover_msgs::srv::Panorama>::SharedPtr _srv_panorama;
     rclcpp::Subscription<rover_msgs::msg::Gps>::SharedPtr _sub_gps;
+    std::mutex _gpsMutex;
     sCoordinate _sGpsCoordinates;
     std::array<std::unique_ptr<PanoramaProcessor>, std::to_underlying(Constants::CameraInfo::eCamNames::eLast)>
         _panoramaProcessors;

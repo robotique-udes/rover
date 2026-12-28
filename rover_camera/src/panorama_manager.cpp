@@ -3,13 +3,16 @@
 PanoramaManager::PanoramaManager():
     Node("PanoramaManager")
 {
-    _srv_panorama
-        = this->create_service<rover_msgs::srv::Panorama>(PANORAMA_SERVICE_NAME,
-                                                          [this](const rover_msgs::srv::Panorama::Request::SharedPtr& request_,
-                                                                 const rover_msgs::srv::Panorama::Response::SharedPtr& response_)
-                                                          {
-                                                              this->CB_srvPanorama(*request_, *response_);
-                                                          });
+    _cbGroup_panorama = this->create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
+    _srv_panorama = this->create_service<rover_msgs::srv::Panorama>(
+        PANORAMA_SERVICE_NAME,
+        [this](const rover_msgs::srv::Panorama::Request::SharedPtr& request_,
+               const rover_msgs::srv::Panorama::Response::SharedPtr& response_)
+        {
+            this->CB_srvPanorama(*request_, *response_);
+        },
+        rclcpp::ServicesQoS(),
+        _cbGroup_panorama);
 
     _sub_gps = this->create_subscription<rover_msgs::msg::Gps>(TOPIC_GPS_NAME,
                                                                QOS_DEFAULT,
@@ -30,11 +33,18 @@ void PanoramaManager::CB_srvPanorama(const rover_msgs::srv::Panorama::Request& r
         return;
     }
 
-    _panoramaProcessors[std::to_underlying(*idCam)]->execute(request_, response_, *idCam, _sGpsCoordinates);
+    sCoordinate coordinates;
+    {
+        std::lock_guard<std::mutex> lock(_gpsMutex);
+        coordinates = _sGpsCoordinates;
+    }
+
+    _panoramaProcessors[std::to_underlying(*idCam)]->execute(request_, response_, *idCam, coordinates);
 }
 
 void PanoramaManager::setGpsPosition(const rover_msgs::msg::Gps& gpsMsg_)
 {
+    std::lock_guard<std::mutex> lock(_gpsMutex);
     _sGpsCoordinates.latitude = gpsMsg_.latitude;
     _sGpsCoordinates.longitude = gpsMsg_.longitude;
 }

@@ -80,10 +80,10 @@ void PanoramaProcessor::handlePanoramaRequest(const rover_msgs::srv::Panorama::R
         return;
     }
     std::chrono::milliseconds duration = std::chrono::milliseconds(request_.duration);
-    this->rotateCamera(duration, id_);
+    sSweep sweep = this->moveToStart(duration, id_);
 
     std::vector<cv::Mat> frames;
-    if (!this->captureFrames(request_, response_, frames))
+    if (!this->captureFrames(request_, response_, id_, sweep, frames))
     {
         return;
     }
@@ -157,27 +157,24 @@ std::optional<cv::Mat> PanoramaProcessor::stitchFrames(std::vector<cv::Mat>& fra
         return std::nullopt;
     }
 
+    // Blocks until done: cv::Stitcher can't be cancelled, the duration is bounded by the number of frames (see FRAME_PERIOD_MS)
     cv::Mat pano;
-    std::future<cv::Stitcher::Status> future = std::async(std::launch::async,
-                                                          [&frames_, &pano](void)
-                                                          {
-                                                              cv::Ptr<cv::Stitcher> stitcher
-                                                                  = cv::Stitcher::create(cv::Stitcher::PANORAMA);
-                                                              cv::Stitcher::Status status = stitcher->stitch(frames_, pano);
-                                                              return status;
-                                                          });
-
-    if (future.wait_for(STITCH_TIMEOUT_MS) != std::future_status::ready)
+    cv::Stitcher::Status status = cv::Stitcher::ERR_NEED_MORE_IMGS;
+    try
     {
-        RCLCPP_ERROR(LOGGER, "Stitching timed out after %ld seconds", STITCH_TIMEOUT_MS.count());
-        response_.status = "Stitching timeout after" + std::to_string(STITCH_TIMEOUT_MS.count()) + " ms";
+        status = cv::Stitcher::create(cv::Stitcher::PANORAMA)->stitch(frames_, pano);
+    }
+    catch (const cv::Exception& e)
+    {
+        RCLCPP_ERROR(LOGGER, "OpenCV exception during stitching: %s", e.what());
+        response_.status = std::string("OpenCV exception during stitching: ") + e.what();
         return std::nullopt;
     }
 
-    if (future.get() != cv::Stitcher::OK)
+    if (status != cv::Stitcher::OK)
     {
-        RCLCPP_ERROR(LOGGER, "Stitching failed. Error code: %d", static_cast<int>(future.get()));
-        response_.status = "Stitching failed unexpectedly, check logs for reason";
+        RCLCPP_ERROR(LOGGER, "Stitching failed. Error code: %d", static_cast<int>(status));
+        response_.status = "Stitching failed, error code: " + std::to_string(static_cast<int>(status));
         return std::nullopt;
     }
 
@@ -216,6 +213,8 @@ bool PanoramaProcessor::validateRequest(const rover_msgs::srv::Panorama::Request
 
 bool PanoramaProcessor::captureFrames(const rover_msgs::srv::Panorama::Request& request_,
                                       rover_msgs::srv::Panorama::Response& response_,
+                                      Constants::CameraInfo::eCamNames id_,
+                                      sSweep sweep_,
                                       std::vector<cv::Mat>& frames_)
 {
     std::string pipeline = "rtspsrc location=\"" + request_.camera_url + PIPELINE;
@@ -232,12 +231,21 @@ bool PanoramaProcessor::captureFrames(const rover_msgs::srv::Panorama::Request& 
     cv::Mat frame;
     uint8_t invalidFramesCounter = 0U;
     Chrono<uint64_t, Time::millis> chrono;
-    while (chrono.getTime() < static_cast<uint64_t>(request_.duration))
+    uint64_t nextFrameTime = 0UL;
+    for (uint64_t elapsed = 0UL; elapsed < static_cast<uint64_t>(request_.duration); elapsed = chrono.getTime())
     {
+        // Sweep by moving the target, the PTZ config is sent too slowly (0.5 Hz) to control the speed of the sweep
+        this->setPanCmd(id_, sweep_.startAngle + sweep_.speed * static_cast<float>(elapsed) / 1000.0F);
+
+        // Always read so that the next frame kept is recent
         cap >> frame;
         if (!frame.empty())
         {
-            frames_.push_back(frame.clone());
+            if (elapsed >= nextFrameTime)
+            {
+                frames_.push_back(frame.clone());
+                nextFrameTime = elapsed + FRAME_PERIOD_MS;
+            }
         }
         else
         {
@@ -279,15 +287,15 @@ bool PanoramaProcessor::prepareOutputPath(const rover_msgs::srv::Panorama::Reque
         return false;
     }
     std::string pathFolder = *pathFolderOptional;
-    if (!Folders::createFolder(pathFolder))
+    // createFolder() also returns false when the folder already exists
+    if (!Folders::folderExists(pathFolder) && !Folders::createFolder(pathFolder))
     {
         RCLCPP_ERROR(LOGGER,
                      "Failed to create panorama folder at %s for camera: %s",
                      pathFolder.c_str(),
                      request_.camera_url.c_str());
         response_.success = false;
-        response_.status
-            = "Failed to create screenshots folder or it already exists at " + pathFolder + " for camera: " + request_.camera_url;
+        response_.status = "Failed to create panorama folder at " + pathFolder + " for camera: " + request_.camera_url;
         return false;
     }
 
@@ -320,44 +328,49 @@ bool PanoramaProcessor::savePanorama(rover_msgs::srv::Panorama::Response& respon
     return true;
 }
 
-void PanoramaProcessor::rotateCamera(std::chrono::milliseconds duration_, Constants::CameraInfo::eCamNames id_)
+sSweep PanoramaProcessor::moveToStart(std::chrono::milliseconds duration_, Constants::CameraInfo::eCamNames id_)
 {
-    float totalPanDeg = static_cast<float>(duration_.count()) / 1000.0F * MAX_ROTATION_SPEED_PANORAMA;
-    float targetRotationSpeed = MAX_ROTATION_SPEED_PANORAMA;
-    if (totalPanDeg > MAX_PAN_ANGLE)
+    const float durationS = static_cast<float>(duration_.count()) / 1000.0F;
+    const float totalPanDeg = std::min(durationS * MAX_ROTATION_SPEED_PANORAMA, MAX_PAN_ANGLE);
+
+    sSweep sweep{};
+    sweep.startAngle = degToRad(MIDDLE_PAN_ANGLE - totalPanDeg / 2.0F);
+    sweep.speed = degToRad(totalPanDeg / durationS);
+
+    // Must be set before the first PTZ command: CameraInterface publishes both as soon as one is set, and an empty config stops
+    // the main camera (id 0, max speed 0)
+    this->configPtz(id_, PTZ_MAX_SPEED);
+    this->setPanCmd(id_, sweep.startAngle);
+    this->waitForAngle(id_, sweep.startAngle);
+
+    return sweep;
+}
+
+void PanoramaProcessor::setPanCmd(Constants::CameraInfo::eCamNames id_, float angle_)
+{
+    if (!_cameraInterface)
     {
-        totalPanDeg = MAX_PAN_ANGLE;
-        targetRotationSpeed = MAX_PAN_ANGLE / (static_cast<float>(duration_.count()) / 1000.0F);
+        return;
     }
 
-    // Move to Start Angle
     rover_msgs::msg::CameraControl ptzMsg;
-    float startAngle = degToRad(MIDDLE_PAN_ANGLE - totalPanDeg / 2.0F);
     ptzMsg.pitch = 0.0F;
     ptzMsg.power_on = true;
-    ptzMsg.yaw = startAngle;
+    ptzMsg.yaw = angle_;
     ptzMsg.id_cam = std::to_underlying(id_);
-
-    if (_cameraInterface)
-    {
-        _cameraInterface->setPTZCmd(ptzMsg, id_);
-        this->waitForAngle(id_, startAngle);
-    }
-
-    this->configPtz(id_, degToRad(targetRotationSpeed));
-
-    // Move to Target Angle
-    ptzMsg.yaw = degToRad(MIDDLE_PAN_ANGLE + totalPanDeg / 2.0F);
-    if (_cameraInterface)
-    {
-        _cameraInterface->setPTZCmd(ptzMsg, id_);
-    }
+    _cameraInterface->setPTZCmd(ptzMsg, id_);
 }
 
 void PanoramaProcessor::waitForAngle(Constants::CameraInfo::eCamNames id_, float angle_)
 {
-    std::promise<void> angleReachedPromise;
-    std::future<void> angleReachedFuture = angleReachedPromise.get_future();
+    // Shared with the subscription callback, which can still be running on another thread when this function returns
+    struct sAngleReached
+    {
+        std::promise<void> promise;
+        std::atomic<bool> isSet{false};
+    };
+    std::shared_ptr<sAngleReached> angleReached = std::make_shared<sAngleReached>();
+    std::future<void> angleReachedFuture = angleReached->promise.get_future();
 
     if (rclcpp::Node::SharedPtr lockedNode = _node.lock())
     {
@@ -365,11 +378,12 @@ void PanoramaProcessor::waitForAngle(Constants::CameraInfo::eCamNames id_, float
             = lockedNode->create_subscription<rover_msgs::msg::CameraControl>(
                 TOPIC_CAMERA_PTZ_STATUS,
                 QOS_DEFAULT,
-                [this, &id_, &angle_, &angleReachedPromise](const rover_msgs::msg::CameraControl& msg_)
+                [id_, angle_, angleReached](const rover_msgs::msg::CameraControl& msg_)
                 {
-                    if (msg_.id_cam == std::to_underlying(id_) && std::fabs(msg_.yaw - angle_) < POSITION_TOLERANCE)
+                    if (msg_.id_cam == std::to_underlying(id_) && std::fabs(msg_.yaw - angle_) < POSITION_TOLERANCE
+                        && !angleReached->isSet.exchange(true))
                     {
-                        angleReachedPromise.set_value();
+                        angleReached->promise.set_value();
                     }
                 });
 
