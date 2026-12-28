@@ -194,7 +194,16 @@ def normalize(urdf, module):
         return link_rockers(limit_rockers(zero_rockers(urdf)))
 
     prefix = f'{module}_'
-    urdf = rename_links(urdf, lambda name: f'{prefix}base' if name == root_link else add_prefix(name, prefix))
+    root_name = f'{prefix}base'
+
+    def new_name(name):
+        if name == root_link:
+            return root_name
+        name = add_prefix(name, prefix)
+        # A CAD part named "base" would take the name of the root
+        return f'{name}_part' if name == root_name else name
+
+    urdf = rename_links(urdf, new_name)
     return re.sub(r'(<material name=)"([^"]*)"', lambda match: f'{match.group(1)}"{add_prefix(match.group(2), prefix)}"', urdf)
 
 
