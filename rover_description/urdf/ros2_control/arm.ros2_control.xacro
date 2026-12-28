@@ -10,8 +10,8 @@
     </joint>
   </xacro:macro>
 
-  <!-- Same joints and order as rover_msgs/ArmMsg. Every joint must move in urdf/arm/arm.urdf,
-       otherwise the controller manager refuses to start.
+  <!-- Same joints and order as rover_msgs/ArmMsg, without J0: the arm has no base rotation.
+       Every joint must move in urdf/arm/arm.urdf, otherwise the controller manager refuses to start.
        TODO: always simulated for now, there is no ros2_control plugin for the arm motors yet. -->
   <xacro:macro name="arm_ros2_control">
     <ros2_control name="Arm" type="system">
@@ -20,7 +20,6 @@
         <param name="calculate_dynamics">true</param>
       </hardware>
       <xacro:arm_joint_interfaces name="JL"/>
-      <xacro:arm_joint_interfaces name="J0"/>
       <xacro:arm_joint_interfaces name="J1"/>
       <xacro:arm_joint_interfaces name="J2"/>
       <xacro:arm_joint_interfaces name="GRIPPER_TILT"/>

@@ -12,8 +12,10 @@ The module name is the name of the folder. The script can safely be run many tim
     4. base only: orients the rocker axes the same way and links the rockers, the differential bar makes them
        turn by opposite angles. Their zero is where the front and back wheels are level with the chassis,
        whatever their angle was in the CAD. They are limited to +/- ROCKER_LIMIT
-    5. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base
-    6. warns when expected joints are missing or fixed
+    5. arm only: moves the joint zeros and directions to the ones of rover_arm, whatever pose the arm had in
+       the CAD (see ARM_CAD_UP), and shifts the joint limits to match
+    6. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base
+    7. warns when expected joints are missing or fixed
 """
 import re
 import sys
@@ -29,15 +31,31 @@ ROCKER_JOINTS = ['rocker_left', 'rocker_right']
 # Past this angle (rad) a wheel goes over the chassis
 ROCKER_LIMIT = 0.3
 
+ARM_MODULE = 'arm'
+ARM_SLIDE_JOINT = 'JL'
+# Each one is measured from the link before it: the upper arm (J1 to J2), the forearm (J2 to GRIPPER_TILT) and the
+# gripper (axis of ARM_ROTATION_JOINT, pointing toward ARM_GRIPPER_JOINT)
+ARM_TILT_JOINTS = ['J1', 'J2', 'GRIPPER_TILT']
+ARM_ROTATION_JOINT = 'GRIPPER_ROT'
+ARM_GRIPPER_JOINT = 'GRIPPER_CLOSE'
+
 # Joints that must move in each module, keep equal to urdf/ros2_control/<module>.ros2_control.xacro
 EXPECTED_JOINTS = {
     BASE_MODULE: WHEEL_JOINTS + ROCKER_JOINTS,
-    'arm': ['JL', 'J0', 'J1', 'J2', 'GRIPPER_TILT', 'GRIPPER_ROT', 'GRIPPER_CLOSE'],
+    ARM_MODULE: [ARM_SLIDE_JOINT, *ARM_TILT_JOINTS, ARM_ROTATION_JOINT, ARM_GRIPPER_JOINT],
 }
 
 # In the CAD, the rover faces -Y with Z up, so its left side is +X.
 # A wheel turning around the left axis (right-hand rule) drives forward, a rocker lowers its front.
 CAD_LEFT = np.array([1.0, 0.0, 0.0])
+
+# The arm follows the kinematics of rover_arm (cartesian_controller.hpp): with every joint at 0 the arm points straight
+# up. ARM_SLIDE_JOINT is 0 fully left and grows to the right, the tilt joints are positive when they tip the arm
+# forward, so they turn around the left axis (right-hand rule). The zero of ARM_ROTATION_JOINT stays the CAD pose.
+# In the arm's CAD, Z is up and the arm reaches toward +Y, so its left side is -X.
+ARM_CAD_UP = np.array([0.0, 0.0, 1.0])
+ARM_CAD_FORWARD = np.array([0.0, 1.0, 0.0])
+ARM_CAD_LEFT = np.cross(ARM_CAD_UP, ARM_CAD_FORWARD)
 
 
 def rotation_from_rpy(rpy):
@@ -172,6 +190,128 @@ def link_rockers(urdf):
     return re.sub(pattern, set_mimic, urdf, count=1, flags=re.DOTALL)
 
 
+def rotation_about(axis, angle):
+    """Rotation of angle (rad) around axis, right-hand rule (Rodrigues' formula)."""
+    axis = axis / np.linalg.norm(axis)
+    cross = np.array([[0.0, -axis[2], axis[1]], [axis[2], 0.0, -axis[0]], [-axis[1], axis[0], 0.0]])
+    return np.eye(3) + np.sin(angle) * cross + (1.0 - np.cos(angle)) * cross @ cross
+
+
+def format_vector(vector):
+    # "+ 0.0" turns -0.0 into 0.0
+    return ' '.join(f'{value:.9g}' for value in np.asarray(vector) + 0.0)
+
+
+def set_joint_attribute(urdf, joint_name, tag, attribute, value):
+    pattern = rf'(<joint name="{joint_name}"(?:(?!</joint>).)*?<{tag} [^>]*?\b{attribute}=")[^"]*'
+    return re.sub(pattern, lambda match: match.group(1) + value, urdf, count=1, flags=re.DOTALL)
+
+
+class ArmJoint:
+    """A joint of the arm as generated, changed in place, then written back with update()."""
+
+    def __init__(self, robot, name):
+        joint = next(joint for joint in robot.findall('joint') if joint.get('name') == name)
+        self.name = name
+        self.axis = parse_vector(joint.find('axis').get('xyz'))
+        self.rotation = rotation_from_rpy(parse_vector(joint.find('origin').get('rpy')))
+        self.position = parse_vector(joint.find('origin').get('xyz'))
+        limit = joint.find('limit')
+        has_limits = limit is not None and limit.get('lower') is not None
+        self.limits = np.array([float(limit.get('lower')), float(limit.get('upper'))]) if has_limits else None
+        self.changes = []
+
+    def orient(self, direction, root_axis):
+        """Makes the axis point toward direction, the joint then moves the other way."""
+        if root_axis @ direction < 0.0:
+            self.axis = -self.axis
+            if self.limits is not None:
+                self.limits = -self.limits[::-1]
+            self.changes.append('axis flipped')
+
+    def move_zero(self, value):
+        """Moves the zero to where the joint was at value, value is then 0."""
+        if self.limits is not None:
+            self.limits = self.limits - value
+
+    def rotate_zero(self, angle):
+        """For a revolute joint, angle is where the CAD pose is from the new zero."""
+        # The positions in the file are rounded, so a joint already at its zero can measure a few micro radians off
+        if abs(angle) < 1e-4:
+            return
+        self.rotation = self.rotation @ rotation_about(self.axis, -angle)
+        self.move_zero(-angle)
+        self.changes.append(f'was {np.degrees(angle):+.2f} deg from its zero in the CAD')
+
+    def slide_zero(self, distance):
+        """For a prismatic joint, distance is where the new zero is in the CAD."""
+        if abs(distance) < 1e-6:
+            return
+        self.position = self.position + self.rotation @ (self.axis * distance)
+        self.move_zero(distance)
+        self.changes.append(f'was {-distance:+.4f} m from its zero in the CAD')
+
+    def update(self, urdf):
+        urdf = set_joint_attribute(urdf, self.name, 'axis', 'xyz', format_vector(self.axis))
+        urdf = set_joint_attribute(urdf, self.name, 'origin', 'xyz', format_vector(self.position))
+        urdf = set_joint_attribute(urdf, self.name, 'origin', 'rpy', format_vector(rpy_from_rotation(self.rotation)))
+        if self.limits is not None:
+            urdf = set_joint_attribute(urdf, self.name, 'limit', 'lower', f'{self.limits[0]:.9g}')
+            urdf = set_joint_attribute(urdf, self.name, 'limit', 'upper', f'{self.limits[1]:.9g}')
+        if self.changes:
+            print(f'"{self.name}": {", ".join(self.changes)}')
+        return urdf
+
+
+def arm_angle(vector, joint_name):
+    """Angle (rad) of vector in the plane of the arm, from up, positive forward."""
+    up, forward = vector @ ARM_CAD_UP, vector @ ARM_CAD_FORWARD
+    if np.hypot(up, forward) < 0.5 * np.linalg.norm(vector):
+        sys.exit(f'ERROR: the link after "{joint_name}" is not in the plane of the arm, check ARM_CAD_UP and '
+                 'ARM_CAD_FORWARD')
+    return np.arctan2(forward, up)
+
+
+def zero_arm(urdf, robot):
+    missing = [name for name in EXPECTED_JOINTS[ARM_MODULE]
+               if not any(joint.get('name') == name for joint in robot.findall('joint'))]
+    if missing:
+        sys.exit(f'ERROR: arm joints not found: {missing}, check the "dof_" mates and "rename_dofs" in config.json')
+
+    for name in ARM_TILT_JOINTS:
+        if abs(axis_in_root_frame(robot, name) @ ARM_CAD_LEFT) < 0.99:
+            sys.exit(f'ERROR: "{name}" does not turn around the left-right axis of the arm, check ARM_CAD_UP and '
+                     'ARM_CAD_FORWARD')
+    if abs(axis_in_root_frame(robot, ARM_SLIDE_JOINT) @ ARM_CAD_LEFT) < 0.99:
+        sys.exit(f'ERROR: "{ARM_SLIDE_JOINT}" does not slide along the left-right axis of the arm')
+
+    # Angles of the upper arm, the forearm and the gripper in the CAD, all measured before anything changes
+    tilt_position = position_in_root_frame(robot, ARM_TILT_JOINTS[-1])
+    gripper = axis_in_root_frame(robot, ARM_ROTATION_JOINT)
+    if gripper @ (position_in_root_frame(robot, ARM_GRIPPER_JOINT) - tilt_position) < 0.0:
+        gripper = -gripper
+    links = [position_in_root_frame(robot, ARM_TILT_JOINTS[1]) - position_in_root_frame(robot, ARM_TILT_JOINTS[0]),
+             tilt_position - position_in_root_frame(robot, ARM_TILT_JOINTS[1]),
+             gripper]
+    angles = [arm_angle(link, name) for link, name in zip(links, ARM_TILT_JOINTS)]
+
+    previous = 0.0
+    for name, angle in zip(ARM_TILT_JOINTS, angles):
+        joint = ArmJoint(robot, name)
+        joint.orient(ARM_CAD_LEFT, axis_in_root_frame(robot, name))
+        # Relative to the link before, in (-pi, pi]
+        joint.rotate_zero(np.angle(np.exp(1j * (angle - previous))))
+        previous = angle
+        urdf = joint.update(urdf)
+
+    slide = ArmJoint(robot, ARM_SLIDE_JOINT)
+    slide.orient(-ARM_CAD_LEFT, axis_in_root_frame(robot, ARM_SLIDE_JOINT))
+    if slide.limits is None:
+        sys.exit(f'ERROR: "{ARM_SLIDE_JOINT}" has no limits, its zero is the left one')
+    slide.slide_zero(slide.limits[0])
+    return slide.update(urdf)
+
+
 def warn_missing_joints(robot, module):
     moving_joints = [joint.get('name') for joint in robot.findall('joint') if joint.get('type') != 'fixed']
     missing = [name for name in EXPECTED_JOINTS.get(module, []) if name not in moving_joints]
@@ -192,6 +332,9 @@ def normalize(urdf, module):
         urdf = rename_links(urdf, lambda name: 'chassis' if name == root_link else name)
         urdf = orient_joints_left(urdf, robot, WHEEL_JOINTS + ROCKER_JOINTS)
         return link_rockers(limit_rockers(zero_rockers(urdf)))
+
+    if module == ARM_MODULE:
+        urdf = zero_arm(urdf, robot)
 
     prefix = f'{module}_'
     root_name = f'{prefix}base'

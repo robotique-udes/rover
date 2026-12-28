@@ -44,8 +44,8 @@ rocker_controller:
     interface_name: position
 
 # Arm (only started with tool:=arm), commanded with a Float64MultiArray of velocities on /arm_controller/commands,
-# in the same order as rover_msgs/ArmMsg
+# in the same order as rover_msgs/ArmMsg without J0 (the arm has no base rotation)
 arm_controller:
   ros__parameters:
-    joints: ["JL", "J0", "J1", "J2", "GRIPPER_TILT", "GRIPPER_ROT", "GRIPPER_CLOSE"]
+    joints: ["JL", "J1", "J2", "GRIPPER_TILT", "GRIPPER_ROT", "GRIPPER_CLOSE"]
     interface_name: velocity
