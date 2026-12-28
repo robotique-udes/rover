@@ -22,13 +22,12 @@ namespace rover_control
         for (const char* key :
              {"wheel_radius", "max_speed", "front_left_joint", "rear_left_joint", "front_right_joint", "rear_right_joint"})
         {
-            auto it = info_.hardware_parameters.find(key);
-            if (it == info_.hardware_parameters.end())
+            if (!info_.hardware_parameters.contains(key))
             {
                 RCLCPP_FATAL(logger, "Missing hardware parameter '%s'", key);
                 return CallbackReturn::ERROR;
             }
-            params[key] = it->second;
+            params[key] = info_.hardware_parameters.at(key);
         }
 
         try
@@ -46,9 +45,9 @@ namespace rover_control
             RCLCPP_FATAL(logger, "wheel_radius and max_speed must be > 0");
             return CallbackReturn::ERROR;
         }
-        if (auto it = info_.hardware_parameters.find("command_topic"); it != info_.hardware_parameters.end())
+        if (info_.hardware_parameters.contains("command_topic"))
         {
-            _commandTopic = it->second;
+            _commandTopic = info_.hardware_parameters.at("command_topic");
         }
 
         if (info_.joints.size() != WHEEL_COUNT)
@@ -65,10 +64,9 @@ namespace rover_control
         };
 
         _motorIndex.clear();
-        for (const auto& joint : info_.joints)
+        for (const hardware_interface::ComponentInfo& joint : info_.joints)
         {
-            auto it = nameToMotor.find(joint.name);
-            if (it == nameToMotor.end())
+            if (!nameToMotor.contains(joint.name))
             {
                 RCLCPP_FATAL(logger, "Unknown joint '%s'", joint.name.c_str());
                 return CallbackReturn::ERROR;
@@ -78,7 +76,7 @@ namespace rover_control
                 RCLCPP_FATAL(logger, "Joint '%s' needs exactly one velocity command interface", joint.name.c_str());
                 return CallbackReturn::ERROR;
             }
-            _motorIndex.push_back(it->second);
+            _motorIndex.push_back(nameToMotor.at(joint.name));
         }
 
         _hwCommandsRadPerSec.assign(WHEEL_COUNT, 0.0);
