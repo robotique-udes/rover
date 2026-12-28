@@ -108,15 +108,17 @@ void CameraNode::takeScreenshot(const rover_msgs::srv::CameraControl::Request& r
 
     std::string folderPath = folderPathOptional.value();
 
-    if (!Folders::createFolder(folderPath))
+    // createFolder() also returns false when the folder already exists
+    if (!Folders::folderExists(folderPath) && !Folders::createFolder(folderPath))
     {
         RCLCPP_ERROR(this->get_logger(),
-                     "Failed to create screenshots folder or it already exists at %s for camera: %s",
+                     "Failed to create screenshots folder at %s for camera: %s",
                      folderPath.c_str(),
                      (idCam ? std::to_string(std::to_underlying(*idCam)) : "Unknown id").c_str());
         response_.success = false;
-        response_.status = "Failed to create screenshots folder or it already exists at " + folderPath
+        response_.status = "Failed to create screenshots folder at " + folderPath
                            + " for camera: " + (idCam ? std::to_string(std::to_underlying(*idCam)) : "Unknown id");
+        return;
     }
 
     sScreenshotResult screenshotResult = this->getScreenshot(folderPath, captureName, cameraURL);
@@ -156,15 +158,17 @@ void CameraNode::startRecordingLogic(const rover_msgs::srv::CameraControl::Reque
 
     std::string folderPath = folderPathOptional.value();
 
-    if (!Folders::createFolder(folderPath))
+    // createFolder() also returns false when the folder already exists
+    if (!Folders::folderExists(folderPath) && !Folders::createFolder(folderPath))
     {
         RCLCPP_ERROR(this->get_logger(),
-                     "Failed to create recordings folder or it already exists at %s for camera: %s",
+                     "Failed to create recordings folder at %s for camera: %s",
                      folderPath.c_str(),
                      (idCam ? std::to_string(std::to_underlying(*idCam)) : "Unknown id").c_str());
         response_.success = false;
-        response_.status = "Failed to create recordings folder or it already exists at " + folderPath
-                           + "for camera: " + (idCam ? std::to_string(std::to_underlying(*idCam)) : "Unknown id");
+        response_.status = "Failed to create recordings folder at " + folderPath
+                           + " for camera: " + (idCam ? std::to_string(std::to_underlying(*idCam)) : "Unknown id");
+        return;
     }
     if (this->newRecording(folderPath, captureName, cameraURL))
     {
