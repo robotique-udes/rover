@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 #include <map>
-#include <optional>
 
 #include <pluginlib/class_list_macros.hpp>
 
@@ -19,30 +18,23 @@ namespace rover_control
 
         const rclcpp::Logger logger = rclcpp::get_logger("RoverSystem");
 
-        auto param = [this](const std::string& key_) -> std::optional<std::string>
-        {
-            auto it = info_.hardware_parameters.find(key_);
-            if (it == info_.hardware_parameters.end())
-            {
-                return std::nullopt;
-            }
-            return it->second;
-        };
-
+        std::map<std::string, std::string> params;
         for (const char* key :
              {"wheel_radius", "max_speed", "front_left_joint", "rear_left_joint", "front_right_joint", "rear_right_joint"})
         {
-            if (!param(key))
+            auto it = info_.hardware_parameters.find(key);
+            if (it == info_.hardware_parameters.end())
             {
                 RCLCPP_FATAL(logger, "Missing hardware parameter '%s'", key);
                 return CallbackReturn::ERROR;
             }
+            params[key] = it->second;
         }
 
         try
         {
-            _wheelRadiusM = std::stod(*param("wheel_radius"));
-            _maxSpeedMps = std::stod(*param("max_speed"));
+            _wheelRadiusM = std::stod(params.at("wheel_radius"));
+            _maxSpeedMps = std::stod(params.at("max_speed"));
         }
         catch (const std::exception& e)
         {
@@ -54,7 +46,10 @@ namespace rover_control
             RCLCPP_FATAL(logger, "wheel_radius and max_speed must be > 0");
             return CallbackReturn::ERROR;
         }
-        _commandTopic = param("command_topic").value_or(_commandTopic);
+        if (auto it = info_.hardware_parameters.find("command_topic"); it != info_.hardware_parameters.end())
+        {
+            _commandTopic = it->second;
+        }
 
         if (info_.joints.size() != WHEEL_COUNT)
         {
@@ -63,10 +58,10 @@ namespace rover_control
         }
 
         const std::map<std::string, int> nameToMotor = {
-            {*param("front_left_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_FRONT_LEFT},
-            {*param("rear_left_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_REAR_LEFT},
-            {*param("front_right_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_FRONT_RIGHT},
-            {*param("rear_right_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_REAR_RIGHT},
+            {params.at("front_left_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_FRONT_LEFT},
+            {params.at("rear_left_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_REAR_LEFT},
+            {params.at("front_right_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_FRONT_RIGHT},
+            {params.at("rear_right_joint"), rover_msgs::msg::PropulsionMotor::MOTOR_REAR_RIGHT},
         };
 
         _motorIndex.clear();
