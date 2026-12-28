@@ -5,6 +5,7 @@
 #include <map>
 
 #include <pluginlib/class_list_macros.hpp>
+#include <rover_lib2/helpers/constants.hpp>
 
 namespace rover_control
 {
@@ -45,6 +46,7 @@ namespace rover_control
             RCLCPP_FATAL(logger, "wheel_radius and max_speed must be > 0");
             return CallbackReturn::ERROR;
         }
+        _commandTopic = Constants::Topics::DriveTrain::WHEELS_CMD_REQUEST;
         if (info_.hardware_parameters.contains("command_topic"))
         {
             _commandTopic = info_.hardware_parameters.at("command_topic");
@@ -111,13 +113,7 @@ namespace rover_control
     {
         _node = rclcpp::Node::make_shared("rover_hardware_interface");
 
-        rclcpp::QoS commandQos(rclcpp::KeepLast(1));
-        commandQos.reliable();
-        commandQos.durability_volatile();
-        commandQos.deadline(COMMAND_DEADLINE);
-        commandQos.liveliness(rclcpp::LivelinessPolicy::Automatic);
-        commandQos.liveliness_lease_duration(COMMAND_LEASE_DURATION);
-        _pub_motorCmd = _node->create_publisher<rover_msgs::msg::PropulsionMotor>(_commandTopic, commandQos);
+        _pub_motorCmd = _node->create_publisher<rover_msgs::msg::PropulsionMotor>(_commandTopic, Constants::Qos::command());
 
         RCLCPP_INFO(_node->get_logger(), "Publishing wheel targets on %s", _commandTopic.c_str());
         return CallbackReturn::SUCCESS;

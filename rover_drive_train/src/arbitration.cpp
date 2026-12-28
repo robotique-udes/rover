@@ -17,14 +17,8 @@
 // used to keep the mode right: auton ends on any stop, unless the rover runs standalone, and can't start while stopped.
 class Arbitration : public rclcpp::Node
 {
-    static constexpr const char* TOPIC_CMD_VEL_TELEOP = "/rover/drive_train/cmd_vel_teleop";
-    static constexpr const char* TOPIC_CMD_VEL_AUTO = "/rover/drive_train/cmd_vel_auto";
-    static constexpr const char* TOPIC_CMD_VEL_OUT = "/diff_drive_controller/cmd_vel";
-    static constexpr const char* TOPIC_SAFETY_STATUS = "/rover/security/safety_status";
     static constexpr const char* SERVICE_ARBITRATION_CONTROL = "/rover/drive_train/demux_control";
     static constexpr const char* TOPIC_ARBITRATION_STATUS = "/rover/drive_train/demux_status";
-    static constexpr std::chrono::milliseconds TELEOP_DEADLINE = std::chrono::milliseconds(200);
-    static constexpr std::chrono::milliseconds TELEOP_LEASE_DURATION = std::chrono::milliseconds(300);
     static constexpr std::chrono::milliseconds STATUS_PERIOD = std::chrono::milliseconds(1000);
 
   public:
@@ -58,13 +52,6 @@ Arbitration::Arbitration():
 {
     _arbitration.arbitration = rover_msgs::msg::DrivetrainArbitration::TELEOP;
 
-    rclcpp::QoS teleopQos(rclcpp::KeepLast(1));
-    teleopQos.reliability(RMW_QOS_POLICY_RELIABILITY_RELIABLE);
-    teleopQos.durability(RMW_QOS_POLICY_DURABILITY_VOLATILE);
-    teleopQos.deadline(TELEOP_DEADLINE);
-    teleopQos.liveliness(RMW_QOS_POLICY_LIVELINESS_AUTOMATIC);
-    teleopQos.liveliness_lease_duration(TELEOP_LEASE_DURATION);
-
     // Teleop only publishes while L1 is held, so a missed deadline is normal once L1 is released
     rclcpp::SubscriptionOptions teleopSubOptions;
     teleopSubOptions.event_callbacks.deadline_callback = [this](rclcpp::QOSDeadlineRequestedInfo& info_)
@@ -72,33 +59,34 @@ Arbitration::Arbitration():
         if (info_.total_count_change > 0 && !_deadlineWarningActive)
         {
             _deadlineWarningActive = true;
-            RCLCPP_DEBUG(this->get_logger(), "No teleop command for %ld ms", TELEOP_DEADLINE.count());
+            RCLCPP_DEBUG(this->get_logger(), "No teleop command for %ld ms", Constants::Qos::COMMAND_DEADLINE.count());
         }
     };
 
     _sub_cmdVelTeleop = this->create_subscription<geometry_msgs::msg::TwistStamped>(
-        TOPIC_CMD_VEL_TELEOP,
-        teleopQos,
+        Constants::Topics::DriveTrain::CMD_VEL_TELEOP,
+        Constants::Qos::command(),
         [this](const geometry_msgs::msg::TwistStamped& msg_)
         {
             this->CB_teleop(msg_);
         },
         teleopSubOptions);
     _sub_cmdVelAuto
-        = this->create_subscription<geometry_msgs::msg::TwistStamped>(TOPIC_CMD_VEL_AUTO,
+        = this->create_subscription<geometry_msgs::msg::TwistStamped>(Constants::Topics::DriveTrain::CMD_VEL_AUTO,
                                                                       rclcpp::QoS(rclcpp::KeepLast(1)),
                                                                       [this](const geometry_msgs::msg::TwistStamped& msg_)
                                                                       {
                                                                           this->CB_auto(msg_);
                                                                       });
-    _sub_safetyStatus = this->create_subscription<rover_msgs::msg::SafetyStatus>(TOPIC_SAFETY_STATUS,
+    _sub_safetyStatus = this->create_subscription<rover_msgs::msg::SafetyStatus>(Constants::Topics::Security::SAFETY_STATUS,
                                                                                  rclcpp::QoS(rclcpp::KeepLast(1)),
                                                                                  [this](const rover_msgs::msg::SafetyStatus& msg_)
                                                                                  {
                                                                                      this->CB_safetyStatus(msg_);
                                                                                  });
 
-    _pub_cmdVel = this->create_publisher<geometry_msgs::msg::TwistStamped>(TOPIC_CMD_VEL_OUT, rclcpp::QoS(rclcpp::KeepLast(1)));
+    _pub_cmdVel = this->create_publisher<geometry_msgs::msg::TwistStamped>(Constants::Topics::DriveTrain::CMD_VEL_CONTROLLER,
+                                                                           rclcpp::QoS(rclcpp::KeepLast(1)));
     _pub_arbitrationStatus
         = this->create_publisher<rover_msgs::msg::DrivetrainArbitration>(TOPIC_ARBITRATION_STATUS, QOS_DEFAULT);
 

@@ -1,6 +1,5 @@
 #pragma once
 
-#include <chrono>
 #include <string>
 #include <vector>
 
@@ -19,8 +18,6 @@ namespace rover_control
     class RoverSystem : public hardware_interface::SystemInterface
     {
         static constexpr size_t WHEEL_COUNT = 4UL;
-        static constexpr std::chrono::milliseconds COMMAND_DEADLINE{200};
-        static constexpr std::chrono::milliseconds COMMAND_LEASE_DURATION{300};
 
       public:
         using CallbackReturn = hardware_interface::CallbackReturn;
@@ -42,8 +39,8 @@ namespace rover_control
         void publishZero(void);
 
         double _wheelRadiusM = 0.0;
-        double _maxSpeedMps = 0.0;                                            // Sent as a target_speed of 1.0
-        std::string _commandTopic = "/rover/drive_train/wheels_cmd_request";  // Read by safety_gate
+        double _maxSpeedMps = 0.0;  // Sent as a target_speed of 1.0
+        std::string _commandTopic;
 
         // Indexed like info_.joints
         std::vector<double> _hwCommandsRadPerSec;

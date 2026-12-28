@@ -23,13 +23,9 @@ class SafetyGate : public rclcpp::Node
 {
     using Clock = std::chrono::steady_clock;
 
-    static constexpr const char* TOPIC_CMD_WHEELS_IN = "/rover/drive_train/wheels_cmd_request";
-    static constexpr const char* TOPIC_CMD_WHEELS_OUT = "/rover/drive_train/wheels_cmd_out";
     static constexpr const char* TOPIC_ESTOP_STATE = "/rover/security/estop_state";
     static constexpr const char* TOPIC_HEARTBEAT_BASE = "/base/heartbeat";
     static constexpr const char* TOPIC_HEARTBEAT_ROVER = "/rover/heartbeat";
-    static constexpr const char* TOPIC_JOY_DRIVE_TRAIN = "/base/joy/drive_train";
-    static constexpr const char* TOPIC_STATUS = "/rover/security/safety_status";
 
     static constexpr std::chrono::milliseconds CMD_TIMEOUT = std::chrono::milliseconds(200);
     static constexpr std::chrono::milliseconds ESTOP_TIMEOUT = std::chrono::milliseconds(500);
@@ -93,11 +89,11 @@ SafetyGate::SafetyGate():
     _status.standalone = _standalone;
     _status.waiting_for_restart = !_standalone;
 
-    _pub_wheelsCmd = this->create_publisher<rover_msgs::msg::PropulsionMotor>(TOPIC_CMD_WHEELS_OUT, qos);
-    _pub_status = this->create_publisher<rover_msgs::msg::SafetyStatus>(TOPIC_STATUS, qos);
+    _pub_wheelsCmd = this->create_publisher<rover_msgs::msg::PropulsionMotor>(Constants::Topics::DriveTrain::WHEELS_CMD_OUT, qos);
+    _pub_status = this->create_publisher<rover_msgs::msg::SafetyStatus>(Constants::Topics::Security::SAFETY_STATUS, qos);
 
     _sub_wheelsCmd
-        = this->create_subscription<rover_msgs::msg::PropulsionMotor>(TOPIC_CMD_WHEELS_IN,
+        = this->create_subscription<rover_msgs::msg::PropulsionMotor>(Constants::Topics::DriveTrain::WHEELS_CMD_REQUEST,
                                                                       qos,
                                                                       [this](const rover_msgs::msg::PropulsionMotor& msg_)
                                                                       {
@@ -122,7 +118,7 @@ SafetyGate::SafetyGate():
                                                                           {
                                                                               _lastHeartbeatRover = Clock::now();
                                                                           });
-    _sub_joy = this->create_subscription<rover_msgs::msg::Joy>(TOPIC_JOY_DRIVE_TRAIN,
+    _sub_joy = this->create_subscription<rover_msgs::msg::Joy>(Constants::Topics::DriveTrain::JOY,
                                                                qos,
                                                                [this](const rover_msgs::msg::Joy& msg_)
                                                                {
