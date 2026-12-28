@@ -84,6 +84,7 @@ jobs:
           echo "packages=$packages" >> "$GITHUB_OUTPUT"
 
       - name: Build all rover packages
+        id: build
         shell: bash
         run: |
           echo -e "\e[0;34m=== Sourcing for build ... ===\e[0m"
@@ -131,3 +132,17 @@ jobs:
           done
 
           exit $fail
+
+      - name: Run tests
+        # Also run when clang-tidy fails, to report everything at once
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        timeout-minutes: 15
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+
+          colcon test \
+            --packages-select-regex '^rover_' \
+            --event-handlers console_direct+ \
+            --return-code-on-test-failure
