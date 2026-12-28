@@ -4,7 +4,7 @@
   <name>rover_security</name>
   <version>0.0.0</version>
   <description>
-    rover_security pkg contains heartbeat node 
+    rover_security pkg contains the heartbeat, e-stop and safety gate nodes
   </description>
   <maintainer email="micp1402@usherbrooke.ca">phil</maintainer>
   <maintainer email="save1403@usherbrooke.ca">emile</maintainer>
@@ -17,6 +17,7 @@
 
   <depend>rclcpp</depend>
   <depend>std_msgs</depend>
+  <depend>rover_msgs</depend>
   <depend>rcl_interfaces</depend>
 
   <exec_depend>ros2launch</exec_depend>

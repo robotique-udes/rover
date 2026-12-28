@@ -13,6 +13,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(rcl_interfaces REQUIRED)
+find_package(rover_msgs REQUIRED)
 
 add_executable(heartbeat src/heartbeat.cpp)
 
@@ -21,12 +22,25 @@ ament_target_dependencies(heartbeat
                           rcl_interfaces
                           std_msgs)
 
+add_executable(estop src/estop.cpp)
+ament_target_dependencies(estop
+                          rclcpp
+                          rover_msgs)
+
+add_executable(safety_gate src/safety_gate.cpp)
+ament_target_dependencies(safety_gate
+                          rclcpp
+                          std_msgs
+                          rover_msgs)
+
 
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME}/)
 # install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
 
 install(TARGETS
           heartbeat
+          estop
+          safety_gate
         DESTINATION lib/${PROJECT_NAME})
 
 ament_package()

@@ -1,0 +1,6 @@
+string source
+bool engaged
+bool force  # Release the stops of every source
+---
+bool success
+string message
