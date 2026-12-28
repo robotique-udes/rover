@@ -20,6 +20,8 @@ add_subdirectory(
   ${CMAKE_CURRENT_BINARY_DIR}/rover_lib_build
 )
 
+include_directories(include)
+
 add_executable(heartbeat src/heartbeat.cpp)
 
 ament_target_dependencies(heartbeat
