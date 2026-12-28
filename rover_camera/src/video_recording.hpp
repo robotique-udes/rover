@@ -28,6 +28,7 @@ class Recording
     static constexpr uint16_t RECORDING_INTERVAL_LONG_S = 900U;  // in seconds (15 minutes)
     static constexpr int CODEC_MJPG = ('M') | ('J' << 8) | ('P' << 16) | ('G' << 24);
     static constexpr uint16_t PIPELINE_OPENING_TIMEOUT_MS = 2'000U;
+    static constexpr double RECORDING_FPS = 15.0;  // Frame rate of the files, independent of the camera
 
   public:
     Recording() = delete;
@@ -54,6 +55,7 @@ class Recording
 
   private:
     void recordingThreadFunction(void);
+    void writeFrame(cv::VideoWriter& writer_, std::chrono::steady_clock::time_point startTime_, uint64_t& framesWritten_);
 
     std::function<void(std::string)> _requestShutdown;
 
@@ -70,12 +72,14 @@ class Recording
 
     uint8_t _recordingNumberShort = 1;
     uint8_t _recordingNumberLong = 1;
-    time_t _shortTimer;
-    time_t _longTimer;
+    std::chrono::steady_clock::time_point _shortStartTime;
+    std::chrono::steady_clock::time_point _longStartTime;
+    uint64_t _framesWrittenShort = 0U;
+    uint64_t _framesWrittenLong = 0U;
 
     int _frameWidth;
     int _frameHeight;
-    double _fps;
+    double _fps = RECORDING_FPS;
 
     // ros logger
     rclcpp::Logger rLogger;  // allows Recording objects to send logs from ROS nodes

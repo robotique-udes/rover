@@ -38,8 +38,10 @@ Recording::Recording(Recording&& other) noexcept:
     _videoFolderPath(std::move(other._videoFolderPath)),
     _files(std::move(other._files)),
     _recordingNumberShort(other._recordingNumberShort),
-    _shortTimer(other._shortTimer),
-    _longTimer(other._longTimer),
+    _shortStartTime(other._shortStartTime),
+    _longStartTime(other._longStartTime),
+    _framesWrittenShort(other._framesWrittenShort),
+    _framesWrittenLong(other._framesWrittenLong),
     _frameWidth(other._frameWidth),
     _frameHeight(other._frameHeight),
     _fps(other._fps),
@@ -74,8 +76,10 @@ Recording& Recording::operator=(Recording&& other) noexcept
         _videoFolderPath = std::move(other._videoFolderPath);
         _files = std::move(other._files);
         _recordingNumberShort = other._recordingNumberShort;
-        _shortTimer = other._shortTimer;
-        _longTimer = other._longTimer;
+        _shortStartTime = other._shortStartTime;
+        _longStartTime = other._longStartTime;
+        _framesWrittenShort = other._framesWrittenShort;
+        _framesWrittenLong = other._framesWrittenLong;
         _frameWidth = other._frameWidth;
         _frameHeight = other._frameHeight;
         _fps = other._fps;
@@ -181,11 +185,9 @@ bool Recording::startRecording(void)
 
     _frameWidth = static_cast<int>(std::round(_cap.get(cv::CAP_PROP_FRAME_WIDTH)));
     _frameHeight = static_cast<int>(std::round(_cap.get(cv::CAP_PROP_FRAME_HEIGHT)));
-    _fps = _cap.get(cv::CAP_PROP_FPS);
 
-    _fps = CONSTRAIN(_fps, 0.0, 30.0);
-
-    RCLCPP_DEBUG(rLogger, "fps set to %f", _fps);
+    // The frame rate announced by the camera can't be trusted to write the files (see writeFrame()), only log it
+    RCLCPP_DEBUG(rLogger, "Camera announces %f fps, recording at %f fps", _cap.get(cv::CAP_PROP_FPS), _fps);
 
     // Define the codec and create a VideoWriter object
     /* More information on OpenCV --> https://docs.opencv.org/4.x/dd/d9e/classcv_1_1VideoWriter.html */
@@ -198,8 +200,6 @@ bool Recording::startRecording(void)
         return false;
     }
 
-    _shortTimer = time(0);
-
     _video_writer_long = cv::VideoWriter(filepath_long, CODEC_MJPG, _fps, cv::Size(_frameWidth, _frameHeight));
 
     if (!_video_writer_long.isOpened())
@@ -208,7 +208,8 @@ bool Recording::startRecording(void)
         return false;
     }
 
-    _longTimer = time(0);
+    _shortStartTime = std::chrono::steady_clock::now();
+    _longStartTime = _shortStartTime;
     _recordingThread = std::thread(
         [this](void)
         {
@@ -254,13 +255,14 @@ bool Recording::recordFrame(void)
         return false;
     }
     // Write frame to the output video file
-    _video_writer_short.write(_frame);
-    _video_writer_long.write(_frame);
+    this->writeFrame(_video_writer_short, _shortStartTime, _framesWrittenShort);
+    this->writeFrame(_video_writer_long, _longStartTime, _framesWrittenLong);
 
     // Show the frame
     // cv::imshow("IP Camera Stream", this->_frame);
 
-    if (difftime(time(0), _shortTimer) >= RECORDING_INTERVAL_SHORT_S)  // save every RECORDING_INTERVAL_SHORT_S seconds
+    if (std::chrono::steady_clock::now() - _shortStartTime
+        >= std::chrono::seconds(RECORDING_INTERVAL_SHORT_S))  // save every RECORDING_INTERVAL_SHORT_S seconds
     {
         std::string filepath_short = _videoFolderPath + "/" + _filename;
         filepath_short.insert(filepath_short.length() - 4, "_short_" + std::to_string(_recordingNumberShort++));
@@ -275,10 +277,12 @@ bool Recording::recordFrame(void)
             return false;
         }
 
-        _shortTimer = time(0);
+        _shortStartTime = std::chrono::steady_clock::now();
+        _framesWrittenShort = 0U;
     }
 
-    if (difftime(time(0), _longTimer) >= RECORDING_INTERVAL_LONG_S)  // save every RECORDING_INTERVAL_LONG_S seconds
+    if (std::chrono::steady_clock::now() - _longStartTime
+        >= std::chrono::seconds(RECORDING_INTERVAL_LONG_S))  // save every RECORDING_INTERVAL_LONG_S seconds
     {
         std::string filepath_long = _videoFolderPath + "/" + _filename;
         filepath_long.insert(filepath_long.length() - 4, "_long_" + std::to_string(_recordingNumberLong++));
@@ -292,10 +296,31 @@ bool Recording::recordFrame(void)
             return false;
         }
 
-        _longTimer = time(0);
+        _longStartTime = std::chrono::steady_clock::now();
+        _framesWrittenLong = 0U;
     }
 
     return true;
+}
+
+/**
+ * @brief Write the current frame as many times as needed (possibly 0) for the file to last as long as the real time elapsed.
+ * @brief AVI files have a fixed frame rate: writing each received frame once makes the video play too fast as soon as frames are
+ * missing (camera slower than announced, network losses or frames dropped by appsink)
+ *
+ * @param writer_ Video file to write to
+ * @param startTime_ Time at which the file was started
+ * @param framesWritten_ Number of frames in the file, updated by this function
+ */
+void Recording::writeFrame(cv::VideoWriter& writer_, std::chrono::steady_clock::time_point startTime_, uint64_t& framesWritten_)
+{
+    const std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - startTime_;
+    const uint64_t framesExpected = static_cast<uint64_t>(elapsed.count() * _fps) + 1U;
+
+    for (; framesWritten_ < framesExpected && !_stopRecording.load(); framesWritten_++)
+    {
+        writer_.write(_frame);
+    }
 }
 
 /**
