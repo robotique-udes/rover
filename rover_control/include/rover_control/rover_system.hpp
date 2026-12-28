@@ -19,7 +19,6 @@ namespace rover_control
     class RoverSystem : public hardware_interface::SystemInterface
     {
         static constexpr size_t WHEEL_COUNT = 4UL;
-        // Keep equal to TELEOP_DEADLINE and TELEOP_LEASE_DURATION in rover_drive_train/src/arbitration.cpp
         static constexpr std::chrono::milliseconds COMMAND_DEADLINE{200};
         static constexpr std::chrono::milliseconds COMMAND_LEASE_DURATION{300};
 
@@ -43,9 +42,8 @@ namespace rover_control
         void publishZero(void);
 
         double _wheelRadiusM = 0.0;
-        double _maxSpeedMps = 0.0;  // Sent as a target_speed of 1.0
-        // TODO: wheels_cmd_request once arbitration is before ros2_control
-        std::string _commandTopic = "/rover/drive_train/wheels_cmd_telelop";
+        double _maxSpeedMps = 0.0;                                            // Sent as a target_speed of 1.0
+        std::string _commandTopic = "/rover/drive_train/wheels_cmd_request";  // Read by safety_gate
 
         // Indexed like info_.joints
         std::vector<double> _hwCommandsRadPerSec;

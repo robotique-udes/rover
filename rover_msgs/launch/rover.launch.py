@@ -11,10 +11,18 @@ def generate_launch_description():
         default_value='false',
     )
     
+    # true when the rover leaves the base on purpose: no base heartbeat, it restarts by itself after a stop
+    standalone_arg = DeclareLaunchArgument(
+        'standalone',
+        default_value='false',
+        choices=['true', 'false'],
+    )
+
     with_sim = LaunchConfiguration('with_sim')
 
     return LaunchDescription([
         with_sim_arg,
+        standalone_arg,
 
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([
@@ -25,7 +33,16 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([
                 PathJoinSubstitution([FindPackageShare('rover_security'), 'launch', 'security_rover.launch.py'])
-            ])
+            ]),
+            launch_arguments={'standalone': LaunchConfiguration('standalone')}.items()
+        ),
+
+        # diff_drive_controller and RoverSystem, between arbitration and safety_gate
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource([
+                PathJoinSubstitution([FindPackageShare('rover_control'), 'launch', 'control.launch.py'])
+            ]),
+            launch_arguments={'use_mock_hardware': 'false'}.items()
         ),
         
         IncludeLaunchDescription(

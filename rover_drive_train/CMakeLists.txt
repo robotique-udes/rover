@@ -12,6 +12,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
 find_package(joy REQUIRED)
 find_package(rover_msgs REQUIRED)
 
@@ -23,11 +24,11 @@ add_subdirectory(
 include_directories(include)
 
 add_executable(teleop src/teleop.cpp)
-ament_target_dependencies(teleop rclcpp std_msgs rover_msgs)
+ament_target_dependencies(teleop rclcpp std_msgs geometry_msgs rover_msgs)
 target_link_libraries(teleop rover_shared_libs)
 
 add_executable(arbitration src/arbitration.cpp)
-ament_target_dependencies(arbitration rclcpp std_msgs rover_msgs)
+ament_target_dependencies(arbitration rclcpp std_msgs geometry_msgs rover_msgs)
 target_link_libraries(arbitration rover_shared_libs)
 
 install(DIRECTORY launch DESTINATION share/${PROJECT_NAME}/)

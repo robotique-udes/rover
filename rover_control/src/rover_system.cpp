@@ -111,7 +111,6 @@ namespace rover_control
     {
         _node = rclcpp::Node::make_shared("rover_hardware_interface");
 
-        // Must match what arbitration requests, otherwise it receives nothing
         rclcpp::QoS commandQos(rclcpp::KeepLast(1));
         commandQos.reliable();
         commandQos.durability_volatile();

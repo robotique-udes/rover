@@ -17,10 +17,9 @@ def generate_launch_description():
                                     namespace="/rover/drive_train",
                                     executable="teleop",
                                     name="teleop",
-                                    parameters=[{"speed_factor_crawler": 0.01},
-                                                {"speed_factor_normal": 0.25},
-                                                {"speed_factor_turbo": 1.0},
-                                                {"smallest_radius": 0.30}]
+                                    # Keep equal to max_speed in drive_train.ros2_control.xacro and wheel_separation in Controllers.yaml
+                                    parameters=[{"max_speed": 1.0},
+                                                {"wheel_separation": 0.67}]
                                                 )
         
         arbitration_node = Node(package="rover_drive_train",
