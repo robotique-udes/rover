@@ -1,5 +1,7 @@
 #include <rclcpp/rclcpp.hpp>
+#include <rover_lib2/helpers/constants.hpp>
 #include <rover_msgs/msg/estop_state.hpp>
+#include <rover_msgs/msg/joy.hpp>
 #include <rover_msgs/msg/propulsion_motor.hpp>
 #include <rover_msgs/msg/safety_status.hpp>
 #include <std_msgs/msg/empty.hpp>
@@ -9,8 +11,14 @@
 #include <cmath>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
+// Last node before the motors. Stops the wheels on any stop cause, then keeps them stopped once the causes are gone
+// until the operator restarts: L1 released then pressed, both seen after the causes cleared. Resetting a stop must
+// never restart the rover by itself.
+// standalone (launch parameter, for when the rover leaves the base on purpose): no base heartbeat, and the rover
+// restarts by itself once the causes are gone.
 class SafetyGate : public rclcpp::Node
 {
     using Clock = std::chrono::steady_clock;
@@ -20,6 +28,7 @@ class SafetyGate : public rclcpp::Node
     static constexpr const char* TOPIC_ESTOP_STATE = "/rover/security/estop_state";
     static constexpr const char* TOPIC_HEARTBEAT_BASE = "/base/heartbeat";
     static constexpr const char* TOPIC_HEARTBEAT_ROVER = "/rover/heartbeat";
+    static constexpr const char* TOPIC_JOY_DRIVE_TRAIN = "/base/joy/drive_train";
     static constexpr const char* TOPIC_STATUS = "/rover/security/safety_status";
 
     static constexpr std::chrono::milliseconds CMD_TIMEOUT = std::chrono::milliseconds(200);
@@ -27,20 +36,24 @@ class SafetyGate : public rclcpp::Node
     static constexpr std::chrono::milliseconds HEARTBEAT_TIMEOUT = std::chrono::milliseconds(500);
     static constexpr std::chrono::milliseconds SEND_PERIOD = std::chrono::milliseconds(10);
     static constexpr std::chrono::milliseconds STATUS_PERIOD = std::chrono::milliseconds(200);
-    static constexpr float NEUTRAL_THRESHOLD = 0.01F;
 
   public:
     SafetyGate();
 
   private:
     void CB_wheelsCmd(const rover_msgs::msg::PropulsionMotor& msg_);
+    void CB_joy(const rover_msgs::msg::Joy& msg_);
     void CB_send(void);
     void updateStatus(void);
     void publishStatus(void) const;
 
     static bool isLost(const std::optional<Clock::time_point>& lastTime_, std::chrono::milliseconds timeout_);
-    static bool isNeutral(const rover_msgs::msg::PropulsionMotor& cmd_);
+    static bool hasStopCause(const rover_msgs::msg::SafetyStatus& status_);
     static std::string describe(const rover_msgs::msg::SafetyStatus& status_);
+
+    bool _standalone = false;
+    bool _running = false;
+    bool _deadmanReleaseSeen = false;  // L1 seen released since the stop causes cleared
 
     rover_msgs::msg::PropulsionMotor _cmd;
     rover_msgs::msg::SafetyStatus _status;
@@ -55,6 +68,7 @@ class SafetyGate : public rclcpp::Node
     rclcpp::Subscription<rover_msgs::msg::EstopState>::SharedPtr _sub_estop;
     rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr _sub_heartbeatBase;
     rclcpp::Subscription<std_msgs::msg::Empty>::SharedPtr _sub_heartbeatRover;
+    rclcpp::Subscription<rover_msgs::msg::Joy>::SharedPtr _sub_joy;
     rclcpp::Publisher<rover_msgs::msg::PropulsionMotor>::SharedPtr _pub_wheelsCmd;
     rclcpp::Publisher<rover_msgs::msg::SafetyStatus>::SharedPtr _pub_status;
     rclcpp::TimerBase::SharedPtr _timer_send;
@@ -64,9 +78,20 @@ class SafetyGate : public rclcpp::Node
 SafetyGate::SafetyGate():
     Node("safety_gate")
 {
+    rcl_interfaces::msg::ParameterDescriptor standaloneDescriptor;
+    standaloneDescriptor.description
+        = "The rover is away from the base on purpose: no base heartbeat, and it restarts by itself after a stop";
+    standaloneDescriptor.read_only = true;
+    _standalone = this->declare_parameter<bool>("standalone", false, standaloneDescriptor);
+    if (_standalone)
+    {
+        RCLCPP_WARN(this->get_logger(), "Standalone: base heartbeat ignored, the rover restarts by itself after a stop");
+    }
+
     const rclcpp::QoS qos(rclcpp::KeepLast(1));
 
-    _status.waiting_for_neutral = true;
+    _status.standalone = _standalone;
+    _status.waiting_for_restart = !_standalone;
 
     _pub_wheelsCmd = this->create_publisher<rover_msgs::msg::PropulsionMotor>(TOPIC_CMD_WHEELS_OUT, qos);
     _pub_status = this->create_publisher<rover_msgs::msg::SafetyStatus>(TOPIC_STATUS, qos);
@@ -97,6 +122,12 @@ SafetyGate::SafetyGate():
                                                                           {
                                                                               _lastHeartbeatRover = Clock::now();
                                                                           });
+    _sub_joy = this->create_subscription<rover_msgs::msg::Joy>(TOPIC_JOY_DRIVE_TRAIN,
+                                                               qos,
+                                                               [this](const rover_msgs::msg::Joy& msg_)
+                                                               {
+                                                                   this->CB_joy(msg_);
+                                                               });
 
     _timer_send = this->create_wall_timer(SEND_PERIOD,
                                           [this]()
@@ -128,6 +159,28 @@ void SafetyGate::CB_wheelsCmd(const rover_msgs::msg::PropulsionMotor& msg_)
     _lastCmd = Clock::now();
 }
 
+// Only a release followed by a press counts: a lost message can hide a restart, never create one
+void SafetyGate::CB_joy(const rover_msgs::msg::Joy& msg_)
+{
+    this->updateStatus();
+    if (_running || hasStopCause(_status))
+    {
+        return;
+    }
+
+    const bool deadmanPressed = msg_.joy_data[std::to_underlying(Constants::Keybinds::DriveTrain::DEADMAN_SWITCH)] > 0.5F;
+    if (!deadmanPressed)
+    {
+        _deadmanReleaseSeen = true;
+    }
+    else if (_deadmanReleaseSeen)
+    {
+        _running = true;
+        RCLCPP_INFO(this->get_logger(), "Restarted with L1");
+        this->updateStatus();
+    }
+}
+
 void SafetyGate::CB_send(void)
 {
     this->updateStatus();
@@ -141,20 +194,22 @@ void SafetyGate::updateStatus(void)
     _status.estop_lost = isLost(_lastEstop, ESTOP_TIMEOUT);
     _status.estop_engaged = !_estopEngagedBy.empty();
     _status.estop_engaged_by = _estopEngagedBy;
-    _status.base_heartbeat_lost = isLost(_lastHeartbeatBase, HEARTBEAT_TIMEOUT);
+    _status.base_heartbeat_lost = !_standalone && isLost(_lastHeartbeatBase, HEARTBEAT_TIMEOUT);
     _status.rover_heartbeat_lost = isLost(_lastHeartbeatRover, HEARTBEAT_TIMEOUT);
     _status.command_lost = isLost(_lastCmd, CMD_TIMEOUT);
 
-    if (_status.estop_engaged || _status.estop_lost || _status.base_heartbeat_lost || _status.rover_heartbeat_lost)
+    if (hasStopCause(_status))
     {
-        _status.waiting_for_neutral = true;
+        _running = false;
+        _deadmanReleaseSeen = false;
     }
-    else if (!_status.command_lost && isNeutral(_cmd))
+    else if (_standalone)
     {
-        _status.waiting_for_neutral = false;
+        _running = true;
     }
 
-    _status.motion_allowed = !_status.waiting_for_neutral && !_status.command_lost;
+    _status.motion_allowed = _running;
+    _status.waiting_for_restart = !_running && !hasStopCause(_status);
 
     if (_status != previous)
     {
@@ -180,14 +235,10 @@ bool SafetyGate::isLost(const std::optional<Clock::time_point>& lastTime_, std::
     return !lastTime_.has_value() || Clock::now() - *lastTime_ > timeout_;
 }
 
-bool SafetyGate::isNeutral(const rover_msgs::msg::PropulsionMotor& cmd_)
+bool SafetyGate::hasStopCause(const rover_msgs::msg::SafetyStatus& status_)
 {
-    return std::all_of(cmd_.target_speed.begin(),
-                       cmd_.target_speed.end(),
-                       [](float speed_)
-                       {
-                           return std::abs(speed_) < NEUTRAL_THRESHOLD;
-                       });
+    return status_.estop_engaged || status_.estop_lost || status_.base_heartbeat_lost || status_.rover_heartbeat_lost
+           || status_.command_lost;
 }
 
 std::string SafetyGate::describe(const rover_msgs::msg::SafetyStatus& status_)
@@ -200,8 +251,8 @@ std::string SafetyGate::describe(const rover_msgs::msg::SafetyStatus& status_)
     }
     reasons += status_.base_heartbeat_lost ? " [base heartbeat lost]" : "";
     reasons += status_.rover_heartbeat_lost ? " [rover heartbeat lost]" : "";
-    reasons += status_.command_lost ? " [no command]" : "";
-    reasons += status_.waiting_for_neutral ? " [waiting for a command of 0]" : "";
+    reasons += status_.command_lost ? " [no command from ros2_control]" : "";
+    reasons += status_.waiting_for_restart ? " [release then press L1 to restart]" : "";
     return reasons;
 }
 

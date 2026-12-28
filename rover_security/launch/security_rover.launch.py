@@ -1,9 +1,15 @@
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
         ld: LaunchDescription = LaunchDescription()
+
+        # true when the rover leaves the base on purpose: no base heartbeat, it restarts by itself after a stop
+        ld.add_action(DeclareLaunchArgument("standalone", default_value="false", choices=["true", "false"]))
  
         node_heartbeat_rover = Node (package="rover_security",
                                     namespace="/rover",
@@ -22,7 +28,8 @@ def generate_launch_description():
         node_safety_gate = Node (package="rover_security",
                                  namespace="/rover/security",
                                  executable="safety_gate",
-                                 name="safety_gate")
+                                 name="safety_gate",
+                                 parameters=[{"standalone": ParameterValue(LaunchConfiguration("standalone"), value_type=bool)}])
         
         ld.add_action(node_heartbeat_rover)
         ld.add_action(node_estop)
