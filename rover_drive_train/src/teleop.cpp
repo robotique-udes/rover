@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
 
 // Publishes a velocity only while L1 (deadman) is held, and one stop when it is released: arbitration gives the rover
 // to teleop as soon as a command arrives.
@@ -20,7 +21,7 @@ class Teleop : public rclcpp::Node
     static constexpr float CAR_CONTROL_MAP_FACTOR = 1.0f - Constants::DriveTrain::SMALLEST_RADIUS;
     static constexpr float CAR_MODE_TURN_DEADZONE = 0.50F / 2.0F;  // 50% total, 50%/2 right + 50%/2 left
 
-    enum class eDriveMode
+    enum class eDriveMode : uint8_t
     {
         PURE_TANK,
         VIRTUAL_CAR,
