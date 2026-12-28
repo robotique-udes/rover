@@ -1,0 +1,7 @@
+<library path="rover_control">
+  <class name="rover_control/RoverSystem"
+         type="rover_control::RoverSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>Skid-steer drive train: publishes PropulsionMotor targets to the CAN node.</description>
+  </class>
+</library>
