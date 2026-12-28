@@ -11,11 +11,11 @@ def generate_launch_description():
         default_value='false',
     )
     
-    # true when the rover leaves the base on purpose: no base heartbeat, it restarts by itself after a stop
     standalone_arg = DeclareLaunchArgument(
         'standalone',
         default_value='false',
         choices=['true', 'false'],
+        description='true when the rover leaves the base on purpose: no base heartbeat, it restarts by itself after a stop',
     )
 
     with_sim = LaunchConfiguration('with_sim')

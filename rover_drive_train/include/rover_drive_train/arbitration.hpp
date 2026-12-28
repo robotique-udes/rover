@@ -11,9 +11,8 @@
 #include <cstdint>
 #include <optional>
 
-// Chooses who drives: teleop (L1 held), autonomous (Nav2) or nobody, and forwards its velocity to diff_drive_controller.
-// Not a safety node: safety_gate stops the wheels and decides when they may move again. The safety status is only
-// used to keep the mode right: auton ends on any stop, unless the rover runs standalone, and can't start while stopped.
+// Chooses who drives (teleop, Nav2 or nobody). Not a safety node: the safety status only keeps the mode right, auton
+// ends on any stop (unless standalone) and can't start while the rover is stopped.
 class Arbitration : public rclcpp::Node
 {
     static constexpr const char* SERVICE_ARBITRATION_CONTROL = "/rover/drive_train/demux_control";
@@ -42,8 +41,6 @@ class Arbitration : public rclcpp::Node
 
     rover_msgs::msg::DrivetrainArbitration _arbitration;
     std::optional<rover_msgs::msg::SafetyStatus> _safetyStatus;
-
-    bool _deadlineWarningActive = false;
 };
 
 #endif  // ROVER_DRIVE_TRAIN_ARBITRATION_HPP

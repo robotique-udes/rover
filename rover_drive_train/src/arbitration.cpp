@@ -3,32 +3,19 @@
 #include <rover_lib2/helpers/constants.hpp>
 
 #include <rclcpp/qos.hpp>
-#include <rclcpp/subscription_options.hpp>
 
 Arbitration::Arbitration():
     Node("arbitration")
 {
     _arbitration.arbitration = rover_msgs::msg::DrivetrainArbitration::TELEOP;
 
-    // Teleop only publishes while L1 is held, so a missed deadline is normal once L1 is released
-    rclcpp::SubscriptionOptions teleopSubOptions;
-    teleopSubOptions.event_callbacks.deadline_callback = [this](rclcpp::QOSDeadlineRequestedInfo& info_)
-    {
-        if (info_.total_count_change > 0 && !_deadlineWarningActive)
-        {
-            _deadlineWarningActive = true;
-            RCLCPP_DEBUG(this->get_logger(), "No teleop command for %ld ms", Constants::Qos::COMMAND_DEADLINE.count());
-        }
-    };
-
-    _sub_cmdVelTeleop = this->create_subscription<geometry_msgs::msg::TwistStamped>(
-        Constants::Topics::DriveTrain::CMD_VEL_TELEOP,
-        Constants::Qos::command(),
-        [this](const geometry_msgs::msg::TwistStamped& msg_)
-        {
-            this->CB_teleop(msg_);
-        },
-        teleopSubOptions);
+    _sub_cmdVelTeleop
+        = this->create_subscription<geometry_msgs::msg::TwistStamped>(Constants::Topics::DriveTrain::CMD_VEL_TELEOP,
+                                                                      Constants::Qos::command(),
+                                                                      [this](const geometry_msgs::msg::TwistStamped& msg_)
+                                                                      {
+                                                                          this->CB_teleop(msg_);
+                                                                      });
     _sub_cmdVelAuto
         = this->create_subscription<geometry_msgs::msg::TwistStamped>(Constants::Topics::DriveTrain::CMD_VEL_AUTO,
                                                                       rclcpp::QoS(rclcpp::KeepLast(1)),
@@ -66,8 +53,6 @@ Arbitration::Arbitration():
 // Pressing L1 takes over from auton, never from NONE (drive train disabled from the GUI)
 void Arbitration::CB_teleop(const geometry_msgs::msg::TwistStamped& msg_)
 {
-    _deadlineWarningActive = false;
-
     if (_arbitration.arbitration == rover_msgs::msg::DrivetrainArbitration::AUTONOMUS)
     {
         this->setArbitration(rover_msgs::msg::DrivetrainArbitration::TELEOP, "L1 pressed");
@@ -125,8 +110,7 @@ void Arbitration::CB_arbitrationControl(const rover_msgs::srv::DriveTrainArbitra
     response_->current_arbitration = _arbitration;
 }
 
-// Every change stops the rover until the new source sends a command, diff_drive_controller would otherwise keep
-// the last one until its timeout
+// Stops the rover until the new source sends a command, instead of letting diff_drive_controller keep the old one
 void Arbitration::setArbitration(uint8_t arbitration_, const char* reason_)
 {
     if (_arbitration.arbitration == arbitration_)

@@ -9,8 +9,7 @@
 #include <cstdint>
 #include <utility>
 
-// Publishes a velocity only while L1 (deadman) is held, and one stop when it is released: arbitration gives the rover
-// to teleop as soon as a command arrives.
+// Publishes only while L1 is held, plus one stop on release: arbitration gives the rover to teleop on any command.
 // Driving modes, kept until another one is chosen:
 //   square: pure tank (default), left stick = left wheels, right stick = right wheels
 //   cross:  virtual car, left stick only, forward = speed, side = turning radius, never turns in place
@@ -38,22 +37,22 @@ class Teleop : public rclcpp::Node
     Teleop();
 
   private:
-    static bool isPressed(const rover_msgs::msg::Joy& msg_, Constants::Keybinds::eJoyInput input_)
+    bool isPressed(const rover_msgs::msg::Joy& msg_, Constants::Keybinds::eJoyInput input_) const
     {
         return msg_.joy_data[std::to_underlying(input_)] == 1.0f;
     }
 
-    static float axis(const rover_msgs::msg::Joy& msg_, Constants::Keybinds::eJoyInput input_)
+    float axis(const rover_msgs::msg::Joy& msg_, Constants::Keybinds::eJoyInput input_) const
     {
         return msg_.joy_data[std::to_underlying(input_)];
     }
 
     void CB_joy(const rover_msgs::msg::Joy& msg_);
     void updateMode(const rover_msgs::msg::Joy& msg_);
-    static float speedFactor(const rover_msgs::msg::Joy& msg_);
-    static sSides pureTank(const rover_msgs::msg::Joy& msg_);
-    static sSides virtualCar(const rover_msgs::msg::Joy& msg_);
-    static sSides virtualTank(const rover_msgs::msg::Joy& msg_);
+    float speedFactor(const rover_msgs::msg::Joy& msg_) const;
+    sSides pureTank(const rover_msgs::msg::Joy& msg_) const;
+    sSides virtualCar(const rover_msgs::msg::Joy& msg_) const;
+    sSides virtualTank(const rover_msgs::msg::Joy& msg_) const;
     void publishSides(sSides sides_) const;
 
     rclcpp::Subscription<rover_msgs::msg::Joy>::SharedPtr _sub_joy_formated;

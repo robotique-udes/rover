@@ -8,8 +8,9 @@ from launch_ros.parameter_descriptions import ParameterValue
 def generate_launch_description():
         ld: LaunchDescription = LaunchDescription()
 
-        # true when the rover leaves the base on purpose: no base heartbeat, it restarts by itself after a stop
-        ld.add_action(DeclareLaunchArgument("standalone", default_value="false", choices=["true", "false"]))
+        ld.add_action(DeclareLaunchArgument("standalone", default_value="false", choices=["true", "false"],
+                                            description="true when the rover leaves the base on purpose: no base heartbeat, "
+                                                        "it restarts by itself after a stop"))
 
         node_heartbeat_base = Node (package="rover_security",
                                     namespace="/base",

@@ -94,7 +94,7 @@ void SafetyGate::CB_wheelsCmd(const rover_msgs::msg::PropulsionMotor& msg_)
 void SafetyGate::CB_joy(const rover_msgs::msg::Joy& msg_)
 {
     this->updateStatus();
-    if (_running || hasStopCause(_status))
+    if (_running || this->hasStopCause(_status))
     {
         return;
     }
@@ -122,14 +122,14 @@ void SafetyGate::updateStatus(void)
 {
     const rover_msgs::msg::SafetyStatus previous = _status;
 
-    _status.estop_lost = isLost(_lastEstop, ESTOP_TIMEOUT);
+    _status.estop_lost = this->isLost(_lastEstop, ESTOP_TIMEOUT);
     _status.estop_engaged = !_estopEngagedBy.empty();
     _status.estop_engaged_by = _estopEngagedBy;
-    _status.base_heartbeat_lost = !_standalone && isLost(_lastHeartbeatBase, HEARTBEAT_TIMEOUT);
-    _status.rover_heartbeat_lost = isLost(_lastHeartbeatRover, HEARTBEAT_TIMEOUT);
-    _status.command_lost = isLost(_lastCmd, CMD_TIMEOUT);
+    _status.base_heartbeat_lost = !_standalone && this->isLost(_lastHeartbeatBase, HEARTBEAT_TIMEOUT);
+    _status.rover_heartbeat_lost = this->isLost(_lastHeartbeatRover, HEARTBEAT_TIMEOUT);
+    _status.command_lost = this->isLost(_lastCmd, CMD_TIMEOUT);
 
-    if (hasStopCause(_status))
+    if (this->hasStopCause(_status))
     {
         _running = false;
         _deadmanReleaseSeen = false;
@@ -140,7 +140,7 @@ void SafetyGate::updateStatus(void)
     }
 
     _status.motion_allowed = _running;
-    _status.waiting_for_restart = !_running && !hasStopCause(_status);
+    _status.waiting_for_restart = !_running && !this->hasStopCause(_status);
 
     if (_status != previous)
     {
@@ -150,7 +150,7 @@ void SafetyGate::updateStatus(void)
         }
         else
         {
-            RCLCPP_WARN(this->get_logger(), "Wheels stopped:%s", describe(_status).c_str());
+            RCLCPP_WARN(this->get_logger(), "Wheels stopped:%s", this->describe(_status).c_str());
         }
         this->publishStatus();
     }

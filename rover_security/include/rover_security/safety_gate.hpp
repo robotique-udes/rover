@@ -13,11 +13,8 @@
 #include <string>
 #include <vector>
 
-// Last node before the motors. Stops the wheels on any stop cause, then keeps them stopped once the causes are gone
-// until the operator restarts: L1 released then pressed, both seen after the causes cleared. Resetting a stop must
-// never restart the rover by itself.
-// standalone (launch parameter, for when the rover leaves the base on purpose): no base heartbeat, and the rover
-// restarts by itself once the causes are gone.
+// Last node before the motors. After any stop, the wheels stay stopped until L1 is released then pressed, both after the
+// stop causes cleared: clearing a stop must never restart the rover by itself. In standalone, it restarts by itself.
 class SafetyGate : public rclcpp::Node
 {
     using Clock = std::chrono::steady_clock;
@@ -48,7 +45,7 @@ class SafetyGate : public rclcpp::Node
 
     bool _standalone = false;
     bool _running = false;
-    bool _deadmanReleaseSeen = false;  // L1 seen released since the stop causes cleared
+    bool _deadmanReleaseSeen = false;
 
     rover_msgs::msg::PropulsionMotor _cmd;
     rover_msgs::msg::SafetyStatus _status;

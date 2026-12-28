@@ -8,8 +8,6 @@
 Teleop::Teleop():
     Node("teleop")
 {
-    // Keep equal to max_speed in rover_description drive_train.ros2_control.xacro and to wheel_separation in
-    // rover_control Controllers.yaml, diff_drive_controller turns the velocity back into wheel speeds with them
     _maxSpeedMps = this->declare_parameter<double>("max_speed", 1.0);
     _wheelSeparationM = this->declare_parameter<double>("wheel_separation", 0.67);
 
@@ -30,7 +28,7 @@ void Teleop::CB_joy(const rover_msgs::msg::Joy& msg_)
 {
     this->updateMode(msg_);
 
-    if (!isPressed(msg_, Constants::Keybinds::DriveTrain::DEADMAN_SWITCH))
+    if (!this->isPressed(msg_, Constants::Keybinds::DriveTrain::DEADMAN_SWITCH))
     {
         if (_deadmanHeld)
         {
@@ -44,13 +42,13 @@ void Teleop::CB_joy(const rover_msgs::msg::Joy& msg_)
     switch (_mode)
     {
         case eDriveMode::PURE_TANK:
-            this->publishSides(pureTank(msg_));
+            this->publishSides(this->pureTank(msg_));
             break;
         case eDriveMode::VIRTUAL_CAR:
-            this->publishSides(virtualCar(msg_));
+            this->publishSides(this->virtualCar(msg_));
             break;
         case eDriveMode::VIRTUAL_TANK:
-            this->publishSides(virtualTank(msg_));
+            this->publishSides(this->virtualTank(msg_));
             break;
     }
 }
@@ -60,17 +58,17 @@ void Teleop::updateMode(const rover_msgs::msg::Joy& msg_)
     eDriveMode mode = _mode;
     const char* name = nullptr;
 
-    if (isPressed(msg_, Constants::Keybinds::DriveTrain::DRIVE_MODE_PURE_TANK))
+    if (this->isPressed(msg_, Constants::Keybinds::DriveTrain::DRIVE_MODE_PURE_TANK))
     {
         mode = eDriveMode::PURE_TANK;
         name = "pure tank";
     }
-    else if (isPressed(msg_, Constants::Keybinds::DriveTrain::DRIVE_MODE_VIRTUAL_CAR))
+    else if (this->isPressed(msg_, Constants::Keybinds::DriveTrain::DRIVE_MODE_VIRTUAL_CAR))
     {
         mode = eDriveMode::VIRTUAL_CAR;
         name = "virtual car";
     }
-    else if (isPressed(msg_, Constants::Keybinds::DriveTrain::DRIVE_MODE_VIRTUAL_TANK))
+    else if (this->isPressed(msg_, Constants::Keybinds::DriveTrain::DRIVE_MODE_VIRTUAL_TANK))
     {
         mode = eDriveMode::VIRTUAL_TANK;
         name = "virtual tank";
@@ -83,31 +81,31 @@ void Teleop::updateMode(const rover_msgs::msg::Joy& msg_)
     }
 }
 
-float Teleop::speedFactor(const rover_msgs::msg::Joy& msg_)
+float Teleop::speedFactor(const rover_msgs::msg::Joy& msg_) const
 {
-    if (!isPressed(msg_, Constants::Keybinds::DriveTrain::MODE_NORMAL_ENABLE))
+    if (!this->isPressed(msg_, Constants::Keybinds::DriveTrain::MODE_NORMAL_ENABLE))
     {
         return Constants::DriveTrain::SPEED_FACTOR_CRAWLER;
     }
-    if (axis(msg_, Constants::Keybinds::DriveTrain::MODE_TURBO_ENABLE) > 0.5f)
+    if (this->axis(msg_, Constants::Keybinds::DriveTrain::MODE_TURBO_ENABLE) > 0.5f)
     {
         return Constants::DriveTrain::SPEED_FACTOR_TURBO;
     }
     return Constants::DriveTrain::SPEED_FACTOR_NORMAL;
 }
 
-Teleop::sSides Teleop::pureTank(const rover_msgs::msg::Joy& msg_)
+Teleop::sSides Teleop::pureTank(const rover_msgs::msg::Joy& msg_) const
 {
-    const float factor = speedFactor(msg_);
-    return {axis(msg_, Constants::Keybinds::DriveTrain::LINEAR_INPUT) * factor,
-            axis(msg_, Constants::Keybinds::DriveTrain::TANK_RIGHT_INPUT) * factor};
+    const float factor = this->speedFactor(msg_);
+    return {this->axis(msg_, Constants::Keybinds::DriveTrain::LINEAR_INPUT) * factor,
+            this->axis(msg_, Constants::Keybinds::DriveTrain::TANK_RIGHT_INPUT) * factor};
 }
 
 // The inner wheels slow down to SMALLEST_RADIUS of the outer ones at most, so the rover never turns in place
-Teleop::sSides Teleop::virtualCar(const rover_msgs::msg::Joy& msg_)
+Teleop::sSides Teleop::virtualCar(const rover_msgs::msg::Joy& msg_) const
 {
-    const float speed = axis(msg_, Constants::Keybinds::DriveTrain::LINEAR_INPUT) * speedFactor(msg_);
-    float turn = axis(msg_, Constants::Keybinds::DriveTrain::ANGULAR_INPUT);
+    const float speed = this->axis(msg_, Constants::Keybinds::DriveTrain::LINEAR_INPUT) * this->speedFactor(msg_);
+    float turn = this->axis(msg_, Constants::Keybinds::DriveTrain::ANGULAR_INPUT);
     sSides sides = {speed, speed};
 
     if (IN_ERROR(turn, CAR_MODE_TURN_DEADZONE, 0.0F))
@@ -128,16 +126,15 @@ Teleop::sSides Teleop::virtualCar(const rover_msgs::msg::Joy& msg_)
     return sides;
 }
 
-Teleop::sSides Teleop::virtualTank(const rover_msgs::msg::Joy& msg_)
+Teleop::sSides Teleop::virtualTank(const rover_msgs::msg::Joy& msg_) const
 {
-    const float factor = speedFactor(msg_);
-    const float speed = axis(msg_, Constants::Keybinds::DriveTrain::LINEAR_INPUT) * factor;
-    const float rotation = axis(msg_, Constants::Keybinds::DriveTrain::MODE_TANK_ANGULAR_INPUT) * factor;  // left > 0
+    const float factor = this->speedFactor(msg_);
+    const float speed = this->axis(msg_, Constants::Keybinds::DriveTrain::LINEAR_INPUT) * factor;
+    const float rotation = this->axis(msg_, Constants::Keybinds::DriveTrain::MODE_TANK_ANGULAR_INPUT) * factor;  // left > 0
     return {speed - rotation, speed + rotation};
 }
 
-// sides_ are fractions of max_speed, turned into the body velocity that gives them back in diff_drive_controller.
-// Both sides are scaled down together past max_speed to keep the turning radius.
+// sides_ are fractions of max_speed, scaled down together past it to keep the turning radius
 void Teleop::publishSides(sSides sides_) const
 {
     const float fastest = std::max({1.0f, std::abs(sides_.left), std::abs(sides_.right)});
