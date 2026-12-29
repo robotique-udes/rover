@@ -15,12 +15,13 @@
   <xacro:property name="tool" value="$(arg tool)"/>
   <xacro:property name="urdf_dir" value="$(find rover_description)/urdf"/>
 
-  <!-- Fixes a module on the chassis, the origin is the position of <module>_base in the chassis frame -->
-  <xacro:macro name="mount_module" params="module xyz rpy">
+  <!-- Fixes a module on the chassis. tool_mount (base) and <module>_base are the same point of the CAD with the same
+       orientation, see scripts/normalize_urdf.py, so there is no offset -->
+  <xacro:macro name="mount_module" params="module">
     <joint name="${module}_mount" type="fixed">
-      <parent link="chassis"/>
+      <parent link="tool_mount"/>
       <child link="${module}_base"/>
-      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
     </joint>
   </xacro:macro>
 
@@ -44,15 +45,13 @@
   <xacro:if value="${tool == 'arm'}">
     <xacro:include filename="${urdf_dir}/arm/arm.urdf"/>
     <xacro:include filename="${urdf_dir}/ros2_control/arm.ros2_control.xacro"/>
-    <!-- TODO: measure on the CAD once the arm is exported -->
-    <xacro:mount_module module="arm" xyz="0 0 0" rpy="0 0 0"/>
+    <xacro:mount_module module="arm"/>
     <xacro:arm_ros2_control/>
   </xacro:if>
 
   <!-- Science -->
   <xacro:if value="${tool == 'science'}">
     <xacro:include filename="${urdf_dir}/science/science.urdf"/>
-    <!-- TODO: measure on the CAD once the science module is exported -->
-    <xacro:mount_module module="science" xyz="0 0 0" rpy="0 0 0"/>
+    <xacro:mount_module module="science"/>
   </xacro:if>
 </robot>

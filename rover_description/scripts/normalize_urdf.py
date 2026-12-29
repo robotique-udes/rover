@@ -7,14 +7,18 @@ Runs automatically after each import (see "post_import_commands" in urdf/<module
 The module name is the name of the folder. The script can safely be run many times on the same file. It:
     1. makes the mesh paths resolvable: package://rover_description/urdf/<module>/assets/...
     2. renames the root link (its name comes from a CAD part and can change): "chassis" for the base,
-       "<module>_base" for the others
+       "<module>_base" for the others. The base must have a "frame_tool_mount" mate connector where the modules
+       are fixed. The other modules must have a "frame_mount" one on the part fixed to the chassis, in the root
+       group (the first instance of the assembly and the parts fastened to it): that frame becomes
+       "<module>_base". Both have X toward the front of the rover and Z up, so the module is mounted with no offset
     3. base only: orients the wheel axes so that a positive velocity always drives the rover forward
     4. base only: orients the rocker axes the same way and links the rockers, the differential bar makes them
        turn by opposite angles. Their zero is where the front and back wheels are level with the chassis,
        whatever their angle was in the CAD. They are limited to +/- ROCKER_LIMIT
     5. arm only: moves the joint zeros and directions to the ones of rover_arm, whatever pose the arm had in
-       the CAD (see ARM_CAD_UP), and shifts the joint limits to match
-    6. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base
+       the CAD (see ARM_UP), and shifts the joint limits to match
+    6. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base, except
+       SHARED_LINKS
     7. warns when expected joints are missing or fixed
 """
 import re
@@ -30,6 +34,12 @@ WHEEL_JOINTS = ['wheel_left_front', 'wheel_left_back', 'wheel_right_front', 'whe
 ROCKER_JOINTS = ['rocker_left', 'rocker_right']
 # Past this angle (rad) a wheel goes over the chassis
 ROCKER_LIMIT = 0.3
+
+# Frame of the base where the modules are fixed, and frame of each module fixed there (frame_<name> in Onshape)
+TOOL_MOUNT_FRAME = 'tool_mount'
+MODULE_MOUNT_FRAME = 'mount'
+# Links that other packages look up by name, they keep it in every module (e.g. the lidar driver's frame)
+SHARED_LINKS = ['lidar_link']
 
 ARM_MODULE = 'arm'
 ARM_SLIDE_JOINT = 'JL'
@@ -52,10 +62,10 @@ CAD_LEFT = np.array([1.0, 0.0, 0.0])
 # The arm follows the kinematics of rover_arm (cartesian_controller.hpp): with every joint at 0 the arm points straight
 # up. ARM_SLIDE_JOINT is 0 fully left and grows to the right, the tilt joints are positive when they tip the arm
 # forward, so they turn around the left axis (right-hand rule). The zero of ARM_ROTATION_JOINT stays the CAD pose.
-# In the arm's CAD, Z is up and the arm reaches toward +Y, so its left side is -X.
-ARM_CAD_UP = np.array([0.0, 0.0, 1.0])
-ARM_CAD_FORWARD = np.array([0.0, 1.0, 0.0])
-ARM_CAD_LEFT = np.cross(ARM_CAD_UP, ARM_CAD_FORWARD)
+# Measured in the mount frame (X forward, Z up), whatever the orientation of the arm's CAD.
+ARM_UP = np.array([0.0, 0.0, 1.0])
+ARM_FORWARD = np.array([1.0, 0.0, 0.0])
+ARM_LEFT = np.cross(ARM_UP, ARM_FORWARD)
 
 
 def rotation_from_rpy(rpy):
@@ -265,10 +275,10 @@ class ArmJoint:
 
 def arm_angle(vector, joint_name):
     """Angle (rad) of vector in the plane of the arm, from up, positive forward."""
-    up, forward = vector @ ARM_CAD_UP, vector @ ARM_CAD_FORWARD
+    up, forward = vector @ ARM_UP, vector @ ARM_FORWARD
     if np.hypot(up, forward) < 0.5 * np.linalg.norm(vector):
-        sys.exit(f'ERROR: the link after "{joint_name}" is not in the plane of the arm, check ARM_CAD_UP and '
-                 'ARM_CAD_FORWARD')
+        sys.exit(f'ERROR: the link after "{joint_name}" is not in the plane of the arm, check that '
+                 'frame_mount has X forward and Z up')
     return np.arctan2(forward, up)
 
 
@@ -279,10 +289,10 @@ def zero_arm(urdf, robot):
         sys.exit(f'ERROR: arm joints not found: {missing}, check the "dof_" mates and "rename_dofs" in config.json')
 
     for name in ARM_TILT_JOINTS:
-        if abs(axis_in_root_frame(robot, name) @ ARM_CAD_LEFT) < 0.99:
-            sys.exit(f'ERROR: "{name}" does not turn around the left-right axis of the arm, check ARM_CAD_UP and '
-                     'ARM_CAD_FORWARD')
-    if abs(axis_in_root_frame(robot, ARM_SLIDE_JOINT) @ ARM_CAD_LEFT) < 0.99:
+        if abs(axis_in_root_frame(robot, name) @ ARM_LEFT) < 0.99:
+            sys.exit(f'ERROR: "{name}" does not turn around the left-right axis of the arm, check that '
+                     'frame_mount has X forward and Z up')
+    if abs(axis_in_root_frame(robot, ARM_SLIDE_JOINT) @ ARM_LEFT) < 0.99:
         sys.exit(f'ERROR: "{ARM_SLIDE_JOINT}" does not slide along the left-right axis of the arm')
 
     # Angles of the upper arm, the forearm and the gripper in the CAD, all measured before anything changes
@@ -298,18 +308,43 @@ def zero_arm(urdf, robot):
     previous = 0.0
     for name, angle in zip(ARM_TILT_JOINTS, angles):
         joint = ArmJoint(robot, name)
-        joint.orient(ARM_CAD_LEFT, axis_in_root_frame(robot, name))
+        joint.orient(ARM_LEFT, axis_in_root_frame(robot, name))
         # Relative to the link before, in (-pi, pi]
         joint.rotate_zero(np.angle(np.exp(1j * (angle - previous))))
         previous = angle
         urdf = joint.update(urdf)
 
     slide = ArmJoint(robot, ARM_SLIDE_JOINT)
-    slide.orient(-ARM_CAD_LEFT, axis_in_root_frame(robot, ARM_SLIDE_JOINT))
+    slide.orient(-ARM_LEFT, axis_in_root_frame(robot, ARM_SLIDE_JOINT))
     if slide.limits is None:
         sys.exit(f'ERROR: "{ARM_SLIDE_JOINT}" has no limits, its zero is the left one')
     slide.slide_zero(slide.limits[0])
     return slide.update(urdf)
+
+
+def mount_on_frame(urdf, robot, module, root_link):
+    """Makes the MODULE_MOUNT_FRAME frame the root link, returns the URDF and the new root."""
+    frame_joint = f'{MODULE_MOUNT_FRAME}_frame'
+    joint = next((joint for joint in robot.findall('joint') if joint.get('name') == frame_joint), None)
+    if joint is None:
+        sys.exit(f'ERROR: no "{MODULE_MOUNT_FRAME}" frame in "{module}", add a "frame_{MODULE_MOUNT_FRAME}" mate '
+                 'connector in the top-level assembly, on the part fixed to the chassis')
+    parent, child = joint.find('parent').get('link'), joint.find('child').get('link')
+    if parent != root_link:
+        sys.exit(f'ERROR: "frame_{MODULE_MOUNT_FRAME}" is on "{parent}", which moves. Put the instance of the part '
+                 f'fixed to the chassis first in the Onshape assembly, the root is "{root_link}" for now')
+    # Already done by a previous run: the frame is the root
+    if child != MODULE_MOUNT_FRAME:
+        return urdf, root_link
+
+    # Turns the fixed joint around: the frame becomes the parent of the old root
+    rotation = rotation_from_rpy(parse_vector(joint.find('origin').get('rpy')))
+    position = parse_vector(joint.find('origin').get('xyz'))
+    urdf = set_joint_attribute(urdf, frame_joint, 'origin', 'xyz', format_vector(-rotation.T @ position))
+    urdf = set_joint_attribute(urdf, frame_joint, 'origin', 'rpy', format_vector(rpy_from_rotation(rotation.T)))
+    urdf = set_joint_attribute(urdf, frame_joint, 'parent', 'link', MODULE_MOUNT_FRAME)
+    urdf = set_joint_attribute(urdf, frame_joint, 'child', 'link', root_link)
+    return urdf, MODULE_MOUNT_FRAME
 
 
 def warn_missing_joints(robot, module):
@@ -329,10 +364,15 @@ def normalize(urdf, module):
     root_link = find_root_link(robot)
 
     if module == BASE_MODULE:
+        if not any(link.get('name') == TOOL_MOUNT_FRAME for link in robot.findall('link')):
+            print(f'WARNING: no "{TOOL_MOUNT_FRAME}" frame, add a "frame_{TOOL_MOUNT_FRAME}" mate connector in the '
+                  'top-level assembly where the modules are fixed', file=sys.stderr)
         urdf = rename_links(urdf, lambda name: 'chassis' if name == root_link else name)
         urdf = orient_joints_left(urdf, robot, WHEEL_JOINTS + ROCKER_JOINTS)
         return link_rockers(limit_rockers(zero_rockers(urdf)))
 
+    urdf, root_link = mount_on_frame(urdf, robot, module, root_link)
+    robot = ET.fromstring(urdf.encode('utf-8'))
     if module == ARM_MODULE:
         urdf = zero_arm(urdf, robot)
 
@@ -342,6 +382,8 @@ def normalize(urdf, module):
     def new_name(name):
         if name == root_link:
             return root_name
+        if name in SHARED_LINKS:
+            return name
         name = add_prefix(name, prefix)
         # A CAD part named "base" would take the name of the root
         return f'{name}_part' if name == root_name else name

@@ -47,3 +47,17 @@ Don't edit `urdf/base/base.urdf` by hand, the next import overwrites it. Change 
 5. View the model to check it, then commit `base.urdf` and `assets/` together. `robot.pkl` and the `.part` files are ignored by git.
 
 Only commit a new import when the model really changed: every version of the meshes stays in the git history.
+
+## What the Onshape assemblies need
+
+Frames are mate connectors named `frame_<name>`, they become a link called `<name>`. Put them in the top-level assembly: inside a sub-assembly, the sub-assembly's name is added to theirs.
+
+| Assembly | Frame | Where |
+| --- | --- | --- |
+| Base | `frame_tool_mount` | Where the arm or the science module is fixed, X toward the front of the rover, Z up |
+| Arm, science | `frame_mount` | The same point on the module, same orientation. It must be on the part fixed to the chassis |
+| Wherever the lidar is | `frame_lidar_link` | Center of the lidar's bottom face, X away from its cable, Z up |
+
+The root of a module is the group of parts that holds the **first instance** of its assembly (the parts fastened to it move with it). It must be the part fixed to the chassis: put that instance first in the list, the import stops if `frame_mount` is not on it.
+
+Moving joints are mates named `dof_<name>`, renamed in `rename_dofs` of `config.json` to the names `ros2_control/` uses.

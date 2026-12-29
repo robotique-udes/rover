@@ -1,10 +1,20 @@
 {
-    "url": "TODO: URL of the arm's own assembly (not the rover assembly)",
+    "url": "https://robotiqueudes.onshape.com/documents/b98123335abd5cc48a906241/w/597e6b9484565b56f35763f1/e/465567f1c896f66bc7c009cc",
     "output_format": "urdf",
     "output_filename": "arm",
     "assets_directory": "assets",
     "robot_name": "arm",
-    "rename_dofs": {},
+    "simplify_stls": true,
+    "max_stl_size": 0.25,
+    "rename_dofs": {
+        "r3_arm_j1_v5_jlin_2026_jlin_rail_JL_1": "JL",
+        "r3_arm_j1_v5_jlin_2026_jlin_rail_JL_2": "JL_mimic",
+        "r3_arm_j1_v5_J1": "J1",
+        "r3_arm_j2_v4_J2": "J2",
+        "r3_arm_r3_assemblage_pince_poignet_GRIPPER_TILT": "GRIPPER_TILT",
+        "r3_arm_r3_assemblage_pince_poignet_GRIPPER_ROT": "GRIPPER_ROT",
+        "r3_arm_r3_assemblage_pince_poignet_GRIPPER_CLOSE": "GRIPPER_CLOSE"
+    },
     "include_configuration_suffix": false,
     "post_import_commands" : [
         "cd $(git rev-parse --show-toplevel)/rover_description && python3 scripts/normalize_urdf.py urdf/arm/arm.urdf",
