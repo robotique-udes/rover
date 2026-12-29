@@ -1546,6 +1546,21 @@
       </geometry>
     </collision>
   </link>
+  <!-- Frame tool_mount (dummy link + fixed joint) -->
+  <link name="tool_mount">
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1e-9"/>
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/>
+    </inertial>
+  </link>
+  <joint name="tool_mount_frame" type="fixed">
+    <origin xyz="0.19483 -0.210058 0.0942136" rpy="-0 -0 -1.5708"/>
+    <parent link="chassis"/>
+    <child link="tool_mount"/>
+    <axis xyz="0 0 0"/>
+  </joint>
   <!-- Link single_rocker_assembly -->
   <link name="single_rocker_assembly">
     <inertial>
@@ -1571,7 +1586,7 @@
     </collision>
     <!-- Part part_2_6 -->
     <visual>
-      <origin xyz="-0 -0.02975 -0.057825" rpy="0 -0 3.14159"/>
+      <origin xyz="0 -0.02975 -0.057825" rpy="-0 -0 3.14159"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_2__4.stl"/>
       </geometry>
@@ -1580,14 +1595,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0.02975 -0.057825" rpy="0 -0 3.14159"/>
+      <origin xyz="0 -0.02975 -0.057825" rpy="-0 -0 3.14159"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_2__4.stl"/>
       </geometry>
     </collision>
     <!-- Part pivot_plate -->
     <visual>
-      <origin xyz="-0 0.359994 -0.065425" rpy="1.5708 1.5708 0"/>
+      <origin xyz="0 0.359994 -0.065425" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/pivot_plate.stl"/>
       </geometry>
@@ -1596,14 +1611,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 0.359994 -0.065425" rpy="1.5708 1.5708 0"/>
+      <origin xyz="0 0.359994 -0.065425" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/pivot_plate.stl"/>
       </geometry>
     </collision>
     <!-- Part clip -->
     <visual>
-      <origin xyz="0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
+      <origin xyz="-0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/clip.stl"/>
       </geometry>
@@ -1612,14 +1627,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
+      <origin xyz="-0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/clip.stl"/>
       </geometry>
     </collision>
     <!-- Part pivot_plate_2 -->
     <visual>
-      <origin xyz="-0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
+      <origin xyz="0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/pivot_plate.stl"/>
       </geometry>
@@ -1628,14 +1643,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
+      <origin xyz="0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/pivot_plate.stl"/>
       </geometry>
     </collision>
     <!-- Part part_1_4 -->
     <visual>
-      <origin xyz="-0 -0.02975 -0.057825" rpy="0 -0 3.14159"/>
+      <origin xyz="0 -0.02975 -0.057825" rpy="-0 -0 3.14159"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_1__4.stl"/>
       </geometry>
@@ -1644,14 +1659,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0.02975 -0.057825" rpy="0 -0 3.14159"/>
+      <origin xyz="0 -0.02975 -0.057825" rpy="-0 -0 3.14159"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_1__4.stl"/>
       </geometry>
     </collision>
     <!-- Part end_cap -->
     <visual>
-      <origin xyz="0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
+      <origin xyz="-0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/end_cap.stl"/>
       </geometry>
@@ -1660,14 +1675,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
+      <origin xyz="-0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/end_cap.stl"/>
       </geometry>
     </collision>
     <!-- Part bronze_bushing -->
     <visual>
-      <origin xyz="0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
+      <origin xyz="-0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bronze_bushing.stl"/>
       </geometry>
@@ -1676,7 +1691,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
+      <origin xyz="-0 0.359994 -0.02075" rpy="1.5708 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bronze_bushing.stl"/>
       </geometry>
@@ -1715,7 +1730,7 @@
     </collision>
     <!-- Part part_1_5 -->
     <visual>
-      <origin xyz="-0.38574 0.235421 -0.041025" rpy="-0 -0 -0.929056"/>
+      <origin xyz="-0.38574 0.235421 -0.041025" rpy="-0 -0 0.198628"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_1__5.stl"/>
       </geometry>
@@ -1724,7 +1739,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.38574 0.235421 -0.041025" rpy="-0 -0 -0.929056"/>
+      <origin xyz="-0.38574 0.235421 -0.041025" rpy="-0 -0 0.198628"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_1__5.stl"/>
       </geometry>
@@ -1747,7 +1762,7 @@
     </collision>
     <!-- Part motor_mount_2 -->
     <visual>
-      <origin xyz="-0.38574 0.235421 -0.047425" rpy="-3.14159 0 2.57147"/>
+      <origin xyz="-0.38574 0.235421 -0.047425" rpy="-3.14159 -0 2.57147"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/motor_mount__2.stl"/>
       </geometry>
@@ -1756,7 +1771,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.38574 0.235421 -0.047425" rpy="-3.14159 0 2.57147"/>
+      <origin xyz="-0.38574 0.235421 -0.047425" rpy="-3.14159 -0 2.57147"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/motor_mount__2.stl"/>
       </geometry>
@@ -1811,7 +1826,7 @@
     </collision>
     <!-- Part part_3 -->
     <visual>
-      <origin xyz="-0.38574 0.235421 -0.047425" rpy="3.14159 -0 -1.61732"/>
+      <origin xyz="-0.38574 0.235421 -0.047425" rpy="-3.14159 -0 -1.61732"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_3.stl"/>
       </geometry>
@@ -1820,7 +1835,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.38574 0.235421 -0.047425" rpy="3.14159 -0 -1.61732"/>
+      <origin xyz="-0.38574 0.235421 -0.047425" rpy="-3.14159 -0 -1.61732"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_3.stl"/>
       </geometry>
@@ -1907,7 +1922,7 @@
     </collision>
     <!-- Part part_1_6 -->
     <visual>
-      <origin xyz="0.38626 0.234567 -0.041025" rpy="0 -0 -1.18373"/>
+      <origin xyz="0.38626 0.234567 -0.041025" rpy="-0 -0 -0.0560497"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_1__5.stl"/>
       </geometry>
@@ -1916,7 +1931,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.38626 0.234567 -0.041025" rpy="0 -0 -1.18373"/>
+      <origin xyz="0.38626 0.234567 -0.041025" rpy="-0 -0 -0.0560497"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/part_1__5.stl"/>
       </geometry>
@@ -2085,13 +2100,13 @@
   <!-- Link roue -->
   <link name="roue">
     <inertial>
-      <origin xyz="3.0252e-08 -2.1862e-07 -0.0036118" rpy="0 0 0"/>
+      <origin xyz="-1.41286e-07 -1.69553e-07 -0.0036118" rpy="0 0 0"/>
       <mass value="1.18629"/>
-      <inertia ixx="0.00924246" ixy="2.364e-09" ixz="2.806e-09" iyy="0.00924251" iyz="2.702e-09" izz="0.0142114"/>
+      <inertia ixx="0.00924249" ixy="2.4743e-08" ixz="3.887e-09" iyy="0.00924248" iyz="-2.56e-10" izz="0.0142114"/>
     </inertial>
     <!-- Part spacer_alu_55 -->
     <visual>
-      <origin xyz="0.0611058 -0.050807 -0.0527375" rpy="2.07298 1.5708 0"/>
+      <origin xyz="-0.0136474 0.0138929 -0.0527375" rpy="1.44213 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2100,14 +2115,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0611058 -0.050807 -0.0527375" rpy="2.07298 1.5708 0"/>
+      <origin xyz="-0.0136474 0.0138929 -0.0527375" rpy="1.44213 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52 -->
     <visual>
-      <origin xyz="0.0935219 -0.106746 0.0622625" rpy="-3.1094 1.5708 0"/>
+      <origin xyz="-0.0802146 -0.0829634 0.0622625" rpy="-0.965581 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -2116,14 +2131,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0935219 -0.106746 0.0622625" rpy="-3.1094 1.5708 0"/>
+      <origin xyz="-0.0802146 -0.0829634 0.0622625" rpy="-0.965581 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part bead_lock -->
     <visual>
-      <origin xyz="0 0 -0.009525" rpy="2.25651 -1.5708 0"/>
+      <origin xyz="-0 0 -0.009525" rpy="1.4243 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
@@ -2132,14 +2147,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 0 -0.009525" rpy="2.25651 -1.5708 0"/>
+      <origin xyz="-0 0 -0.009525" rpy="1.4243 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
     </collision>
     <!-- Part mag -->
     <visual>
-      <origin xyz="0 -0 -0.009525" rpy="-0.0996824 -1.5708 0"/>
+      <origin xyz="0 -0 -0.009525" rpy="-0.931894 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/mag.stl"/>
       </geometry>
@@ -2148,14 +2163,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 -0 -0.009525" rpy="-0.0996824 -1.5708 0"/>
+      <origin xyz="0 -0 -0.009525" rpy="-0.931894 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/mag.stl"/>
       </geometry>
     </collision>
     <!-- Part bead_lock_2 -->
     <visual>
-      <origin xyz="0 -0 0.003175" rpy="1.67048 1.5708 0"/>
+      <origin xyz="-0 0 0.003175" rpy="2.50269 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
@@ -2164,14 +2179,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 -0 0.003175" rpy="1.67048 1.5708 0"/>
+      <origin xyz="-0 0 0.003175" rpy="2.50269 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
     </collision>
     <!-- Part tire -->
     <visual>
-      <origin xyz="0 -0 -0.009525" rpy="-1.67048 -1.5708 0"/>
+      <origin xyz="-0 0 -0.009525" rpy="-2.50269 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/tire.stl"/>
       </geometry>
@@ -2180,14 +2195,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0 -0 -0.009525" rpy="-1.67048 -1.5708 0"/>
+      <origin xyz="-0 0 -0.009525" rpy="-2.50269 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/tire.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_2 -->
     <visual>
-      <origin xyz="-0.106746 -0.0935219 0.0622625" rpy="-1.53861 1.5708 0"/>
+      <origin xyz="-0.0829634 0.0802146 0.0622625" rpy="0.605215 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -2196,14 +2211,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.106746 -0.0935219 0.0622625" rpy="-1.53861 1.5708 0"/>
+      <origin xyz="-0.0829634 0.0802146 0.0622625" rpy="0.605215 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_3 -->
     <visual>
-      <origin xyz="0.106746 0.0935219 0.0622625" rpy="1.60299 1.5708 0"/>
+      <origin xyz="0.0829634 -0.0802146 0.0622625" rpy="-2.53638 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -2212,14 +2227,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.106746 0.0935219 0.0622625" rpy="1.60299 1.5708 0"/>
+      <origin xyz="0.0829634 -0.0802146 0.0622625" rpy="-2.53638 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_4 -->
     <visual>
-      <origin xyz="-0.0935219 0.106746 0.0622625" rpy="0.0321899 1.5708 0"/>
+      <origin xyz="0.0802146 0.0829634 0.0622625" rpy="2.17601 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -2228,14 +2243,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0935219 0.106746 0.0622625" rpy="0.0321899 1.5708 0"/>
+      <origin xyz="0.0802146 0.0829634 0.0622625" rpy="2.17601 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_2 -->
     <visual>
-      <origin xyz="-0.050807 -0.0611058 -0.0527375" rpy="-2.63941 1.5708 0"/>
+      <origin xyz="0.0138929 0.0136474 -0.0527375" rpy="3.01293 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2244,14 +2259,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.050807 -0.0611058 -0.0527375" rpy="-2.63941 1.5708 0"/>
+      <origin xyz="0.0138929 0.0136474 -0.0527375" rpy="3.01293 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_3 -->
     <visual>
-      <origin xyz="0.050807 0.0611058 -0.0527375" rpy="0.502183 1.5708 0"/>
+      <origin xyz="-0.0138929 -0.0136474 -0.0527375" rpy="-0.128662 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2260,14 +2275,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.050807 0.0611058 -0.0527375" rpy="0.502183 1.5708 0"/>
+      <origin xyz="-0.0138929 -0.0136474 -0.0527375" rpy="-0.128662 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_4 -->
     <visual>
-      <origin xyz="-0.0611058 0.050807 -0.0527375" rpy="-1.06861 1.5708 0"/>
+      <origin xyz="0.0136474 -0.0138929 -0.0527375" rpy="-1.69946 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2276,7 +2291,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0611058 0.050807 -0.0527375" rpy="-1.06861 1.5708 0"/>
+      <origin xyz="0.0136474 -0.0138929 -0.0527375" rpy="-1.69946 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2293,13 +2308,13 @@
   <!-- Link roue_2 -->
   <link name="roue_2">
     <inertial>
-      <origin xyz="-1.65192e-07 -1.4636e-07 -0.0036118" rpy="0 0 0"/>
+      <origin xyz="2.08424e-07 7.2589e-08 -0.0036118" rpy="0 0 0"/>
       <mass value="1.18629"/>
-      <inertia ixx="0.0092425" ixy="2.2225e-08" ixz="3.804e-09" iyy="0.00924248" iyz="-8.38e-10" izz="0.0142114"/>
+      <inertia ixx="0.00924251" ixy="7.473e-09" ixz="-3.2e-09" iyy="0.00924246" iyz="2.221e-09" izz="0.0142114"/>
     </inertial>
     <!-- Part spacer_alu_55_5 -->
     <visual>
-      <origin xyz="-0.0338002 -0.0981232 -0.0527375" rpy="-2.77568 1.5708 0"/>
+      <origin xyz="0.0466482 -0.0598729 -0.0527375" rpy="-2.0112 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2308,14 +2323,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0338002 -0.0981232 -0.0527375" rpy="-2.77568 1.5708 0"/>
+      <origin xyz="0.0466482 -0.0598729 -0.0527375" rpy="-2.0112 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_5 -->
     <visual>
-      <origin xyz="-0.0644897 -0.011901 0.0622625" rpy="0.122863 1.5708 0"/>
+      <origin xyz="0.020084 0.121338 0.0622625" rpy="0.426022 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -2324,14 +2339,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0644897 -0.011901 0.0622625" rpy="0.122863 1.5708 0"/>
+      <origin xyz="0.020084 0.121338 0.0622625" rpy="0.426022 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part bead_lock_3 -->
     <visual>
-      <origin xyz="-0 -0 -0.009525" rpy="1.27324 -1.5708 0"/>
+      <origin xyz="0 0 -0.009525" rpy="-2.25824 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
@@ -2340,14 +2355,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 -0.009525" rpy="1.27324 -1.5708 0"/>
+      <origin xyz="0 0 -0.009525" rpy="-2.25824 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
     </collision>
     <!-- Part mag_2 -->
     <visual>
-      <origin xyz="-0 0 -0.009525" rpy="-1.08296 -1.5708 0"/>
+      <origin xyz="0 0 -0.009525" rpy="1.66875 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/mag.stl"/>
       </geometry>
@@ -2356,14 +2371,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 0 -0.009525" rpy="-1.08296 -1.5708 0"/>
+      <origin xyz="0 0 -0.009525" rpy="1.66875 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/mag.stl"/>
       </geometry>
     </collision>
     <!-- Part bead_lock_4 -->
     <visual>
-      <origin xyz="-0 -0 0.003175" rpy="2.65375 1.5708 0"/>
+      <origin xyz="0 0 0.003175" rpy="-0.0979545 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
@@ -2372,14 +2387,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 0.003175" rpy="2.65375 1.5708 0"/>
+      <origin xyz="0 0 0.003175" rpy="-0.0979545 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
     </collision>
     <!-- Part tire_2 -->
     <visual>
-      <origin xyz="-0 -0 -0.009525" rpy="-2.65375 -1.5708 0"/>
+      <origin xyz="0 0 -0.009525" rpy="0.0979545 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/tire.stl"/>
       </geometry>
@@ -2388,14 +2403,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 -0.009525" rpy="-2.65375 -1.5708 0"/>
+      <origin xyz="0 0 -0.009525" rpy="0.0979545 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/tire.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_6 -->
     <visual>
-      <origin xyz="-0.011901 0.0644897 0.0622625" rpy="1.69366 1.5708 0"/>
+      <origin xyz="0.121338 -0.020084 0.0622625" rpy="1.99682 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -2404,14 +2419,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.011901 0.0644897 0.0622625" rpy="1.69366 1.5708 0"/>
+      <origin xyz="0.121338 -0.020084 0.0622625" rpy="1.99682 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_7 -->
     <visual>
-      <origin xyz="0.011901 -0.0644897 0.0622625" rpy="-1.44793 1.5708 0"/>
+      <origin xyz="-0.121338 0.020084 0.0622625" rpy="-1.14477 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -2420,14 +2435,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.011901 -0.0644897 0.0622625" rpy="-1.44793 1.5708 0"/>
+      <origin xyz="-0.121338 0.020084 0.0622625" rpy="-1.14477 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_8 -->
     <visual>
-      <origin xyz="0.0644897 0.011901 0.0622625" rpy="-3.01873 1.5708 0"/>
+      <origin xyz="-0.020084 -0.121338 0.0622625" rpy="-2.71557 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -2436,14 +2451,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0644897 0.011901 0.0622625" rpy="-3.01873 1.5708 0"/>
+      <origin xyz="-0.020084 -0.121338 0.0622625" rpy="-2.71557 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_6 -->
     <visual>
-      <origin xyz="-0.0981232 0.0338002 -0.0527375" rpy="-1.20488 1.5708 0"/>
+      <origin xyz="-0.0598729 -0.0466482 -0.0527375" rpy="-0.440406 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2452,14 +2467,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0981232 0.0338002 -0.0527375" rpy="-1.20488 1.5708 0"/>
+      <origin xyz="-0.0598729 -0.0466482 -0.0527375" rpy="-0.440406 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_7 -->
     <visual>
-      <origin xyz="0.0981232 -0.0338002 -0.0527375" rpy="1.93671 1.5708 0"/>
+      <origin xyz="0.0598729 0.0466482 -0.0527375" rpy="2.70119 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2468,14 +2483,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0981232 -0.0338002 -0.0527375" rpy="1.93671 1.5708 0"/>
+      <origin xyz="0.0598729 0.0466482 -0.0527375" rpy="2.70119 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_8 -->
     <visual>
-      <origin xyz="0.0338002 0.0981232 -0.0527375" rpy="0.365915 1.5708 0"/>
+      <origin xyz="-0.0466482 0.0598729 -0.0527375" rpy="1.13039 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2484,7 +2499,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0338002 0.0981232 -0.0527375" rpy="0.365915 1.5708 0"/>
+      <origin xyz="-0.0466482 0.0598729 -0.0527375" rpy="1.13039 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -2492,7 +2507,7 @@
   </link>
   <!-- Joint from single_rocker_assembly to roue_2 -->
   <joint name="wheel_right_front" type="continuous">
-    <origin xyz="-0.38574 0.235421 -0.023925" rpy="3.14159 -0 -1.61732"/>
+    <origin xyz="-0.38574 0.235421 -0.023925" rpy="-3.14159 -0 -1.61732"/>
     <parent link="single_rocker_assembly"/>
     <child link="roue_2"/>
     <axis xyz="0 0 1"/>
@@ -2500,7 +2515,7 @@
   </joint>
   <!-- Joint from center_tube_772 to single_rocker_assembly -->
   <joint name="rocker_right" type="revolute">
-    <origin xyz="-0.358953 -0.172058 0.0172136" rpy="-1.5708 0.00110621717 1.57079995"/>
+    <origin xyz="-0.358953 -0.172058 0.0172136" rpy="-1.57079999 0.00110621717 1.57079971"/>
     <parent link="chassis"/>
     <child link="single_rocker_assembly"/>
     <axis xyz="0 0 -1"/>
@@ -3046,13 +3061,13 @@
   <!-- Link roue_3 -->
   <link name="roue_3">
     <inertial>
-      <origin xyz="1.29815e-07 1.78487e-07 -0.0036118" rpy="0 0 0"/>
+      <origin xyz="5.1886e-08 2.14517e-07 -0.0036118" rpy="0 0 0"/>
       <mass value="1.18629"/>
-      <inertia ixx="0.00924249" ixy="2.5146e-08" ixz="-3.895e-09" iyy="0.00924249" iyz="-0" izz="0.0142114"/>
+      <inertia ixx="0.00924247" ixy="1.8816e-08" ixz="-3.6e-09" iyy="0.00924251" iyz="-1.487e-09" izz="0.0142114"/>
     </inertial>
     <!-- Part spacer_alu_55_9 -->
     <visual>
-      <origin xyz="0.123995 0.0583861 -0.0527375" rpy="2.18083 1.5708 0"/>
+      <origin xyz="0.0973752 0.0344441 -0.0527375" rpy="2.77251 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3061,14 +3076,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.123995 0.0583861 -0.0527375" rpy="2.18083 1.5708 0"/>
+      <origin xyz="0.0973752 0.0344441 -0.0527375" rpy="2.77251 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_9 -->
     <visual>
-      <origin xyz="0.0680896 0.0368481 0.0622625" rpy="2.8543 1.5708 0"/>
+      <origin xyz="0.0488773 0.0600415 0.0622625" rpy="2.4628 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -3077,14 +3092,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0680896 0.0368481 0.0622625" rpy="2.8543 1.5708 0"/>
+      <origin xyz="0.0488773 0.0600415 0.0622625" rpy="2.4628 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part bead_lock_5 -->
     <visual>
-      <origin xyz="-0 -0 -0.009525" rpy="-1.6514 -1.5708 0"/>
+      <origin xyz="-0 -0 -0.009525" rpy="-1.2599 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
@@ -3093,14 +3108,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 -0.009525" rpy="-1.6514 -1.5708 0"/>
+      <origin xyz="-0 -0 -0.009525" rpy="-1.2599 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
     </collision>
     <!-- Part mag_3 -->
     <visual>
-      <origin xyz="-0 0 -0.009525" rpy="2.27559 -1.5708 0"/>
+      <origin xyz="0 -0 -0.009525" rpy="2.66709 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/mag.stl"/>
       </geometry>
@@ -3109,14 +3124,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 0 -0.009525" rpy="2.27559 -1.5708 0"/>
+      <origin xyz="0 -0 -0.009525" rpy="2.66709 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/mag.stl"/>
       </geometry>
     </collision>
     <!-- Part bead_lock_6 -->
     <visual>
-      <origin xyz="-0 -0 0.003175" rpy="-0.704791 1.5708 0"/>
+      <origin xyz="-0 -0 0.003175" rpy="-1.09629 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
@@ -3125,14 +3140,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 0.003175" rpy="-0.704791 1.5708 0"/>
+      <origin xyz="-0 -0 0.003175" rpy="-1.09629 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
     </collision>
     <!-- Part tire_3 -->
     <visual>
-      <origin xyz="-0 -0 -0.009525" rpy="0.704791 -1.5708 0"/>
+      <origin xyz="-0 -0 -0.009525" rpy="1.09629 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/tire.stl"/>
       </geometry>
@@ -3141,14 +3156,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 -0.009525" rpy="0.704791 -1.5708 0"/>
+      <origin xyz="-0 -0 -0.009525" rpy="1.09629 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/tire.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_10 -->
     <visual>
-      <origin xyz="0.0368481 -0.0680896 0.0622625" rpy="-1.85809 1.5708 0"/>
+      <origin xyz="0.0600415 -0.0488773 0.0622625" rpy="-2.24959 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -3157,14 +3172,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0368481 -0.0680896 0.0622625" rpy="-1.85809 1.5708 0"/>
+      <origin xyz="0.0600415 -0.0488773 0.0622625" rpy="-2.24959 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_11 -->
     <visual>
-      <origin xyz="-0.0368481 0.0680896 0.0622625" rpy="1.28351 1.5708 0"/>
+      <origin xyz="-0.0600415 0.0488773 0.0622625" rpy="0.892005 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -3173,14 +3188,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0368481 0.0680896 0.0622625" rpy="1.28351 1.5708 0"/>
+      <origin xyz="-0.0600415 0.0488773 0.0622625" rpy="0.892005 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_12 -->
     <visual>
-      <origin xyz="-0.0680896 -0.0368481 0.0622625" rpy="-0.287289 1.5708 0"/>
+      <origin xyz="-0.0488773 -0.0600415 0.0622625" rpy="-0.678792 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -3189,14 +3204,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0680896 -0.0368481 0.0622625" rpy="-0.287289 1.5708 0"/>
+      <origin xyz="-0.0488773 -0.0600415 0.0622625" rpy="-0.678792 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_10 -->
     <visual>
-      <origin xyz="0.0583861 -0.123995 -0.0527375" rpy="-2.53156 1.5708 0"/>
+      <origin xyz="0.0344441 -0.0973752 -0.0527375" rpy="-1.93988 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3205,14 +3220,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0583861 -0.123995 -0.0527375" rpy="-2.53156 1.5708 0"/>
+      <origin xyz="0.0344441 -0.0973752 -0.0527375" rpy="-1.93988 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_11 -->
     <visual>
-      <origin xyz="-0.0583861 0.123995 -0.0527375" rpy="0.610035 1.5708 0"/>
+      <origin xyz="-0.0344441 0.0973752 -0.0527375" rpy="1.20171 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3221,14 +3236,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0583861 0.123995 -0.0527375" rpy="0.610035 1.5708 0"/>
+      <origin xyz="-0.0344441 0.0973752 -0.0527375" rpy="1.20171 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_12 -->
     <visual>
-      <origin xyz="-0.123995 -0.0583861 -0.0527375" rpy="-0.960761 1.5708 0"/>
+      <origin xyz="-0.0973752 -0.0344441 -0.0527375" rpy="-0.369084 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3237,7 +3252,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.123995 -0.0583861 -0.0527375" rpy="-0.960761 1.5708 0"/>
+      <origin xyz="-0.0973752 -0.0344441 -0.0527375" rpy="-0.369084 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3254,13 +3269,13 @@
   <!-- Link roue_4 -->
   <link name="roue_4">
     <inertial>
-      <origin xyz="-3.53464e-06 1.37447e-05 -0.0036118" rpy="0 0 0"/>
+      <origin xyz="-6.6779e-08 -2.10358e-07 -0.0036118" rpy="0 0 0"/>
       <mass value="1.18629"/>
-      <inertia ixx="0.00924304" ixy="-1.04903e-06" ixz="1.26968e-07" iyy="0.00924194" iyz="-4.95103e-07" izz="0.0142114"/>
+      <inertia ixx="0.00924248" ixy="2.097e-08" ixz="3.696e-09" iyy="0.0092425" iyz="1.231e-09" izz="0.0142114"/>
     </inertial>
     <!-- Part spacer_alu_55_13 -->
     <visual>
-      <origin xyz="-0.00527627 -0.123656 -0.0527375" rpy="-2.82587 1.5708 0"/>
+      <origin xyz="0.0103442 -0.113834 -0.0527375" rpy="-3.08202 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3269,14 +3284,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.00527627 -0.123656 -0.0527375" rpy="-2.82587 1.5708 0"/>
+      <origin xyz="0.0103442 -0.113834 -0.0527375" rpy="-3.08202 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_13 -->
     <visual>
-      <origin xyz="0.0218871 -0.139896 0.0622625" rpy="-2.43615 1.5708 0"/>
+      <origin xyz="0.0214986 -0.139804 0.0622625" rpy="-2.42054 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -3285,14 +3300,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.0218871 -0.139896 0.0622625" rpy="-2.43615 1.5708 0"/>
+      <origin xyz="0.0214986 -0.139804 0.0622625" rpy="-2.42054 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part bead_lock_7 -->
     <visual>
-      <origin xyz="-0 -0 -0.009525" rpy="1.80123 -1.5708 0"/>
+      <origin xyz="0 -0 -0.009525" rpy="1.81162 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
@@ -3301,14 +3316,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 -0.009525" rpy="1.80123 -1.5708 0"/>
+      <origin xyz="0 -0 -0.009525" rpy="1.81162 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
     </collision>
     <!-- Part mag_4 -->
     <visual>
-      <origin xyz="-0 0 -0.009525" rpy="-0.528967 -1.5708 0"/>
+      <origin xyz="0 0 -0.009525" rpy="-0.544578 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/mag.stl"/>
       </geometry>
@@ -3317,14 +3332,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 0 -0.009525" rpy="-0.528967 -1.5708 0"/>
+      <origin xyz="0 0 -0.009525" rpy="-0.544578 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/mag.stl"/>
       </geometry>
     </collision>
     <!-- Part bead_lock_8 -->
     <visual>
-      <origin xyz="-0 -0 0.003175" rpy="2.12576 1.5708 0"/>
+      <origin xyz="0 -0 0.003175" rpy="2.11537 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
@@ -3333,14 +3348,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 0.003175" rpy="2.12576 1.5708 0"/>
+      <origin xyz="0 -0 0.003175" rpy="2.11537 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/bead_lock.stl"/>
       </geometry>
     </collision>
     <!-- Part tire_4 -->
     <visual>
-      <origin xyz="-0 -0 -0.009525" rpy="-2.12576 -1.5708 0"/>
+      <origin xyz="0 -0 -0.009525" rpy="-2.11537 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/tire.stl"/>
       </geometry>
@@ -3349,14 +3364,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0 -0 -0.009525" rpy="-2.12576 -1.5708 0"/>
+      <origin xyz="0 -0 -0.009525" rpy="-2.11537 -1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/tire.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_14 -->
     <visual>
-      <origin xyz="-0.139896 -0.0218871 0.0622625" rpy="-0.865351 1.5708 0"/>
+      <origin xyz="-0.139804 -0.0214986 0.0622625" rpy="-0.84974 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -3365,14 +3380,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.139896 -0.0218871 0.0622625" rpy="-0.865351 1.5708 0"/>
+      <origin xyz="-0.139804 -0.0214986 0.0622625" rpy="-0.84974 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_15 -->
     <visual>
-      <origin xyz="0.13928 0.0255161 0.0622625" rpy="2.25025 1.5708 0"/>
+      <origin xyz="0.139804 0.0214986 0.0622625" rpy="2.29185 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -3381,14 +3396,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.13928 0.0255161 0.0622625" rpy="2.25025 1.5708 0"/>
+      <origin xyz="0.139804 0.0214986 0.0622625" rpy="2.29185 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_52_16 -->
     <visual>
-      <origin xyz="-0.0218871 0.139896 0.0622625" rpy="0.705445 1.5708 0"/>
+      <origin xyz="-0.0214986 0.139804 0.0622625" rpy="0.721056 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
@@ -3397,14 +3412,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.0218871 0.139896 0.0622625" rpy="0.705445 1.5708 0"/>
+      <origin xyz="-0.0214986 0.139804 0.0622625" rpy="0.721056 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_52.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_14 -->
     <visual>
-      <origin xyz="-0.123656 0.00527627 -0.0527375" rpy="-1.25508 1.5708 0"/>
+      <origin xyz="-0.113834 -0.0103442 -0.0527375" rpy="-1.51122 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3413,14 +3428,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="-0.123656 0.00527627 -0.0527375" rpy="-1.25508 1.5708 0"/>
+      <origin xyz="-0.113834 -0.0103442 -0.0527375" rpy="-1.51122 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_15 -->
     <visual>
-      <origin xyz="0.123656 -0.00527627 -0.0527375" rpy="1.88652 1.5708 0"/>
+      <origin xyz="0.113834 0.0103442 -0.0527375" rpy="1.63037 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3429,14 +3444,14 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.123656 -0.00527627 -0.0527375" rpy="1.88652 1.5708 0"/>
+      <origin xyz="0.113834 0.0103442 -0.0527375" rpy="1.63037 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
     </collision>
     <!-- Part spacer_alu_55_16 -->
     <visual>
-      <origin xyz="0.00527627 0.123656 -0.0527375" rpy="0.315721 1.5708 0"/>
+      <origin xyz="-0.0103442 0.113834 -0.0527375" rpy="0.0595761 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3445,7 +3460,7 @@
       </material>
     </visual>
     <collision>
-      <origin xyz="0.00527627 0.123656 -0.0527375" rpy="0.315721 1.5708 0"/>
+      <origin xyz="-0.0103442 0.113834 -0.0527375" rpy="0.0595761 1.5708 0"/>
       <geometry>
         <mesh filename="package://rover_description/urdf/base/assets/spacer_alu_55.stl"/>
       </geometry>
@@ -3461,7 +3476,7 @@
   </joint>
   <!-- Joint from center_tube_772 to single_rocker_assembly_2 -->
   <joint name="rocker_left" type="revolute">
-    <origin xyz="0.353047 -0.172058 0.0172136" rpy="-1.5708 0.00110621717 -1.57079995"/>
+    <origin xyz="0.353047 -0.172058 0.0172136" rpy="-1.5708 0.00110621717 -1.57079991"/>
     <parent link="chassis"/>
     <child link="single_rocker_assembly_2"/>
     <axis xyz="0 0 1"/>
