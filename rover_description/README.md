@@ -23,6 +23,8 @@ RViz opens with sliders to move the wheels and the rockers. The rockers have a s
 
 Don't edit `urdf/base/base.urdf` by hand, the next import overwrites it. Change the CAD, `config.json` or `normalize_urdf.py` instead.
 
+The collisions are boxes and cylinders, not meshes: `normalize_urdf.py` fits them on the parts listed in `COLLISIONS` (for example a cylinder around each tire, a box around the body). To see them, tick "Collision Enabled" in the RobotModel display of RViz.
+
 ## Update the model from Onshape
 
 > [!WARNING]
@@ -44,7 +46,7 @@ Don't edit `urdf/base/base.urdf` by hand, the next import overwrites it. Change 
    **Don't forget `--convert`**, without it everything is downloaded again with your API keys.
 
    It also simplifies the meshes bigger than 0.25 MB (`max_stl_size` in `config.json`). If you see "No pymeshlab", the meshes were **not** simplified: run the `pipx inject` command above, then convert again.
-5. View the model to check it, then commit `base.urdf` and `assets/` together. `robot.pkl` and the `.part` files are ignored by git.
+5. Read what `normalize_urdf.py` printed: a `WARNING` about parts not found means a part was renamed or removed in the CAD, update `COLLISIONS`. View the model to check it, then commit `base.urdf` and `assets/` together. `robot.pkl` and the `.part` files are ignored by git.
 
 Only commit a new import when the model really changed: every version of the meshes stays in the git history.
 
