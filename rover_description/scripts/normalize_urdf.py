@@ -8,15 +8,18 @@ The module name is the name of the folder. The script can safely be run many tim
     1. makes the mesh paths resolvable: package://rover_description/urdf/<module>/assets/...
     2. renames the root link (its name comes from a CAD part and can change): "chassis" for the base,
        "<module>_base" for the others. The base must have a "frame_tool_mount" mate connector where the modules
-       are fixed. The other modules must have a "frame_mount" one on the part fixed to the chassis, in the root
-       group (the first instance of the assembly and the parts fastened to it): that frame becomes
-       "<module>_base". Both have X toward the front of the rover and Z up, so the module is mounted with no offset
+       are fixed. The other modules must have a "frame_mount" one on the part fixed to the chassis: that frame
+       becomes "<module>_base" and the joints between it and the root chosen by onshape-to-robot are turned around.
+       Both have X toward the front of the rover and Z up, so the module is mounted with no offset
     3. base only: orients the wheel axes so that a positive velocity always drives the rover forward
     4. base only: orients the rocker axes the same way and links the rockers, the differential bar makes them
        turn by opposite angles. Their zero is where the front and back wheels are level with the chassis,
        whatever their angle was in the CAD. They are limited to +/- ROCKER_LIMIT
     5. arm only: moves the joint zeros and directions to the ones of rover_arm, whatever pose the arm had in
-       the CAD (see ARM_UP), and shifts the joint limits to match
+       the CAD (see ARM_UP), and shifts the joint limits to match, or sets them from ARM_LIMITS. The zero of
+       ARM_SLIDE_JOINT is where the frames ARM_SLIDE_STOP_FRAME and ARM_SLIDE_CARRIAGE_FRAME touch, the one of
+       ARM_GRIPPER_JOINT where ARM_GRIPPER_FIXED_FRAME and ARM_GRIPPER_MOVING_FRAME do. The frames of the carriages go
+       on them, level with the first tilt joint
     6. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base, except
        SHARED_LINKS
     7. warns when expected joints are missing or fixed
@@ -43,11 +46,27 @@ SHARED_LINKS = ['lidar_link']
 
 ARM_MODULE = 'arm'
 ARM_SLIDE_JOINT = 'JL'
+# Frames that touch when the carriage is fully left, the zero of ARM_SLIDE_JOINT: one at the end of the rail, on a part
+# that doesn't move with it, the other one on the carriage
+ARM_SLIDE_STOP_FRAME = 'jl_left_stop'
+ARM_SLIDE_CARRIAGE_FRAME = 'jl_carriage'
 # Each one is measured from the link before it: the upper arm (J1 to J2), the forearm (J2 to GRIPPER_TILT) and the
 # gripper (axis of ARM_ROTATION_JOINT, pointing toward ARM_GRIPPER_JOINT)
 ARM_TILT_JOINTS = ['J1', 'J2', 'GRIPPER_TILT']
 ARM_ROTATION_JOINT = 'GRIPPER_ROT'
 ARM_GRIPPER_JOINT = 'GRIPPER_CLOSE'
+# Frames that touch when the gripper is closed, the zero of ARM_GRIPPER_JOINT: one on the contact face of the bottom jaw,
+# which doesn't move, with its Z toward the top jaw (the way the gripper opens), the other one on the top jaw
+ARM_GRIPPER_FIXED_FRAME = 'gripper_bottom_jaw'
+ARM_GRIPPER_MOVING_FRAME = 'gripper_top_jaw'
+# Sign of ARM_GRIPPER_JOINT when the gripper closes. Keep equal to rover_arm, whose close button sends a positive speed
+# (cartesian_controller.hpp, joint_controller.hpp), so that the model moves like the commands
+ARM_GRIPPER_CLOSING_SIGN = 1.0
+# Limits (rad) as (lower, upper) around the zero, whatever the CAD mates say. J1 and J2 have no fixed limits: their
+# range depends on the other joints and a collision check keeps the arm out of itself, but a revolute joint needs
+# limits in a URDF. GRIPPER_TILT's are where the J345 firmware stops it (rover_micro J34Actuator.hpp,
+# J3_MIN/MAX_JOINT_LIMIT): its positions reach rover_arm unchanged, and positive tips forward there as here
+ARM_LIMITS = {'J1': (-np.pi, np.pi), 'J2': (-np.pi, np.pi), 'GRIPPER_TILT': (np.radians(-60.0), np.radians(70.0))}
 
 # Joints that must move in each module, keep equal to urdf/ros2_control/<module>.ros2_control.xacro
 EXPECTED_JOINTS = {
@@ -60,8 +79,10 @@ EXPECTED_JOINTS = {
 CAD_LEFT = np.array([1.0, 0.0, 0.0])
 
 # The arm follows the kinematics of rover_arm (cartesian_controller.hpp): with every joint at 0 the arm points straight
-# up. ARM_SLIDE_JOINT is 0 fully left and grows to the right, the tilt joints are positive when they tip the arm
-# forward, so they turn around the left axis (right-hand rule). The zero of ARM_ROTATION_JOINT stays the CAD pose.
+# up. ARM_SLIDE_JOINT is 0 fully left (see ARM_SLIDE_STOP_FRAME) and grows to the right. The tilt joints are positive
+# when they tip the arm forward, so they turn around the left axis (right-hand rule). The zero of ARM_ROTATION_JOINT
+# stays the CAD pose. ARM_GRIPPER_JOINT is 0 closed (see ARM_GRIPPER_FIXED_FRAME) and grows like the commands of
+# rover_arm (see ARM_GRIPPER_CLOSING_SIGN): positive when it closes, so negative when open.
 # Measured in the mount frame (X forward, Z up), whatever the orientation of the arm's CAD.
 ARM_UP = np.array([0.0, 0.0, 1.0])
 ARM_FORWARD = np.array([1.0, 0.0, 0.0])
@@ -229,6 +250,13 @@ class ArmJoint:
         limit = joint.find('limit')
         has_limits = limit is not None and limit.get('lower') is not None
         self.limits = np.array([float(limit.get('lower')), float(limit.get('upper'))]) if has_limits else None
+        mimic = joint.find('mimic')
+        self.mimic = None if mimic is None else mimic.get('joint')
+        self.multiplier = 1.0 if mimic is None else float(mimic.get('multiplier', '1'))
+        self.offset = 0.0 if mimic is None else float(mimic.get('offset', '0'))
+        # How the values change: new value = sign * old value - shift
+        self.sign = 1.0
+        self.shift = 0.0
         self.changes = []
 
     def orient(self, direction, root_axis):
@@ -237,12 +265,21 @@ class ArmJoint:
             self.axis = -self.axis
             if self.limits is not None:
                 self.limits = -self.limits[::-1]
+            self.sign = -self.sign
             self.changes.append('axis flipped')
 
     def move_zero(self, value):
         """Moves the zero to where the joint was at value, value is then 0."""
         if self.limits is not None:
             self.limits = self.limits - value
+        self.shift += value
+
+    def follow(self, leader):
+        """For a joint that mimics leader: keeps the mimic true after the changes made to both joints.
+        Call it after orient(), the zero then moves with the leader's."""
+        self.multiplier *= self.sign * leader.sign
+        self.offset *= self.sign
+        self.slide_zero(self.multiplier * leader.shift)
 
     def rotate_zero(self, angle):
         """For a revolute joint, angle is where the CAD pose is from the new zero."""
@@ -266,8 +303,15 @@ class ArmJoint:
         urdf = set_joint_attribute(urdf, self.name, 'origin', 'xyz', format_vector(self.position))
         urdf = set_joint_attribute(urdf, self.name, 'origin', 'rpy', format_vector(rpy_from_rotation(self.rotation)))
         if self.limits is not None:
-            urdf = set_joint_attribute(urdf, self.name, 'limit', 'lower', f'{self.limits[0]:.9g}')
-            urdf = set_joint_attribute(urdf, self.name, 'limit', 'upper', f'{self.limits[1]:.9g}')
+            # "+ 0.0" turns -0.0 into 0.0
+            urdf = set_joint_attribute(urdf, self.name, 'limit', 'lower', f'{self.limits[0] + 0.0:.9g}')
+            urdf = set_joint_attribute(urdf, self.name, 'limit', 'upper', f'{self.limits[1] + 0.0:.9g}')
+        if self.mimic is not None:
+            offset = f' offset="{self.offset:.9g}"' if self.offset != 0.0 else ''
+            # Written like ElementTree does, which hang_from() and slide_frame() use, so a second run changes nothing
+            mimic = f'<mimic joint="{self.mimic}" multiplier="{self.multiplier:.9g}"{offset} />'
+            pattern = rf'(<joint name="{self.name}"(?:(?!</joint>).)*?)<mimic [^>]*/>'
+            urdf = re.sub(pattern, lambda match: match.group(1) + mimic, urdf, count=1, flags=re.DOTALL)
         if self.changes:
             print(f'"{self.name}": {", ".join(self.changes)}')
         return urdf
@@ -280,6 +324,93 @@ def arm_angle(vector, joint_name):
         sys.exit(f'ERROR: the link after "{joint_name}" is not in the plane of the arm, check that '
                  'frame_mount has X forward and Z up')
     return np.arctan2(forward, up)
+
+
+def joints_above(robot, joint_name):
+    """The joint and the ones between it and the root."""
+    joint_by_child = {joint.find('child').get('link'): joint for joint in robot.findall('joint')}
+    joint = next(joint for joint in robot.findall('joint') if joint.get('name') == joint_name)
+    names = []
+    while joint is not None:
+        names.append(joint.get('name'))
+        joint = joint_by_child.get(joint.find('parent').get('link'))
+    return names
+
+
+def frame_in_root_frame(robot, joint_name):
+    """Frame (4x4) of a joint in the root frame, every joint at 0."""
+    joint_by_child = {joint.find('child').get('link'): joint for joint in robot.findall('joint')}
+    joint = next(joint for joint in robot.findall('joint') if joint.get('name') == joint_name)
+    matrix = np.eye(4)
+    while joint is not None:
+        matrix = transform(joint.find('origin')) @ matrix
+        joint = joint_by_child.get(joint.find('parent').get('link'))
+    return matrix
+
+
+def zero_frames(robot, joint_name, fixed_frame, moving_frame):
+    """Frames (4x4 in the root frame) of the two points that touch when joint_name is at 0: fixed_frame on a part that
+    doesn't move with the joint, moving_frame on one that does. None without them."""
+    joint_names = {joint.get('name') for joint in robot.findall('joint')}
+    fixed, moving = f'{fixed_frame}_frame', f'{moving_frame}_frame'
+    if fixed not in joint_names and moving not in joint_names:
+        return None
+    for frame, name in [(fixed_frame, fixed), (moving_frame, moving)]:
+        if name not in joint_names:
+            sys.exit(f'ERROR: "frame_{frame}" not found, the zero of "{joint_name}" needs frame_{fixed_frame} and '
+                     f'frame_{moving_frame} in the top-level assembly')
+    # The joints that mimic it move with it too (the other carriage of the rail)
+    moving_joints = {joint_name} | {joint.get('name') for joint in robot.findall('joint')
+                                    if joint.find('mimic') is not None and joint.find('mimic').get('joint') == joint_name}
+    if moving_joints & set(joints_above(robot, fixed)):
+        sys.exit(f'ERROR: "frame_{fixed_frame}" moves with "{joint_name}", put it on a part that doesn\'t')
+    if not moving_joints & set(joints_above(robot, moving)):
+        sys.exit(f'ERROR: "frame_{moving_frame}" doesn\'t move with "{joint_name}": put it on a part that does, or '
+                 'that part is not attached to the joint for onshape-to-robot')
+    return frame_in_root_frame(robot, fixed), frame_in_root_frame(robot, moving)
+
+
+def zero_gripper(urdf, robot, bottom, top):
+    """Puts the zero of ARM_GRIPPER_JOINT where the frames touch (closed), with the sign ARM_GRIPPER_CLOSING_SIGN when
+    the gripper closes."""
+    joint = ArmJoint(robot, ARM_GRIPPER_JOINT)
+    if joint.limits is None:
+        sys.exit(f'ERROR: "{ARM_GRIPPER_JOINT}" has no limits, they give its travel')
+    travel = joint.limits[1] - joint.limits[0]
+    center, axis = position_in_root_frame(robot, ARM_GRIPPER_JOINT), axis_in_root_frame(robot, ARM_GRIPPER_JOINT)
+
+    def from_hinge(point):
+        """From the hinge to point, perpendicular to it."""
+        radius = point - center
+        return radius - (radius @ axis) * axis
+
+    bottom_radius, top_radius = from_hinge(bottom[:3, 3]), from_hinge(top[:3, 3])
+    if min(np.linalg.norm(bottom_radius), np.linalg.norm(top_radius)) < 0.005:
+        sys.exit(f'ERROR: frame_{ARM_GRIPPER_FIXED_FRAME} or frame_{ARM_GRIPPER_MOVING_FRAME} is on the hinge of '
+                 f'"{ARM_GRIPPER_JOINT}", put them where the jaws touch')
+    # When the gripper closes, the top frame lands on the bottom one: same distance from the hinge, same place along it
+    miss = max(abs(np.linalg.norm(top_radius) - np.linalg.norm(bottom_radius)), abs((top - bottom)[:3, 3] @ axis))
+    if miss > 2e-3:
+        print(f'WARNING: frame_{ARM_GRIPPER_MOVING_FRAME} misses frame_{ARM_GRIPPER_FIXED_FRAME} by {miss * 1000:.1f} '
+              'mm when the gripper closes, check where they are', file=sys.stderr)
+
+    # The Z of the bottom frame points toward the top jaw, the way the gripper opens
+    opening = np.cross(axis, bottom_radius / np.linalg.norm(bottom_radius)) @ bottom[:3, 2]
+    if abs(opening) < 0.3:
+        sys.exit(f'ERROR: the Z of frame_{ARM_GRIPPER_FIXED_FRAME} must point toward the top jaw, the way the '
+                 'gripper opens')
+    closing_axis = -axis if opening > 0.0 else axis
+    joint.orient(ARM_GRIPPER_CLOSING_SIGN * closing_axis, axis)
+    # Where the CAD pose is from closed
+    angle = joint.sign * np.arctan2(axis @ np.cross(bottom_radius, top_radius), bottom_radius @ top_radius)
+    limits = np.sort([0.0, -ARM_GRIPPER_CLOSING_SIGN * travel])
+    if not limits[0] - 0.02 < angle < limits[1] + 0.02:
+        print(f'WARNING: the gripper is {np.degrees(angle):+.1f} deg from closed in the CAD, outside its travel '
+              f'({np.degrees(limits[0]):.1f} to {np.degrees(limits[1]):.1f} deg): check the frames and the Z of '
+              f'frame_{ARM_GRIPPER_FIXED_FRAME}', file=sys.stderr)
+    joint.rotate_zero(angle)
+    joint.limits = limits
+    return joint.update(urdf)
 
 
 def zero_arm(urdf, robot):
@@ -312,38 +443,186 @@ def zero_arm(urdf, robot):
         # Relative to the link before, in (-pi, pi]
         joint.rotate_zero(np.angle(np.exp(1j * (angle - previous))))
         previous = angle
+        if name in ARM_LIMITS:
+            joint.limits = np.array(ARM_LIMITS[name])
         urdf = joint.update(urdf)
 
+    # The mate limits of a sub-assembly are measured from its pose when it is opened alone, not from the pose of the
+    # export, so only their difference, the travel, is used by the gripper and the carriage. Their zero comes from frames
+    frames = zero_frames(robot, ARM_GRIPPER_JOINT, ARM_GRIPPER_FIXED_FRAME, ARM_GRIPPER_MOVING_FRAME)
+    if frames is None:
+        print(f'WARNING: no "frame_{ARM_GRIPPER_FIXED_FRAME}" and "frame_{ARM_GRIPPER_MOVING_FRAME}" frames, '
+              f'"{ARM_GRIPPER_JOINT}" stays as in the CAD', file=sys.stderr)
+    else:
+        urdf = zero_gripper(urdf, robot, *frames)
+
     slide = ArmJoint(robot, ARM_SLIDE_JOINT)
-    slide.orient(-ARM_LEFT, axis_in_root_frame(robot, ARM_SLIDE_JOINT))
+    slide_axis = axis_in_root_frame(robot, ARM_SLIDE_JOINT)
+    slide.orient(-ARM_LEFT, slide_axis)
     if slide.limits is None:
-        sys.exit(f'ERROR: "{ARM_SLIDE_JOINT}" has no limits, its zero is the left one')
-    slide.slide_zero(slide.limits[0])
-    return slide.update(urdf)
+        sys.exit(f'ERROR: "{ARM_SLIDE_JOINT}" has no limits, they give its travel')
+    travel = slide.limits[1] - slide.limits[0]
+    frames = zero_frames(robot, ARM_SLIDE_JOINT, ARM_SLIDE_STOP_FRAME, ARM_SLIDE_CARRIAGE_FRAME)
+    if frames is None:
+        print(f'WARNING: no "frame_{ARM_SLIDE_STOP_FRAME}" and "frame_{ARM_SLIDE_CARRIAGE_FRAME}" frames, the zero of '
+              f'"{ARM_SLIDE_JOINT}" is its CAD pose: the carriage must be fully left in the export', file=sys.stderr)
+    else:
+        # How far the carriage is from fully left, positive to the right
+        stop, carriage = frames
+        position = (carriage - stop)[:3, 3] @ (slide_axis if slide_axis @ ARM_LEFT < 0.0 else -slide_axis)
+        if not -1e-3 < position < travel + 1e-3:
+            print(f'WARNING: the carriage is {position:+.4f} m from fully left in the CAD, outside the travel of '
+                  f'"{ARM_SLIDE_JOINT}" (0 to {travel:.4f} m): check frame_{ARM_SLIDE_STOP_FRAME} and '
+                  f'frame_{ARM_SLIDE_CARRIAGE_FRAME}', file=sys.stderr)
+        slide.slide_zero(-position)
+    slide.limits = np.array([0.0, travel])
+    urdf = slide.update(urdf)
+
+    # The other carriage of the rail
+    sliders = [ARM_SLIDE_JOINT]
+    for joint in robot.findall('joint'):
+        mimic = joint.find('mimic')
+        if mimic is not None and mimic.get('joint') == ARM_SLIDE_JOINT:
+            follower = ArmJoint(robot, joint.get('name'))
+            follower.orient(-ARM_LEFT, axis_in_root_frame(robot, follower.name))
+            follower.follow(slide)
+            if follower.limits is not None:
+                follower.limits = np.sort(follower.multiplier * slide.limits + follower.offset)
+            urdf = follower.update(urdf)
+            sliders.append(follower.name)
+
+    # onshape-to-robot puts the frame of a carriage on the connector of its slider mate, anywhere along the rail (at
+    # its end in the CAD): it goes level with the first tilt joint, which the carriage carries
+    robot = ET.fromstring(urdf.encode('utf-8'))
+    carriage = position_in_root_frame(robot, ARM_TILT_JOINTS[0])
+    for name in sliders:
+        distance = (carriage - position_in_root_frame(robot, name)) @ axis_in_root_frame(robot, name)
+        if abs(distance) > 1e-6:
+            urdf = slide_frame(urdf, name, distance)
+            print(f'"{name}": frame moved {distance:+.4f} m along the rail, onto the carriage')
+    return urdf
+
+
+def slide_frame(urdf, joint_name, distance):
+    """Moves the frame of a prismatic joint and of its child link along the axis. Nothing moves in space and the joint
+    values keep their meaning, only the frames shown by tf change."""
+    robot = ET.fromstring(urdf.encode('utf-8'), ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
+    joint = next(joint for joint in robot.findall('joint') if joint.get('name') == joint_name)
+    child = joint.find('child').get('link')
+    shift = np.eye(4)
+    shift[:3, 3] = parse_vector(joint.find('axis').get('xyz')) * distance
+    set_origin(joint.find('origin'), transform(joint.find('origin')) @ shift)
+
+    # What the child link holds stays in place
+    back = np.linalg.inv(shift)
+    link = next(link for link in robot.findall('link') if link.get('name') == child)
+    for element in link:
+        if element.tag in ('visual', 'collision', 'inertial'):
+            set_origin(element.find('origin'), back @ transform(element.find('origin')))
+    for other in robot.findall('joint'):
+        if other.find('parent').get('link') == child:
+            set_origin(other.find('origin'), back @ transform(other.find('origin')))
+
+    start, end = urdf.index('<robot'), urdf.rindex('</robot>') + len('</robot>')
+    return urdf[:start] + ET.tostring(robot, encoding='unicode') + urdf[end:]
+
+
+def transform(origin):
+    """4x4 transform of an <origin> element."""
+    matrix = np.eye(4)
+    matrix[:3, :3] = rotation_from_rpy(parse_vector(origin.get('rpy', '0 0 0')))
+    matrix[:3, 3] = parse_vector(origin.get('xyz', '0 0 0'))
+    return matrix
+
+
+def set_origin(origin, matrix):
+    origin.set('xyz', format_vector(matrix[:3, 3]))
+    origin.set('rpy', format_vector(rpy_from_rotation(matrix[:3, :3])))
+
+
+def hang_from(urdf, new_root):
+    """Makes new_root the root link by turning around the joints between it and the current root.
+
+    A turned joint keeps its values: its axis is reversed, its limits and mimics stay the same.
+    Returns the URDF and the names of the turned joints.
+    """
+    # Keeps the comments that name the parts
+    robot = ET.fromstring(urdf.encode('utf-8'), ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
+    links = {link.get('name'): link for link in robot.findall('link')}
+    joints = robot.findall('joint')
+    joint_by_child = {joint.find('child').get('link'): joint for joint in joints}
+
+    # Frame of each link in the current root frame, every joint at 0
+    frames = {}
+
+    def frame(link):
+        if link not in frames:
+            joint = joint_by_child.get(link)
+            frames[link] = np.eye(4) if joint is None else \
+                frame(joint.find('parent').get('link')) @ transform(joint.find('origin'))
+        return frames[link]
+
+    for name in links:
+        frame(name)
+
+    # Joints from new_root up to the current root
+    path = []
+    link = new_root
+    while link in joint_by_child:
+        path.append(joint_by_child[link])
+        link = path[-1].find('parent').get('link')
+
+    # A link of the path takes the frame of the joint toward new_root, which becomes its parent joint
+    new_frames = dict(frames)
+    for joint in path:
+        new_frames[joint.find('parent').get('link')] = frames[joint.find('child').get('link')]
+    moved = {name for name in links if new_frames[name] is not frames[name]}
+
+    for name in moved:
+        change = np.linalg.inv(new_frames[name]) @ frames[name]
+        for element in links[name]:
+            if element.tag in ('visual', 'collision', 'inertial'):
+                set_origin(element.find('origin'), change @ transform(element.find('origin')))
+
+    for joint in joints:
+        parent, child = joint.find('parent'), joint.find('child')
+        parent_name, child_name = parent.get('link'), child.get('link')
+        if any(joint is turned for turned in path):
+            parent.set('link', child_name)
+            child.set('link', parent_name)
+            set_origin(joint.find('origin'), np.linalg.inv(new_frames[child_name]) @ frames[child_name])
+            if joint.get('type') != 'fixed':
+                axis = joint.find('axis')
+                axis.set('xyz', format_vector(-parse_vector(axis.get('xyz'))))
+        elif parent_name in moved:
+            change = np.linalg.inv(new_frames[parent_name]) @ frames[parent_name]
+            set_origin(joint.find('origin'), change @ transform(joint.find('origin')))
+
+    # The text around <robot> (XML declaration, header comments) is not in the tree
+    start, end = urdf.index('<robot'), urdf.rindex('</robot>') + len('</robot>')
+    urdf = urdf[:start] + ET.tostring(robot, encoding='unicode') + urdf[end:]
+    return urdf, [joint.get('name') for joint in path]
 
 
 def mount_on_frame(urdf, robot, module, root_link):
-    """Makes the MODULE_MOUNT_FRAME frame the root link, returns the URDF and the new root."""
+    """Hangs the module from its MODULE_MOUNT_FRAME frame, returns the URDF and the new root.
+
+    onshape-to-robot does not use the fixed part to choose the root, so the frame can be anywhere in the tree.
+    """
     frame_joint = f'{MODULE_MOUNT_FRAME}_frame'
     joint = next((joint for joint in robot.findall('joint') if joint.get('name') == frame_joint), None)
     if joint is None:
         sys.exit(f'ERROR: no "{MODULE_MOUNT_FRAME}" frame in "{module}", add a "frame_{MODULE_MOUNT_FRAME}" mate '
                  'connector in the top-level assembly, on the part fixed to the chassis')
-    parent, child = joint.find('parent').get('link'), joint.find('child').get('link')
-    if parent != root_link:
-        sys.exit(f'ERROR: "frame_{MODULE_MOUNT_FRAME}" is on "{parent}", which moves. Put the instance of the part '
-                 f'fixed to the chassis first in the Onshape assembly, the root is "{root_link}" for now')
     # Already done by a previous run: the frame is the root
-    if child != MODULE_MOUNT_FRAME:
+    if joint.find('child').get('link') != MODULE_MOUNT_FRAME:
         return urdf, root_link
 
-    # Turns the fixed joint around: the frame becomes the parent of the old root
-    rotation = rotation_from_rpy(parse_vector(joint.find('origin').get('rpy')))
-    position = parse_vector(joint.find('origin').get('xyz'))
-    urdf = set_joint_attribute(urdf, frame_joint, 'origin', 'xyz', format_vector(-rotation.T @ position))
-    urdf = set_joint_attribute(urdf, frame_joint, 'origin', 'rpy', format_vector(rpy_from_rotation(rotation.T)))
-    urdf = set_joint_attribute(urdf, frame_joint, 'parent', 'link', MODULE_MOUNT_FRAME)
-    urdf = set_joint_attribute(urdf, frame_joint, 'child', 'link', root_link)
+    urdf, turned = hang_from(urdf, MODULE_MOUNT_FRAME)
+    moving = [name for name in turned if name != frame_joint]
+    if moving:
+        print(f'The root chosen by onshape-to-robot was "{root_link}", turned around {moving} to hang the module '
+              f'from frame_{MODULE_MOUNT_FRAME}')
     return urdf, MODULE_MOUNT_FRAME
 
 

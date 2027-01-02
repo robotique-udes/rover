@@ -57,7 +57,13 @@ Frames are mate connectors named `frame_<name>`, they become a link called `<nam
 | Base | `frame_tool_mount` | Where the arm or the science module is fixed, X toward the front of the rover, Z up |
 | Arm, science | `frame_mount` | The same point on the module, same orientation. It must be on the part fixed to the chassis |
 | Wherever the lidar is | `frame_lidar_link` | Center of the lidar's bottom face, X away from its cable, Z up |
+| Arm | `frame_jl_left_stop` | On the rail (a part that doesn't move with `JL`) where the carriage stops on the left, e.g. the left end of the rail. Any orientation |
+| Arm | `frame_jl_carriage` | On the carriage or one of the blocks, at the point that touches `frame_jl_left_stop` when the carriage is fully left. Any orientation |
+| Arm | `frame_gripper_bottom_jaw` | On the contact face of the bottom jaw, where the top jaw lands. Z toward the top jaw: Onshape's default when you click on that face |
+| Arm | `frame_gripper_top_jaw` | On the top jaw, at the point that lands on `frame_gripper_bottom_jaw` when the gripper is closed. Any orientation |
 
-The root of a module is the group of parts that holds the **first instance** of its assembly (the parts fastened to it move with it). It must be the part fixed to the chassis: put that instance first in the list, the import stops if `frame_mount` is not on it.
+onshape-to-robot does not root a module on its fixed part, so `normalize_urdf.py` hangs the module from `frame_mount` and turns around the joints in between: the instance order does not matter. The joint values keep their meaning, but check the limits after an import.
 
 Moving joints are mates named `dof_<name>`, renamed in `rename_dofs` of `config.json` to the names `ros2_control/` uses.
+
+The arm can be exported in any pose: `normalize_urdf.py` computes the zeros from the geometry. `JL = 0` is where the two `jl` frames touch, `GRIPPER_CLOSE = 0` where the two `gripper` frames do (closed). Only the travel is taken from the mates' limits: onshape-to-robot measures them from each sub-assembly's own pose, not from the arm's. `GRIPPER_CLOSE` is positive when it closes, like the commands of rover_arm, so it goes from -67° (open) to 0. Without the frames, the carriage must be fully left in the export, and `GRIPPER_CLOSE` stays as the CAD gives it.
