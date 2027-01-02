@@ -15,10 +15,12 @@ The module name is the name of the folder. The script can safely be run many tim
        whatever their angle was in the CAD. They are limited to +/- ROCKER_LIMIT
     5. other modules: prefixes the links and materials with "<module>_" so they can't clash with the base
     6. warns when expected joints are missing or fixed
+    7. replaces the collision meshes with boxes and cylinders fitted on the visual meshes, see COLLISIONS
 """
 import re
 import sys
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -39,6 +41,45 @@ EXPECTED_JOINTS = {
 # In the CAD, the rover faces -Y with Z up, so its left side is +X.
 # A wheel turning around the left axis (right-hand rule) drives forward, a rocker lowers its front.
 CAD_LEFT = np.array([1.0, 0.0, 0.0])
+
+# onshape-to-robot copies every visual mesh as a collision mesh: hundreds of meshes slow Gazebo down and a faceted
+# tire doesn't roll smoothly. They are replaced with the shapes below, fitted on the visual meshes at each import.
+# For each module: the joint that moves the link (ROOT for the root link) and the shapes of that link.
+# Links not listed get no collision, modules not listed keep the collision meshes.
+ROOT = '<root>'
+BOX = 'box'  # aligned with the link frame
+CYLINDER = 'cylinder'  # around the joint axis
+
+
+@dataclass(frozen=True)
+class Shape:
+    """Collision shape fitted on parts of a link, a part being a mesh file name without .stl.
+
+    It covers the listed parts, or every part of the link when none is listed, except the excluded ones.
+    """
+    name: str
+    geometry: str
+    parts: tuple = ()
+    exclude: tuple = ()
+
+
+BASE_MAST_PARTS = ('hg2413dpu_antenna', 'baton_support', 'holder_du_bas', 'pivot_holder', 'pivot_fixe', 'thumb',
+                   'thumb__2')
+BASE_BODY_EXCLUDED_PARTS = BASE_MAST_PARTS + (
+    'short_stick__3',  # one of them goes up along the mast
+    'center_tube_772', 'sleeve_alu',  # axle of the rockers, goes through them
+    '60645k311_ball_joint_rod_end', '60645k311_ball_joint_rod_end__2', 'tige_filetee',  # differential bar rods
+    'long_stick', 'long_stick__2', 'medium_stick', 'short_stick',  # side bars, they go under the module
+)
+COLLISIONS = {
+    # The rockers have none: their lowest parts, the motor mounts, are next to the wheels
+    BASE_MODULE: {
+        ROOT: [Shape('body', BOX, exclude=BASE_BODY_EXCLUDED_PARTS), Shape('mast', BOX, parts=BASE_MAST_PARTS)],
+        **{joint: [Shape('tire', CYLINDER, parts=('tire',))] for joint in WHEEL_JOINTS},
+    },
+}
+
+STL_TRIANGLE = np.dtype([('normal', '<f4', 3), ('vertices', '<f4', (3, 3)), ('attribute', '<u2')])
 
 
 def rotation_from_rpy(rpy):
@@ -62,6 +103,27 @@ def rpy_from_rotation(rotation):
 
 def parse_vector(text):
     return np.array([float(value) for value in text.split()])
+
+
+def format_vector(vector):
+    # "+ 0.0" turns -0.0 into 0.0
+    return ' '.join(f'{value:.9g}' for value in np.asarray(vector) + 0.0)
+
+
+def transform(origin):
+    """4x4 transform of an <origin> element."""
+    matrix = np.eye(4)
+    matrix[:3, :3] = rotation_from_rpy(parse_vector(origin.get('rpy', '0 0 0')))
+    matrix[:3, 3] = parse_vector(origin.get('xyz', '0 0 0'))
+    return matrix
+
+
+def rotation_from_z(axis):
+    """Rotation that turns Z into a unit vector whose Z is not negative (Rodrigues' formula)."""
+    z_axis = np.array([0.0, 0.0, 1.0])
+    x, y, z = np.cross(z_axis, axis)
+    cross_matrix = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])
+    return np.eye(3) + cross_matrix + cross_matrix @ cross_matrix / (1.0 + z_axis @ axis)
 
 
 def find_root_link(robot):
@@ -182,6 +244,103 @@ def warn_missing_joints(robot, module):
               '         Check the "dof_" mates in Onshape and "rename_dofs" in config.json', file=sys.stderr)
 
 
+def read_stl(path):
+    """Vertices of a binary STL, one per row."""
+    if not path.is_file():
+        sys.exit(f'ERROR: mesh "{path}" not found')
+    data = path.read_bytes()
+    count = int.from_bytes(data[80:84], 'little') if len(data) >= 84 else -1
+    if len(data) != 84 + STL_TRIANGLE.itemsize * count:
+        sys.exit(f'ERROR: "{path}" is not a binary STL')
+    return np.frombuffer(data, STL_TRIANGLE, count, 84)['vertices'].reshape(-1, 3).astype(float)
+
+
+def vertices_by_part(link, module_dir):
+    """Vertices of the visual meshes of a link in the link frame, by part."""
+    prefix = f'package://rover_description/urdf/{module_dir.name}/'
+    vertices = {}
+    for visual in link.findall('visual'):
+        mesh = visual.find('geometry/mesh')
+        if mesh is None:
+            continue
+        path = module_dir / mesh.get('filename').removeprefix(prefix)
+        matrix = transform(visual.find('origin'))
+        points = read_stl(path) * parse_vector(mesh.get('scale', '1 1 1'))
+        vertices.setdefault(path.stem, []).append(points @ matrix[:3, :3].T + matrix[:3, 3])
+    return {part: np.vstack(points) for part, points in vertices.items()}
+
+
+def fit_shape(shape, vertices, axis, link_name):
+    """<collision> element of a shape fitted on the vertices of the parts of a link."""
+    missing = [part for part in shape.parts + shape.exclude if part not in vertices]
+    if missing:
+        print(f'WARNING: parts {missing} of collision "{link_name}/{shape.name}" not found in the link, '
+              'check COLLISIONS', file=sys.stderr)
+    parts = [part for part in (shape.parts or vertices) if part in vertices and part not in shape.exclude]
+    if not parts:
+        sys.exit(f'ERROR: no part to fit collision "{link_name}/{shape.name}" on')
+    points = np.vstack([vertices[part] for part in parts])
+
+    if shape.geometry == BOX:
+        low, high = points.min(axis=0), points.max(axis=0)
+        center, rotation = (low + high) / 2.0, np.eye(3)
+        geometry = f'<box size="{format_vector(high - low)}"/>'
+        size = ' x '.join(f'{value:.3f}' for value in high - low)
+    elif shape.geometry == CYLINDER and axis is not None:
+        # A cylinder is the same both ways, an axis pointing up keeps rotation_from_z valid
+        axis = axis if axis[2] >= 0.0 else -axis
+        along = points @ axis
+        radius = np.linalg.norm(points - np.outer(along, axis), axis=1).max()
+        length = along.max() - along.min()
+        center, rotation = axis * (along.max() + along.min()) / 2.0, rotation_from_z(axis)
+        geometry = f'<cylinder radius="{radius:.9g}" length="{length:.9g}"/>'
+        size = f'radius {radius:.3f}, length {length:.3f}'
+    else:
+        sys.exit(f'ERROR: collision "{link_name}/{shape.name}" must be a {BOX}, or a {CYLINDER} on a moving joint')
+
+    print(f'Collision "{link_name}/{shape.name}": {shape.geometry} {size} m')
+    return (f'\n    <collision name="{shape.name}">'
+            f'\n      <origin xyz="{format_vector(center)}" rpy="{format_vector(rpy_from_rotation(rotation))}"/>'
+            f'\n      <geometry>'
+            f'\n        {geometry}'
+            f'\n      </geometry>'
+            f'\n    </collision>')
+
+
+def fit_collisions(urdf, module_dir):
+    shapes_by_joint = COLLISIONS.get(module_dir.name)
+    if shapes_by_joint is None:
+        return urdf
+
+    # Also removes the shapes of a previous run
+    urdf = re.sub(r'\s*<collision\b.*?</collision>', '', urdf, flags=re.DOTALL)
+    robot = ET.fromstring(urdf.encode('utf-8'))
+    links = {link.get('name'): link for link in robot.findall('link')}
+    joints = {joint.get('name'): joint for joint in robot.findall('joint')}
+
+    for joint_name, shapes in shapes_by_joint.items():
+        if joint_name == ROOT:
+            link_name, axis = find_root_link(robot), None
+        elif joint_name in joints:
+            joint = joints[joint_name]
+            link_name = joint.find('child').get('link')
+            axis = None
+            if joint.get('type') != 'fixed':
+                # X is the URDF default
+                axis_element = joint.find('axis')
+                axis = parse_vector('1 0 0' if axis_element is None else axis_element.get('xyz'))
+                axis = axis / np.linalg.norm(axis)
+        else:
+            sys.exit(f'ERROR: joint "{joint_name}" of COLLISIONS not found')
+
+        vertices = vertices_by_part(links[link_name], module_dir)
+        collisions = ''.join(fit_shape(shape, vertices, axis, link_name) for shape in shapes)
+        pattern = rf'(<link name="{re.escape(link_name)}">.*?)(\s*</link>)'
+        urdf = re.sub(pattern, lambda match: match.group(1) + collisions + match.group(2), urdf, count=1,
+                      flags=re.DOTALL)
+    return urdf
+
+
 def normalize(urdf, module):
     robot = ET.fromstring(urdf.encode('utf-8'))
     warn_missing_joints(robot, module)
@@ -207,7 +366,8 @@ def main():
         sys.exit(f'Usage: {sys.argv[0]} urdf/<module>/<module>.urdf')
 
     path = Path(sys.argv[1]).resolve()
-    path.write_text(normalize(path.read_text(encoding='utf-8'), path.parent.name), encoding='utf-8')
+    urdf = normalize(path.read_text(encoding='utf-8'), path.parent.name)
+    path.write_text(fit_collisions(urdf, path.parent), encoding='utf-8')
     print(f'Normalized {path}')
 
 
