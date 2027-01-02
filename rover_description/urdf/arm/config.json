@@ -1,0 +1,12 @@
+{
+    "url": "TODO: URL of the arm's own assembly (not the rover assembly)",
+    "output_format": "urdf",
+    "output_filename": "arm",
+    "assets_directory": "assets",
+    "robot_name": "arm",
+    "rename_dofs": {},
+    "include_configuration_suffix": false,
+    "post_import_commands" : [
+        "cd $(git rev-parse --show-toplevel)/rover_description && python3 scripts/normalize_urdf.py urdf/arm/arm.urdf",
+        "echo 'Import done'"]
+}
