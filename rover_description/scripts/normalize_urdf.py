@@ -55,8 +55,8 @@ ARM_SLIDE_CARRIAGE_FRAME = 'jl_carriage'
 ARM_TILT_JOINTS = ['J1', 'J2', 'GRIPPER_TILT']
 ARM_ROTATION_JOINT = 'GRIPPER_ROT'
 ARM_GRIPPER_JOINT = 'GRIPPER_CLOSE'
-# Frames that touch when the gripper is closed, the zero of ARM_GRIPPER_JOINT: one on the contact face of the bottom jaw,
-# which doesn't move, with its Z toward the top jaw (the way the gripper opens), the other one on the top jaw
+# Frames that touch when the gripper is closed, the zero of ARM_GRIPPER_JOINT: one on the contact face of the bottom
+# jaw, which doesn't move, with its Z toward the top jaw (the way the gripper opens), the other one on the top jaw
 ARM_GRIPPER_FIXED_FRAME = 'gripper_bottom_jaw'
 ARM_GRIPPER_MOVING_FRAME = 'gripper_top_jaw'
 # Sign of ARM_GRIPPER_JOINT when the gripper closes. Keep equal to rover_arm, whose close button sends a positive speed
@@ -112,6 +112,24 @@ def parse_vector(text):
     return np.array([float(value) for value in text.split()])
 
 
+def format_vector(vector):
+    # "+ 0.0" turns -0.0 into 0.0
+    return ' '.join(f'{value:.9g}' for value in np.asarray(vector) + 0.0)
+
+
+def transform(origin):
+    """4x4 transform of an <origin> element."""
+    matrix = np.eye(4)
+    matrix[:3, :3] = rotation_from_rpy(parse_vector(origin.get('rpy', '0 0 0')))
+    matrix[:3, 3] = parse_vector(origin.get('xyz', '0 0 0'))
+    return matrix
+
+
+def set_origin(origin, matrix):
+    origin.set('xyz', format_vector(matrix[:3, 3]))
+    origin.set('rpy', format_vector(rpy_from_rotation(matrix[:3, :3])))
+
+
 def find_root_link(robot):
     children = {joint.find('child').get('link') for joint in robot.findall('joint')}
     roots = [link.get('name') for link in robot.findall('link') if link.get('name') not in children]
@@ -120,30 +138,33 @@ def find_root_link(robot):
     return roots[0]
 
 
-def position_in_root_frame(robot, joint_name):
+def chain_to_root(robot, joint_name):
+    """The joint and the ones between it and the root link, from the joint up."""
     joints = {joint.get('name'): joint for joint in robot.findall('joint')}
+    if joint_name not in joints:
+        sys.exit(f'ERROR: joint "{joint_name}" not found, check "rename_dofs" in config.json')
     joint_by_child = {joint.find('child').get('link'): joint for joint in joints.values()}
-    joint = joints[joint_name]
-    position = np.zeros(3)
-    while joint is not None:
-        origin = joint.find('origin')
-        position = rotation_from_rpy(parse_vector(origin.get('rpy'))) @ position + parse_vector(origin.get('xyz'))
-        joint = joint_by_child.get(joint.find('parent').get('link'))
-    return position
+    chain = [joints[joint_name]]
+    while chain[-1].find('parent').get('link') in joint_by_child:
+        chain.append(joint_by_child[chain[-1].find('parent').get('link')])
+    return chain
+
+
+def frame_in_root_frame(robot, joint_name):
+    """Frame (4x4) of a joint in the root frame, every joint at 0."""
+    matrix = np.eye(4)
+    for joint in chain_to_root(robot, joint_name):
+        matrix = transform(joint.find('origin')) @ matrix
+    return matrix
+
+
+def position_in_root_frame(robot, joint_name):
+    return frame_in_root_frame(robot, joint_name)[:3, 3]
 
 
 def axis_in_root_frame(robot, joint_name):
-    joints = {joint.get('name'): joint for joint in robot.findall('joint')}
-    joint_by_child = {joint.find('child').get('link'): joint for joint in joints.values()}
-    if joint_name not in joints:
-        sys.exit(f'ERROR: joint "{joint_name}" not found, check "rename_dofs" in config.json')
-
-    joint = joints[joint_name]
-    axis = parse_vector(joint.find('axis').get('xyz'))
-    while joint is not None:
-        axis = rotation_from_rpy(parse_vector(joint.find('origin').get('rpy'))) @ axis
-        joint = joint_by_child.get(joint.find('parent').get('link'))
-    return axis
+    axis = parse_vector(chain_to_root(robot, joint_name)[0].find('axis').get('xyz'))
+    return frame_in_root_frame(robot, joint_name)[:3, :3] @ axis
 
 
 def flip_axis(urdf, joint_name):
@@ -226,11 +247,6 @@ def rotation_about(axis, angle):
     axis = axis / np.linalg.norm(axis)
     cross = np.array([[0.0, -axis[2], axis[1]], [axis[2], 0.0, -axis[0]], [-axis[1], axis[0], 0.0]])
     return np.eye(3) + np.sin(angle) * cross + (1.0 - np.cos(angle)) * cross @ cross
-
-
-def format_vector(vector):
-    # "+ 0.0" turns -0.0 into 0.0
-    return ' '.join(f'{value:.9g}' for value in np.asarray(vector) + 0.0)
 
 
 def set_joint_attribute(urdf, joint_name, tag, attribute, value):
@@ -326,28 +342,6 @@ def arm_angle(vector, joint_name):
     return np.arctan2(forward, up)
 
 
-def joints_above(robot, joint_name):
-    """The joint and the ones between it and the root."""
-    joint_by_child = {joint.find('child').get('link'): joint for joint in robot.findall('joint')}
-    joint = next(joint for joint in robot.findall('joint') if joint.get('name') == joint_name)
-    names = []
-    while joint is not None:
-        names.append(joint.get('name'))
-        joint = joint_by_child.get(joint.find('parent').get('link'))
-    return names
-
-
-def frame_in_root_frame(robot, joint_name):
-    """Frame (4x4) of a joint in the root frame, every joint at 0."""
-    joint_by_child = {joint.find('child').get('link'): joint for joint in robot.findall('joint')}
-    joint = next(joint for joint in robot.findall('joint') if joint.get('name') == joint_name)
-    matrix = np.eye(4)
-    while joint is not None:
-        matrix = transform(joint.find('origin')) @ matrix
-        joint = joint_by_child.get(joint.find('parent').get('link'))
-    return matrix
-
-
 def zero_frames(robot, joint_name, fixed_frame, moving_frame):
     """Frames (4x4 in the root frame) of the two points that touch when joint_name is at 0: fixed_frame on a part that
     doesn't move with the joint, moving_frame on one that does. None without them."""
@@ -359,12 +353,17 @@ def zero_frames(robot, joint_name, fixed_frame, moving_frame):
         if name not in joint_names:
             sys.exit(f'ERROR: "frame_{frame}" not found, the zero of "{joint_name}" needs frame_{fixed_frame} and '
                      f'frame_{moving_frame} in the top-level assembly')
-    # The joints that mimic it move with it too (the other carriage of the rail)
-    moving_joints = {joint_name} | {joint.get('name') for joint in robot.findall('joint')
-                                    if joint.find('mimic') is not None and joint.find('mimic').get('joint') == joint_name}
-    if moving_joints & set(joints_above(robot, fixed)):
+    def moves_with_joint(frame_joint):
+        """A joint that mimics joint_name moves the frame too (the other carriage of the rail)."""
+        for joint in chain_to_root(robot, frame_joint):
+            mimic = joint.find('mimic')
+            if joint.get('name') == joint_name or (mimic is not None and mimic.get('joint') == joint_name):
+                return True
+        return False
+
+    if moves_with_joint(fixed):
         sys.exit(f'ERROR: "frame_{fixed_frame}" moves with "{joint_name}", put it on a part that doesn\'t')
-    if not moving_joints & set(joints_above(robot, moving)):
+    if not moves_with_joint(moving):
         sys.exit(f'ERROR: "frame_{moving_frame}" doesn\'t move with "{joint_name}": put it on a part that does, or '
                  'that part is not attached to the joint for onshape-to-robot')
     return frame_in_root_frame(robot, fixed), frame_in_root_frame(robot, moving)
@@ -448,7 +447,7 @@ def zero_arm(urdf, robot):
         urdf = joint.update(urdf)
 
     # The mate limits of a sub-assembly are measured from its pose when it is opened alone, not from the pose of the
-    # export, so only their difference, the travel, is used by the gripper and the carriage. Their zero comes from frames
+    # export: the gripper and the carriage only use their difference, the travel, and take their zero from frames
     frames = zero_frames(robot, ARM_GRIPPER_JOINT, ARM_GRIPPER_FIXED_FRAME, ARM_GRIPPER_MOVING_FRAME)
     if frames is None:
         print(f'WARNING: no "frame_{ARM_GRIPPER_FIXED_FRAME}" and "frame_{ARM_GRIPPER_MOVING_FRAME}" frames, '
@@ -525,19 +524,6 @@ def slide_frame(urdf, joint_name, distance):
 
     start, end = urdf.index('<robot'), urdf.rindex('</robot>') + len('</robot>')
     return urdf[:start] + ET.tostring(robot, encoding='unicode') + urdf[end:]
-
-
-def transform(origin):
-    """4x4 transform of an <origin> element."""
-    matrix = np.eye(4)
-    matrix[:3, :3] = rotation_from_rpy(parse_vector(origin.get('rpy', '0 0 0')))
-    matrix[:3, 3] = parse_vector(origin.get('xyz', '0 0 0'))
-    return matrix
-
-
-def set_origin(origin, matrix):
-    origin.set('xyz', format_vector(matrix[:3, 3]))
-    origin.set('rpy', format_vector(rpy_from_rotation(matrix[:3, :3])))
 
 
 def hang_from(urdf, new_root):
