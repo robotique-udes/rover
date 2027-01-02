@@ -1562,7 +1562,7 @@
     <axis xyz="0 0 0"/>
   </joint>
   <!-- Link single_rocker_assembly -->
-  <link name="single_rocker_assembly">
+  <link name="rocker_right_link">
     <inertial>
       <origin xyz="0.000141958 0.16706 -0.0667431" rpy="0 0 0"/>
       <mass value="2.74489"/>
@@ -2098,7 +2098,7 @@
     </collision>
   </link>
   <!-- Link roue -->
-  <link name="roue">
+  <link name="wheel_right_back_link">
     <inertial>
       <origin xyz="-1.41286e-07 -1.69553e-07 -0.0036118" rpy="0 0 0"/>
       <mass value="1.18629"/>
@@ -2300,13 +2300,13 @@
   <!-- Joint from single_rocker_assembly to roue -->
   <joint name="wheel_right_back" type="continuous">
     <origin xyz="0.38626 0.234567 -0.023925" rpy="3.14159 -0 2.61799"/>
-    <parent link="single_rocker_assembly"/>
-    <child link="roue"/>
+    <parent link="rocker_right_link"/>
+    <child link="wheel_right_back_link"/>
     <axis xyz="0 0 1"/>
     <limit effort="10" velocity="10"/>
   </joint>
   <!-- Link roue_2 -->
-  <link name="roue_2">
+  <link name="wheel_right_front_link">
     <inertial>
       <origin xyz="2.08424e-07 7.2589e-08 -0.0036118" rpy="0 0 0"/>
       <mass value="1.18629"/>
@@ -2508,8 +2508,8 @@
   <!-- Joint from single_rocker_assembly to roue_2 -->
   <joint name="wheel_right_front" type="continuous">
     <origin xyz="-0.38574 0.235421 -0.023925" rpy="-3.14159 -0 -1.61732"/>
-    <parent link="single_rocker_assembly"/>
-    <child link="roue_2"/>
+    <parent link="rocker_right_link"/>
+    <child link="wheel_right_front_link"/>
     <axis xyz="0 0 1"/>
     <limit effort="10" velocity="10"/>
   </joint>
@@ -2517,13 +2517,13 @@
   <joint name="rocker_right" type="revolute">
     <origin xyz="-0.358953 -0.172058 0.0172136" rpy="-1.57079999 0.00110621717 1.57079971"/>
     <parent link="chassis"/>
-    <child link="single_rocker_assembly"/>
+    <child link="rocker_right_link"/>
     <axis xyz="0 0 -1"/>
     <limit effort="10" velocity="10" lower="-0.3" upper="0.3"/>
     <mimic joint="rocker_left" multiplier="-1"/>
   </joint>
   <!-- Link single_rocker_assembly_2 -->
-  <link name="single_rocker_assembly_2">
+  <link name="rocker_left_link">
     <inertial>
       <origin xyz="0.000141958 0.16706 -0.0667431" rpy="0 0 0"/>
       <mass value="2.74489"/>
@@ -3059,7 +3059,7 @@
     </collision>
   </link>
   <!-- Link roue_3 -->
-  <link name="roue_3">
+  <link name="wheel_left_front_link">
     <inertial>
       <origin xyz="5.1886e-08 2.14517e-07 -0.0036118" rpy="0 0 0"/>
       <mass value="1.18629"/>
@@ -3261,13 +3261,13 @@
   <!-- Joint from single_rocker_assembly_2 to roue_3 -->
   <joint name="wheel_left_front" type="continuous">
     <origin xyz="0.38626 0.234567 -0.023925" rpy="-3.14159 0 2.61799"/>
-    <parent link="single_rocker_assembly_2"/>
-    <child link="roue_3"/>
+    <parent link="rocker_left_link"/>
+    <child link="wheel_left_front_link"/>
     <axis xyz="0 0 -1"/>
     <limit effort="10" velocity="10"/>
   </joint>
   <!-- Link roue_4 -->
-  <link name="roue_4">
+  <link name="wheel_left_back_link">
     <inertial>
       <origin xyz="-6.6779e-08 -2.10358e-07 -0.0036118" rpy="0 0 0"/>
       <mass value="1.18629"/>
@@ -3469,8 +3469,8 @@
   <!-- Joint from single_rocker_assembly_2 to roue_4 -->
   <joint name="wheel_left_back" type="continuous">
     <origin xyz="-0.38574 0.235421 -0.023925" rpy="3.14159 -0 -1.61732"/>
-    <parent link="single_rocker_assembly_2"/>
-    <child link="roue_4"/>
+    <parent link="rocker_left_link"/>
+    <child link="wheel_left_back_link"/>
     <axis xyz="0 0 -1"/>
     <limit effort="10" velocity="10"/>
   </joint>
@@ -3478,7 +3478,7 @@
   <joint name="rocker_left" type="revolute">
     <origin xyz="0.353047 -0.172058 0.0172136" rpy="-1.5708 0.00110621717 -1.57079991"/>
     <parent link="chassis"/>
-    <child link="single_rocker_assembly_2"/>
+    <child link="rocker_left_link"/>
     <axis xyz="0 0 1"/>
     <limit effort="10" velocity="10" lower="-0.3" upper="0.3"/>
   </joint>

@@ -7,7 +7,8 @@ Runs automatically after each import (see "post_import_commands" in urdf/<module
 The module name is the name of the folder. The script can safely be run many times on the same file. It:
     1. makes the mesh paths resolvable: package://rover_description/urdf/<module>/assets/...
     2. renames the root link (its name comes from a CAD part and can change): "chassis" for the base,
-       "<module>_base" for the others
+       "<module>_base" for the others. In the base, the wheel and rocker links are named after their joint:
+       "<joint>_link"
     3. base only: orients the wheel axes so that a positive velocity always drives the rover forward
     4. base only: orients the rocker axes the same way and links the rockers, the differential bar makes them
        turn by opposite angles. Their zero is where the front and back wheels are level with the chassis,
@@ -189,7 +190,10 @@ def normalize(urdf, module):
     root_link = find_root_link(robot)
 
     if module == BASE_MODULE:
-        urdf = rename_links(urdf, lambda name: 'chassis' if name == root_link else name)
+        new_names = {joint.find('child').get('link'): f'{joint.get("name")}_link' for joint in robot.findall('joint')
+                     if joint.get('name') in WHEEL_JOINTS + ROCKER_JOINTS}
+        new_names[root_link] = 'chassis'
+        urdf = rename_links(urdf, lambda name: new_names.get(name, name))
         urdf = orient_joints_left(urdf, robot, WHEEL_JOINTS + ROCKER_JOINTS)
         return link_rockers(limit_rockers(zero_rockers(urdf)))
 
