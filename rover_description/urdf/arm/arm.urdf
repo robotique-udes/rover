@@ -1,0 +1,3960 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape https://robotiqueudes.onshape.com/documents/b98123335abd5cc48a906241/w/597e6b9484565b56f35763f1/e/465567f1c896f66bc7c009cc -->
+<robot name="arm">
+  <!-- Link coupling_8mm -->
+  <link name="arm_coupling_8mm">
+    <inertial>
+      <origin xyz="-0.148339391 -0.196085292 0.024161099" rpy="2.01114949 1.57078968 -2.01114949" />
+      <mass value="1.73474" />
+      <inertia ixx="0.043983" ixy="0.000781845" ixz="-0.000170099" iyy="0.0102163" iyz="0.00986645" izz="0.0483485" />
+    </inertial>
+    <!-- Part tubecarbone_42x42x1_5 -->
+    <visual>
+      <origin xyz="0.0203564125 0.0271698735 0.026000279" rpy="-1.57078359 4.72561125e-07 2.49859265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/tubecarbone_42x42x1_5.stl" />
+      </geometry>
+      <material name="arm_tubecarbone_42x42x1_5_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0203564125 0.0271698735 0.026000279" rpy="-1.57078359 4.72561125e-07 2.49859265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/tubecarbone_42x42x1_5.stl" />
+      </geometry>
+    </collision>
+    <!-- Part embout_visse -->
+    <visual>
+      <origin xyz="-0.219482771 -0.292950478 0.0260028828" rpy="-2.93894582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/embout_visse.stl" />
+      </geometry>
+      <material name="arm_embout_visse_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.219482771 -0.292950478 0.0260028828" rpy="-2.93894582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/embout_visse.stl" />
+      </geometry>
+    </collision>
+    <!-- Part embout_visse___serrage -->
+    <visual>
+      <origin xyz="-0.219482771 -0.292950478 0.0260028828" rpy="-2.93894582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/embout_visse___serrage.stl" />
+      </geometry>
+      <material name="arm_embout_visse___serrage_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.219482771 -0.292950478 0.0260028828" rpy="-2.93894582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/embout_visse___serrage.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3 -->
+    <visual>
+      <origin xyz="-0.253290232 -0.338074503 -0.00462235013" rpy="3.40204868e-06 3.66318303e-06 1.496909" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.253290232 -0.338074503 -0.00462235013" rpy="3.40204868e-06 3.66318303e-06 1.496909" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part side_input_cap -->
+    <visual>
+      <origin xyz="-0.267968532 -0.389271066 0.0272035992" rpy="-2.85605977 -1.57078721 1.00604844" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_input_cap.stl" />
+      </geometry>
+      <material name="arm_side_input_cap_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.267968532 -0.389271066 0.0272035992" rpy="-2.85605977 -1.57078721 1.00604844" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_input_cap.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m2_5x8_十字螺丝 -->
+    <visual>
+      <origin xyz="-0.249777778 -0.362573107 -0.0392538128" rpy="3.14158678 -3.26836453e-06 -0.926002654" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m2_5x8_十字螺丝_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.249777778 -0.362573107 -0.0392538128" rpy="3.14158678 -3.26836453e-06 -0.926002654" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part encoder_holder -->
+    <visual>
+      <origin xyz="-0.247893787 -0.330872325 -0.0659540087" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/encoder_holder.stl" />
+      </geometry>
+      <material name="arm_encoder_holder_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.247893787 -0.330872325 -0.0659540087" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/encoder_holder.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_2 -->
+    <visual>
+      <origin xyz="-0.253290058 -0.338074135 0.0566282499" rpy="-3.14159213 -9.58801162e-06 -1.85001165" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_2_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.253290058 -0.338074135 0.0566282499" rpy="-3.14159213 -9.58801162e-06 -1.85001165" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part side_input -->
+    <visual>
+      <origin xyz="-0.299870901 -0.363896286 0.0280035371" rpy="2.64173054 -1.57078721 1.00604844" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_input.stl" />
+      </geometry>
+      <material name="arm_side_input_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.299870901 -0.363896286 0.0280035371" rpy="2.64173054 -1.57078721 1.00604844" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_input.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m3x5十字螺丝 -->
+    <visual>
+      <origin xyz="-0.23170481 -0.309263425 0.121259016" rpy="-1.5707292 1.46479207 2.4986553" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m3x5十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m3x5十字螺丝_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.23170481 -0.309263425 0.121259016" rpy="-1.5707292 1.46479207 2.4986553" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m3x5十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part same_sky_amt222c_6000_s -->
+    <visual>
+      <origin xyz="-0.247893266 -0.330871219 0.117959191" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/same_sky_amt222c_6000_s.stl" />
+      </geometry>
+      <material name="arm_same_sky_amt222c_6000_s_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.247893266 -0.330871219 0.117959191" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/same_sky_amt222c_6000_s.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m2_5x8_十字螺丝_2 -->
+    <visual>
+      <origin xyz="-0.246009645 -0.299171222 -0.0392542046" rpy="3.14158678 -3.26836453e-06 -0.926002654" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m2_5x8_十字螺丝_2_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.246009645 -0.299171222 -0.0392542046" rpy="3.14158678 -3.26836453e-06 -0.926002654" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 4058蜗杆减速箱盖 -->
+    <visual>
+      <origin xyz="-0.247893342 -0.33087138 0.0912591913" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/4058蜗杆减速箱盖.stl" />
+      </geometry>
+      <material name="arm_4058蜗杆减速箱盖_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.247893342 -0.33087138 0.0912591913" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/4058蜗杆减速箱盖.stl" />
+      </geometry>
+    </collision>
+    <!-- Part spacer_side_input -->
+    <visual>
+      <origin xyz="-0.267968532 -0.389271066 0.0272035992" rpy="-2.85605977 -1.57078721 1.00604844" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer_side_input.stl" />
+      </geometry>
+      <material name="arm_spacer_side_input_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.267968532 -0.389271066 0.0272035992" rpy="-2.85605977 -1.57078721 1.00604844" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer_side_input.stl" />
+      </geometry>
+    </collision>
+    <!-- Part side_holder -->
+    <visual>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_holder.stl" />
+      </geometry>
+      <material name="arm_side_holder_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_holder.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m3x5十字螺丝_2 -->
+    <visual>
+      <origin xyz="-0.231705278 -0.30926442 -0.0442541845" rpy="-1.5707589 -1.33855502 2.49855976" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m3x5十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m3x5十字螺丝_2_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.231705278 -0.30926442 -0.0442541845" rpy="-1.5707589 -1.33855502 2.49855976" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m3x5十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part servocity_118_rpm_12v -->
+    <visual>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/servocity_118_rpm_12v.stl" />
+      </geometry>
+      <material name="arm_servocity_118_rpm_12v_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/servocity_118_rpm_12v.stl" />
+      </geometry>
+    </collision>
+    <!-- Part coupling_8mm -->
+    <visual>
+      <origin xyz="-0.288066826 -0.297737972 0.0260031059" rpy="-1.15186582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupling_8mm.stl" />
+      </geometry>
+      <material name="arm_coupling_8mm_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.288066826 -0.297737972 0.0260031059" rpy="-1.15186582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupling_8mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 4058蜗杆减速箱盖_2 -->
+    <visual>
+      <origin xyz="-0.247893712 -0.330872164 -0.0392540087" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/4058蜗杆减速箱盖.stl" />
+      </geometry>
+      <material name="arm_4058蜗杆减速箱盖_2_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.247893712 -0.330872164 -0.0392540087" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/4058蜗杆减速箱盖.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 输出轴a -->
+    <visual>
+      <origin xyz="-0.253289875 -0.338073746 0.12125925" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/输出轴a.stl" />
+      </geometry>
+      <material name="arm_输出轴a_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.253289875 -0.338073746 0.12125925" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/输出轴a.stl" />
+      </geometry>
+    </collision>
+    <!-- Part spacer_side_input_2 -->
+    <visual>
+      <origin xyz="-0.249359088 -0.284960817 0.0248029194" rpy="-0.36647051 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer_side_input.stl" />
+      </geometry>
+      <material name="arm_spacer_side_input_2_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.249359088 -0.284960817 0.0248029194" rpy="-0.36647051 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer_side_input.stl" />
+      </geometry>
+    </collision>
+    <!-- Part plaque_renfort -->
+    <visual>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="-2.93894582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/plaque_renfort.stl" />
+      </geometry>
+      <material name="arm_plaque_renfort_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="-2.93894582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/plaque_renfort.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1 -->
+    <visual>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1.stl" />
+      </geometry>
+      <material name="arm_part_1_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m3x5十字螺丝_3 -->
+    <visual>
+      <origin xyz="-0.23170488 -0.309263575 0.0962590155" rpy="1.57076501 1.33855468 -0.643026954" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m3x5十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m3x5十字螺丝_3_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.23170488 -0.309263575 0.0962590155" rpy="1.57076501 1.33855468 -0.643026954" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m3x5十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part plaque_renfort_2 -->
+    <visual>
+      <origin xyz="-0.246810289 -0.409478217 0.0260036608" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/plaque_renfort.stl" />
+      </geometry>
+      <material name="arm_plaque_renfort_2_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.246810289 -0.409478217 0.0260036608" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/plaque_renfort.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_3 -->
+    <visual>
+      <origin xyz="-0.253290035 -0.338074085 0.0648592499" rpy="-3.14159213 -9.58801162e-06 -1.85001165" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_3_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.253290035 -0.338074085 0.0648592499" rpy="-3.14159213 -9.58801162e-06 -1.85001165" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part side_holder_hex -->
+    <visual>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_holder_hex.stl" />
+      </geometry>
+      <material name="arm_side_holder_hex_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_holder_hex.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m2_5x8_十字螺丝_3 -->
+    <visual>
+      <origin xyz="-0.218000105 -0.320156931 -0.0392541578" rpy="3.14158678 -3.26836453e-06 -0.926002654" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m2_5x8_十字螺丝_3_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.218000105 -0.320156931 -0.0392541578" rpy="3.14158678 -3.26836453e-06 -0.926002654" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part motor_mount -->
+    <visual>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motor_mount.stl" />
+      </geometry>
+      <material name="arm_motor_mount_material">
+        <color rgba="0.458824 0.105882 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motor_mount.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 4058蜗杆减速箱壳_13孔 -->
+    <visual>
+      <origin xyz="-0.247893267 -0.330871221 0.117759191" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/4058蜗杆减速箱壳_13孔.stl" />
+      </geometry>
+      <material name="arm_4058蜗杆减速箱壳_13孔_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.247893267 -0.330871221 0.117759191" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/4058蜗杆减速箱壳_13孔.stl" />
+      </geometry>
+    </collision>
+    <!-- Part coupling_8mm_2 -->
+    <visual>
+      <origin xyz="-0.299870906 -0.363896298 0.0260035371" rpy="2.64173054 -1.57078721 1.00604844" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupling_8mm.stl" />
+      </geometry>
+      <material name="arm_coupling_8mm_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.299870906 -0.363896298 0.0260035371" rpy="2.64173054 -1.57078721 1.00604844" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupling_8mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part same_sky_amt222c_6000_s_2 -->
+    <visual>
+      <origin xyz="-0.247893787 -0.330872325 -0.0659540087" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/same_sky_amt222c_6000_s.stl" />
+      </geometry>
+      <material name="arm_same_sky_amt222c_6000_s_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.247893787 -0.330872325 -0.0659540087" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/same_sky_amt222c_6000_s.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 4058蜗杆减速箱壳_13孔_2 -->
+    <visual>
+      <origin xyz="-0.247893787 -0.330872324 -0.0657540087" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/4058蜗杆减速箱壳_13孔.stl" />
+      </geometry>
+      <material name="arm_4058蜗杆减速箱壳_13孔_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.247893787 -0.330872324 -0.0657540087" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/4058蜗杆减速箱壳_13孔.stl" />
+      </geometry>
+    </collision>
+    <!-- Part plaque_renfort_3 -->
+    <visual>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/plaque_renfort.stl" />
+      </geometry>
+      <material name="arm_plaque_renfort_3_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/plaque_renfort.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m2_5x8_十字螺丝_4 -->
+    <visual>
+      <origin xyz="-0.217999736 -0.320156147 0.0912590422" rpy="6.13731168e-06 -2.36081198e-06 2.78159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m2_5x8_十字螺丝_4_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.217999736 -0.320156147 0.0912590422" rpy="6.13731168e-06 -2.36081198e-06 2.78159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_4 -->
+    <visual>
+      <origin xyz="-0.253290255 -0.338074552 -0.0128539501" rpy="3.40204868e-06 3.66318303e-06 1.496909" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_4_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.253290255 -0.338074552 -0.0128539501" rpy="3.40204868e-06 3.66318303e-06 1.496909" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m2_5x8_十字螺丝_5 -->
+    <visual>
+      <origin xyz="-0.277788356 -0.341586478 0.0912593404" rpy="6.13731168e-06 -2.36081198e-06 2.78159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m2_5x8_十字螺丝_5_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.277788356 -0.341586478 0.0912593404" rpy="6.13731168e-06 -2.36081198e-06 2.78159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part input_pince -->
+    <visual>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/input_pince.stl" />
+      </geometry>
+      <material name="arm_input_pince_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.285223961 -0.38069719 0.0260035966" rpy="2.67854543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/input_pince.stl" />
+      </geometry>
+    </collision>
+    <!-- Part side_input_cap_2 -->
+    <visual>
+      <origin xyz="-0.249359088 -0.284960817 0.0248029194" rpy="-0.36647051 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_input_cap.stl" />
+      </geometry>
+      <material name="arm_side_input_cap_2_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.249359088 -0.284960817 0.0248029194" rpy="-0.36647051 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_input_cap.stl" />
+      </geometry>
+    </collision>
+    <!-- Part rs_555电机轴伸16_5 -->
+    <visual>
+      <origin xyz="-0.199925764 -0.266847459 0.108758671" rpy="1.10774543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/rs_555电机轴伸16_5.stl" />
+      </geometry>
+      <material name="arm_rs_555电机轴伸16_5_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.199925764 -0.266847459 0.108758671" rpy="1.10774543 -1.57079193 1.39084355" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/rs_555电机轴伸16_5.stl" />
+      </geometry>
+    </collision>
+    <!-- Part rs_555电机轴伸16_5_2 -->
+    <visual>
+      <origin xyz="-0.199926233 -0.266848454 -0.0567545295" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/rs_555电机轴伸16_5.stl" />
+      </geometry>
+      <material name="arm_rs_555电机轴伸16_5_2_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.199926233 -0.266848454 -0.0567545295" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/rs_555电机轴伸16_5.stl" />
+      </geometry>
+    </collision>
+    <!-- Part plaque_renfort_4 -->
+    <visual>
+      <origin xyz="-0.323638405 -0.351916801 0.0260035324" rpy="-2.93894582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/plaque_renfort.stl" />
+      </geometry>
+      <material name="arm_plaque_renfort_4_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.323638405 -0.351916801 0.0260035324" rpy="-2.93894582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/plaque_renfort.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 输出轴a_2 -->
+    <visual>
+      <origin xyz="-0.253290415 -0.338074892 -0.0692539501" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/输出轴a.stl" />
+      </geometry>
+      <material name="arm_输出轴a_2_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.253290415 -0.338074892 -0.0692539501" rpy="1.47075684e-06 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/输出轴a.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m3x5十字螺丝_4 -->
+    <visual>
+      <origin xyz="-0.231705349 -0.30926457 -0.0692541845" rpy="1.5707085 -1.46479154 -0.642916771" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m3x5十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m3x5十字螺丝_4_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.231705349 -0.30926457 -0.0692541845" rpy="1.5707085 -1.46479154 -0.642916771" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m3x5十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m2_5x8_十字螺丝_6 -->
+    <visual>
+      <origin xyz="-0.246009275 -0.299170437 0.0912589954" rpy="6.13731168e-06 -2.36081198e-06 2.78159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m2_5x8_十字螺丝_6_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.246009275 -0.299170437 0.0912589954" rpy="6.13731168e-06 -2.36081198e-06 2.78159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m2_5x8_十字螺丝_7 -->
+    <visual>
+      <origin xyz="-0.249777409 -0.362572322 0.0912593872" rpy="6.13731168e-06 -2.36081198e-06 2.78159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m2_5x8_十字螺丝_7_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.249777409 -0.362572322 0.0912593872" rpy="6.13731168e-06 -2.36081198e-06 2.78159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part encoder_holder_2 -->
+    <visual>
+      <origin xyz="-0.247893266 -0.330871219 0.117959191" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/encoder_holder.stl" />
+      </geometry>
+      <material name="arm_encoder_holder_2_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.247893266 -0.330871219 0.117959191" rpy="3.14158678 2.9396696e-06 0.927797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/encoder_holder.stl" />
+      </geometry>
+    </collision>
+    <!-- Part m2_5x8_十字螺丝_8 -->
+    <visual>
+      <origin xyz="-0.277788726 -0.341587263 -0.0392538596" rpy="3.14158678 -3.26836453e-06 -0.926002654" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+      <material name="arm_m2_5x8_十字螺丝_8_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.277788726 -0.341587263 -0.0392538596" rpy="3.14158678 -3.26836453e-06 -0.926002654" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/m2_5x8_十字螺丝.stl" />
+      </geometry>
+    </collision>
+    <!-- Part side_input_2 -->
+    <visual>
+      <origin xyz="-0.288066832 -0.297737984 0.0240031059" rpy="-1.15186582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_input.stl" />
+      </geometry>
+      <material name="arm_side_input_2_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.288066832 -0.297737984 0.0240031059" rpy="-1.15186582 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/side_input.stl" />
+      </geometry>
+    </collision>
+    <!-- Part roverswitch -->
+    <visual>
+      <origin xyz="-0.128794661 -0.119112958 -0.0139989191" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/roverswitch.stl" />
+      </geometry>
+      <material name="arm_roverswitch_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.128794661 -0.119112958 -0.0139989191" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/roverswitch.stl" />
+      </geometry>
+    </collision>
+    <!-- Part end_piece -->
+    <visual>
+      <origin xyz="-0.127993879 -0.119712314 -0.0139989178" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/end_piece.stl" />
+      </geometry>
+      <material name="arm_end_piece_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.127993879 -0.119712314 -0.0139989178" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/end_piece.stl" />
+      </geometry>
+    </collision>
+    <!-- Part base -->
+    <visual>
+      <origin xyz="-0.128794661 -0.119112958 -0.0139989191" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/base.stl" />
+      </geometry>
+      <material name="arm_base_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.128794661 -0.119112958 -0.0139989191" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/base.stl" />
+      </geometry>
+    </collision>
+    <!-- Part top -->
+    <visual>
+      <origin xyz="-0.128794661 -0.119112958 -0.0139989191" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/top.stl" />
+      </geometry>
+      <material name="arm_top_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.128794661 -0.119112958 -0.0139989191" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/top.stl" />
+      </geometry>
+    </collision>
+    <!-- Part armj345_rev0_2025_02_19 -->
+    <visual>
+      <origin xyz="-0.168298149 -0.151992157 0.0260018905" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/armj345_rev0_2025_02_19.stl" />
+      </geometry>
+      <material name="arm_armj345_rev0_2025_02_19_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.168298149 -0.151992157 0.0260018905" rpy="1.5707968 -1.00795022e-05 -2.21379565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/armj345_rev0_2025_02_19.stl" />
+      </geometry>
+    </collision>
+    <!-- Part spacer -->
+    <visual>
+      <origin xyz="-0.140786192 -0.135117607 0.0860017111" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer.stl" />
+      </geometry>
+      <material name="arm_spacer_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.140786192 -0.135117607 0.0860017111" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer.stl" />
+      </geometry>
+    </collision>
+    <!-- Part output_bloc -->
+    <visual>
+      <origin xyz="-9.6312968e-08 -2.04394117e-07 -0.034" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/output_bloc.stl" />
+      </geometry>
+      <material name="arm_output_bloc_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-9.6312968e-08 -2.04394117e-07 -0.034" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/output_bloc.stl" />
+      </geometry>
+    </collision>
+    <!-- Part output_tube_cover -->
+    <visual>
+      <origin xyz="-9.6312968e-08 -2.04394117e-07 -0.034" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/output_tube_cover.stl" />
+      </geometry>
+      <material name="arm_output_tube_cover_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-9.6312968e-08 -2.04394117e-07 -0.034" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/output_tube_cover.stl" />
+      </geometry>
+    </collision>
+    <!-- Part spacer_2 -->
+    <visual>
+      <origin xyz="-0.0868220528 -0.0630912331 0.0860011252" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer.stl" />
+      </geometry>
+      <material name="arm_spacer_2_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0868220528 -0.0630912331 0.0860011252" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer.stl" />
+      </geometry>
+    </collision>
+    <!-- Part spacer_3 -->
+    <visual>
+      <origin xyz="-0.0868218546 -0.0630908123 0.156001125" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer.stl" />
+      </geometry>
+      <material name="arm_spacer_3_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0868218546 -0.0630908123 0.156001125" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer.stl" />
+      </geometry>
+    </collision>
+    <!-- Part spacer_4 -->
+    <visual>
+      <origin xyz="-0.140785994 -0.135117186 0.156001711" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer.stl" />
+      </geometry>
+      <material name="arm_spacer_4_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.140785994 -0.135117186 0.156001711" rpy="1.77344249 1.57078968 -2.01114949" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/spacer.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link harmonic_body -->
+  <link name="arm_harmonic_body">
+    <inertial>
+      <origin xyz="-7.83742835e-07 -0.163621886 0.0430153342" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <mass value="4.19139" />
+      <inertia ixx="0.00705168" ixy="-1.76783e-05" ixz="-0.00388646" iyy="0.098313" iyz="-2.77325e-06" izz="0.100166" />
+    </inertial>
+    <!-- Part cable_clamp2 -->
+    <visual>
+      <origin xyz="0.0658684998 -0.0271633255 0.163000072" rpy="-8.47032947e-22 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/cable_clamp2.stl" />
+      </geometry>
+      <material name="arm_cable_clamp2_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0658684998 -0.0271633255 0.163000072" rpy="-8.47032947e-22 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/cable_clamp2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part cable_clamp1 -->
+    <visual>
+      <origin xyz="0.0658683002 0.0271641822 -0.0225000721" rpy="3.14159 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/cable_clamp1.stl" />
+      </geometry>
+      <material name="arm_cable_clamp1_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0658683002 0.0271641822 -0.0225000721" rpy="3.14159 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/cable_clamp1.stl" />
+      </geometry>
+    </collision>
+    <!-- Part arm_cap -->
+    <visual>
+      <origin xyz="0.0658683002 0.0271641822 -0.0225000721" rpy="3.14159 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/arm_cap.stl" />
+      </geometry>
+      <material name="arm_cap_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0658683002 0.0271641822 -0.0225000721" rpy="3.14159 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/arm_cap.stl" />
+      </geometry>
+    </collision>
+    <!-- Part tubecarbone_42x42x1_5_2 -->
+    <visual>
+      <origin xyz="9.32994096e-07 -0.253999813 0.070500674" rpy="-9.5596638e-06 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/tubecarbone_42x42x1_5__2.stl" />
+      </geometry>
+      <material name="arm_tubecarbone_42x42x1_5_2_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="9.32994096e-07 -0.253999813 0.070500674" rpy="-9.5596638e-06 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/tubecarbone_42x42x1_5__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part arm_holder -->
+    <visual>
+      <origin xyz="0.0658683002 0.0271641822 -0.0225000721" rpy="3.14159 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/arm_holder.stl" />
+      </geometry>
+      <material name="arm_holder_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0658683002 0.0271641822 -0.0225000721" rpy="3.14159 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/arm_holder.stl" />
+      </geometry>
+    </collision>
+    <!-- Part inputtubeclamp -->
+    <visual>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/inputtubeclamp.stl" />
+      </geometry>
+      <material name="arm_inputtubeclamp_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/inputtubeclamp.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ak60_6_kv80_v3_0 -->
+    <visual>
+      <origin xyz="0.0658042462 -0.339270751 0.0780009003" rpy="-8.47032947e-22 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ak60_6_kv80_v3_0.stl" />
+      </geometry>
+      <material name="arm_ak60_6_kv80_v3_0_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0658042462 -0.339270751 0.0780009003" rpy="-8.47032947e-22 5.87894387e-22 8.24251996e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ak60_6_kv80_v3_0.stl" />
+      </geometry>
+    </collision>
+    <!-- Part harmonicplate -->
+    <visual>
+      <origin xyz="-6.42252656e-05 -0.312107232 0.0520008282" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonicplate.stl" />
+      </geometry>
+      <material name="arm_harmonicplate_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-6.42252656e-05 -0.312107232 0.0520008282" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonicplate.stl" />
+      </geometry>
+    </collision>
+    <!-- Part harmonic_body -->
+    <visual>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonic_body.stl" />
+      </geometry>
+      <material name="arm_harmonic_body_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonic_body.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30 -->
+    <visual>
+      <origin xyz="1.32602704e-06 -0.360999932 0.0255009579" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.32602704e-06 -0.360999932 0.0255009579" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part pcbtop -->
+    <visual>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/pcbtop.stl" />
+      </geometry>
+      <material name="arm_pcbtop_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/pcbtop.stl" />
+      </geometry>
+    </collision>
+    <!-- Part motorplate -->
+    <visual>
+      <origin xyz="0.0270994045 -0.246238692 0.0785006534" rpy="2.65359954e-06 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motorplate.stl" />
+      </geometry>
+      <material name="arm_motorplate_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0270994045 -0.246238692 0.0785006534" rpy="2.65359954e-06 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motorplate.stl" />
+      </geometry>
+    </collision>
+    <!-- Part harmonic_input -->
+    <visual>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonic_input.stl" />
+      </geometry>
+      <material name="arm_harmonic_input_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonic_input.stl" />
+      </geometry>
+    </collision>
+    <!-- Part motorhousing -->
+    <visual>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motorhousing.stl" />
+      </geometry>
+      <material name="arm_motorhousing_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motorhousing.stl" />
+      </geometry>
+    </collision>
+    <!-- Part pcbhousing -->
+    <visual>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/pcbhousing.stl" />
+      </geometry>
+      <material name="arm_pcbhousing_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.13869358e-06 -0.309999863 0.0515008226" rpy="1.57079044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/pcbhousing.stl" />
+      </geometry>
+    </collision>
+    <!-- Part armj2_rev0_2025_02_19 -->
+    <visual>
+      <origin xyz="-2.07412024e-05 -0.302133009 0.113500802" rpy="-7.16056243e-17 -1.94943591e-11 -3.14158531" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/armj2_rev0_2025_02_19.stl" />
+      </geometry>
+      <material name="arm_armj2_rev0_2025_02_19_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-2.07412024e-05 -0.302133009 0.113500802" rpy="-7.16056243e-17 -1.94943591e-11 -3.14158531" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/armj2_rev0_2025_02_19.stl" />
+      </geometry>
+    </collision>
+    <!-- Part harmonic_body_2 -->
+    <visual>
+      <origin xyz="5.05151392e-17 1.11450771e-07 0.042" rpy="-9.5596638e-06 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonic_body__2.stl" />
+      </geometry>
+      <material name="arm_harmonic_body_2_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="5.05151392e-17 1.11450771e-07 0.042" rpy="-9.5596638e-06 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonic_body__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part harmonic_input_2 -->
+    <visual>
+      <origin xyz="5.05151392e-17 1.11450771e-07 0.042" rpy="2.86046044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonic_input__2.stl" />
+      </geometry>
+      <material name="arm_harmonic_input_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="5.05151392e-17 1.11450771e-07 0.042" rpy="2.86046044 -1.57079531 -1.57078309" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/harmonic_input__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_2 -->
+    <visual>
+      <origin xyz="0.0255013009 -0.354167139 0.0255009398" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_2_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0255013009 -0.354167139 0.0255009398" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_3 -->
+    <visual>
+      <origin xyz="0.0510011387 -0.309999745 0.0255008226" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_3_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0510011387 -0.309999745 0.0255008226" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_4 -->
+    <visual>
+      <origin xyz="0.044168345 -0.28449977 0.0255007549" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_4_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.044168345 -0.28449977 0.0255007549" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_5 -->
+    <visual>
+      <origin xyz="-0.0254986991 -0.354167326 0.0255009398" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_5_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0254986991 -0.354167326 0.0255009398" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_6 -->
+    <visual>
+      <origin xyz="0.0255009765 -0.265832539 0.0255007054" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_6_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0255009765 -0.265832539 0.0255007054" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_7 -->
+    <visual>
+      <origin xyz="-0.0254990235 -0.265832726 0.0255007054" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_7_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0254990235 -0.265832726 0.0255007054" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_8 -->
+    <visual>
+      <origin xyz="-0.0441660676 -0.335500095 0.0255008903" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_8_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0441660676 -0.335500095 0.0255008903" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_9 -->
+    <visual>
+      <origin xyz="0.0441685324 -0.33549977 0.0255008903" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_9_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0441685324 -0.33549977 0.0255008903" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_10 -->
+    <visual>
+      <origin xyz="-0.044166255 -0.284500095 0.0255007549" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_10_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.044166255 -0.284500095 0.0255007549" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m4x0_70_x_30_11 -->
+    <visual>
+      <origin xyz="-0.0509988613 -0.31000012 0.0255008226" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m4x0_70_x_30_11_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0509988613 -0.31000012 0.0255008226" rpy="-3.14159265 2.65358979e-06 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m4x0_70_x_30.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link ak60_6_kv80_v3_0 -->
+  <link name="arm_ak60_6_kv80_v3_0">
+    <inertial>
+      <origin xyz="-0.0715326351 -0.0481695182 -0.00514616" rpy="-8.47032947e-22 -8.47032947e-22 -0.880707" />
+      <mass value="0.919033" />
+      <inertia ixx="0.00175797" ixy="-6.41649e-05" ixz="-3.65363e-05" iyy="0.00133427" iyz="2.60741e-05" izz="0.0026825" />
+    </inertial>
+    <!-- Part motor_cover -->
+    <visual>
+      <origin xyz="-0.0106315008 -0.0690560517 -0.02185" rpy="3.14159 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motor_cover.stl" />
+      </geometry>
+      <material name="arm_motor_cover_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0106315008 -0.0690560517 -0.02185" rpy="3.14159 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motor_cover.stl" />
+      </geometry>
+    </collision>
+    <!-- Part motor_plate -->
+    <visual>
+      <origin xyz="-0.0922876448 -0.164923449 -0.02185" rpy="3.14159 -1.04218527e-21 -2.181657" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motor_plate.stl" />
+      </geometry>
+      <material name="arm_motor_plate_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0922876448 -0.164923449 -0.02185" rpy="3.14159 -1.04218527e-21 -2.181657" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/motor_plate.stl" />
+      </geometry>
+    </collision>
+    <!-- Part armj2_rev0_2025_02_19_2 -->
+    <visual>
+      <origin xyz="-0.0742097018 -0.0955932492 -0.05575" rpy="-3.14159 -1.19244902e-21 -1.570797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/armj2_rev0_2025_02_19.stl" />
+      </geometry>
+      <material name="arm_armj2_rev0_2025_02_19_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0742097018 -0.0955932492 -0.05575" rpy="-3.14159 -1.19244902e-21 -1.570797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/armj2_rev0_2025_02_19.stl" />
+      </geometry>
+    </collision>
+    <!-- Part taster_v4 -->
+    <visual>
+      <origin xyz="-0.119499846 -0.0932198379 -0.07075" rpy="-3.14159 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/taster_v4.stl" />
+      </geometry>
+      <material name="arm_taster_v4_material">
+        <color rgba="0.627451 0.627451 0.627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.119499846 -0.0932198379 -0.07075" rpy="-3.14159 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/taster_v4.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ak60_6_kv80_v3_0_2 -->
+    <visual>
+      <origin xyz="-0.0978195534 -0.0282346058 -0.02185" rpy="-3.14159 1.19784671e-21 1.483533" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ak60_6_kv80_v3_0.stl" />
+      </geometry>
+      <material name="arm_ak60_6_kv80_v3_0_2_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0978195534 -0.0282346058 -0.02185" rpy="-3.14159 1.19784671e-21 1.483533" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ak60_6_kv80_v3_0.stl" />
+      </geometry>
+    </collision>
+    <!-- Part shaft_plate -->
+    <visual>
+      <origin xyz="-0.0922876448 -0.164923449 -0.02185" rpy="3.14159 -1.04218527e-21 -2.181657" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/shaft_plate.stl" />
+      </geometry>
+      <material name="arm_shaft_plate_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0922876448 -0.164923449 -0.02185" rpy="3.14159 -1.04218527e-21 -2.181657" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/shaft_plate.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ph_countersunk_flat_head_screw_m3x0_5_x_12 -->
+    <visual>
+      <origin xyz="-0.0839408579 -0.0756531127 0.00629069" rpy="-1.04218213e-21 -5.90581102e-22 -0.610866" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+      <material name="arm_ph_countersunk_flat_head_screw_m3x0_5_x_12_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0839408579 -0.0756531127 0.00629069" rpy="-1.04218213e-21 -5.90581102e-22 -0.610866" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+    </collision>
+    <!-- Part main_bracket -->
+    <visual>
+      <origin xyz="-0.0106315008 -0.0690560517 -0.02185" rpy="-3.14159 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/main_bracket.stl" />
+      </geometry>
+      <material name="arm_main_bracket_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0106315008 -0.0690560517 -0.02185" rpy="-3.14159 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/main_bracket.stl" />
+      </geometry>
+    </collision>
+    <!-- Part pcb_cover -->
+    <visual>
+      <origin xyz="-0.0106315008 -0.0690560517 -0.02085" rpy="3.14159 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/pcb_cover.stl" />
+      </geometry>
+      <material name="arm_pcb_cover_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0106315008 -0.0690560517 -0.02085" rpy="3.14159 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/pcb_cover.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ph_countersunk_flat_head_screw_m3x0_5_x_12_2 -->
+    <visual>
+      <origin xyz="-0.0632598482 -0.0792997326 0.00629069" rpy="-9.63348693e-24 -1.19784674e-21 -1.658063" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+      <material name="arm_ph_countersunk_flat_head_screw_m3x0_5_x_12_2_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0632598482 -0.0792997326 0.00629069" rpy="-9.63348693e-24 -1.19784674e-21 -1.658063" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ph_countersunk_flat_head_screw_m3x0_5_x_12_3 -->
+    <visual>
+      <origin xyz="-0.0695759769 -0.115120252 0.00629069" rpy="1.04218311e-21 5.90579379e-22 2.53072831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+      <material name="arm_ph_countersunk_flat_head_screw_m3x0_5_x_12_3_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0695759769 -0.115120252 0.00629069" rpy="1.04218311e-21 5.90579379e-22 2.53072831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ph_countersunk_flat_head_screw_m3x0_5_x_12_4 -->
+    <visual>
+      <origin xyz="-0.0902569866 -0.111473632 0.00629069" rpy="9.63749542e-24 1.19784671e-21 1.483533" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+      <material name="arm_ph_countersunk_flat_head_screw_m3x0_5_x_12_4_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0902569866 -0.111473632 0.00629069" rpy="9.63749542e-24 1.19784671e-21 1.483533" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ph_countersunk_flat_head_screw_m3x0_5_x_12_5 -->
+    <visual>
+      <origin xyz="-0.056077409 -0.0990333162 0.00629069" rpy="1.03254681e-21 -6.07269883e-22 -2.705257" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+      <material name="arm_ph_countersunk_flat_head_screw_m3x0_5_x_12_5_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.056077409 -0.0990333162 0.00629069" rpy="1.03254681e-21 -6.07269883e-22 -2.705257" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ph_countersunk_flat_head_screw_m3x0_5_x_12_6 -->
+    <visual>
+      <origin xyz="-0.0974394257 -0.0917400484 0.00629069" rpy="-1.03254842e-21 6.07267144e-22 0.436333" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+      <material name="arm_ph_countersunk_flat_head_screw_m3x0_5_x_12_6_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0974394257 -0.0917400484 0.00629069" rpy="-1.03254842e-21 6.07267144e-22 0.436333" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ph_countersunk_flat_head_screw_m3x0_5_x_12.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_5 -->
+    <visual>
+      <origin xyz="0.0904575098 -0.0112202044 -0.004477" rpy="-2.45150265 1.57079265 2.26088565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5.stl" />
+      </geometry>
+      <material name="arm_part_5_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0904575098 -0.0112202044 -0.004477" rpy="-2.45150265 1.57079265 2.26088565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5.stl" />
+      </geometry>
+    </collision>
+    <!-- Part topplate -->
+    <visual>
+      <origin xyz="-0.0709998272 0.021782696 -0.00435" rpy="-2.45150265 1.57079265 2.26088565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/topplate.stl" />
+      </geometry>
+      <material name="arm_topplate_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0709998272 0.021782696 -0.00435" rpy="-2.45150265 1.57079265 2.26088565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/topplate.stl" />
+      </geometry>
+    </collision>
+    <!-- Part mount_top_plate -->
+    <visual>
+      <origin xyz="0.0904578646 -0.0152199678 -0.004477" rpy="-2.45150265 1.57079265 2.26088565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mount_top_plate.stl" />
+      </geometry>
+      <material name="arm_mount_top_plate_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0904578646 -0.0152199678 -0.004477" rpy="-2.45150265 1.57079265 2.26088565" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mount_top_plate.stl" />
+      </geometry>
+    </collision>
+    <!-- Part holder_nutleadscrew -->
+    <visual>
+      <origin xyz="-0.108499833 0.0317458398 -0.00785" rpy="-1.19244894e-21 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/holder_nutleadscrew.stl" />
+      </geometry>
+      <material name="arm_holder_nutleadscrew_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.108499833 0.0317458398 -0.00785" rpy="-1.19244894e-21 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/holder_nutleadscrew.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 8mm_flanged_lead_screw_nut_with_2mm_thread -->
+    <visual>
+      <origin xyz="-0.108499833 0.0317458398 -0.00785" rpy="-1.19244894e-21 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/8mm_flanged_lead_screw_nut_with_2mm_thread.stl" />
+      </geometry>
+      <material name="arm_8mm_flanged_lead_screw_nut_with_2mm_thread_material">
+        <color rgba="0.8 0.8 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.108499833 0.0317458398 -0.00785" rpy="-1.19244894e-21 1.13996302e-22 -5.55111512e-17" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/8mm_flanged_lead_screw_nut_with_2mm_thread.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_5_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5__2.stl" />
+      </geometry>
+      <material name="arm_part_5_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_9 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_9.stl" />
+      </geometry>
+      <material name="arm_part_9_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_9.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2.stl" />
+      </geometry>
+      <material name="arm_part_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_4 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_4.stl" />
+      </geometry>
+      <material name="arm_part_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_4.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_8 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8.stl" />
+      </geometry>
+      <material name="arm_part_8_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__2.stl" />
+      </geometry>
+      <material name="arm_part_1_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_7 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7.stl" />
+      </geometry>
+      <material name="arm_part_7_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_3 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3.stl" />
+      </geometry>
+      <material name="arm_part_3_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_6 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_6.stl" />
+      </geometry>
+      <material name="arm_part_6_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 -0.02715" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_6.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_4_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_4.stl" />
+      </geometry>
+      <material name="arm_part_4_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_4.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_3 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__2.stl" />
+      </geometry>
+      <material name="arm_part_1_3_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_6_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_6.stl" />
+      </geometry>
+      <material name="arm_part_6_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_6.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_8_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8.stl" />
+      </geometry>
+      <material name="arm_part_8_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_2_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2.stl" />
+      </geometry>
+      <material name="arm_part_2_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_7_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7.stl" />
+      </geometry>
+      <material name="arm_part_7_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_9_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_9.stl" />
+      </geometry>
+      <material name="arm_part_9_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_9.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_3_2 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3.stl" />
+      </geometry>
+      <material name="arm_part_3_2_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_5_3 -->
+    <visual>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5__2.stl" />
+      </geometry>
+      <material name="arm_part_5_3_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="2.15950712e-07 -0.00161978747 0.01845" rpy="-1.5708 -1.1399112e-22 3.14158831" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5__2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Frame jl_carriage (dummy link + fixed joint) -->
+  <link name="arm_jl_carriage">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="jl_carriage_frame" type="fixed">
+    <origin xyz="-1.40671416e-07 -0.00412011702 -0.04985" rpy="-3.14159 1.13996302e-22 -5.55111512e-17" />
+    <parent link="arm_ak60_6_kv80_v3_0" />
+    <child link="arm_jl_carriage" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Link jlin_haut_gauche -->
+  <link name="arm_jlin_haut_gauche">
+    <inertial>
+      <origin xyz="0.147754291 -0.164111265 0.0720330651" rpy="-1.5708 -2.65358979e-06 -3.14159265" />
+      <mass value="0.241582" />
+      <inertia ixx="0.00422398" ixy="-2.86018e-05" ixz="-0.00018064" iyy="0.00527477" iyz="0.000209746" izz="0.00117129" />
+    </inertial>
+    <!-- Part lidar_plate -->
+    <visual>
+      <origin xyz="0.226589855 -0.134911661 -0.0923612968" rpy="1.57079633 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/lidar_plate.stl" />
+      </geometry>
+      <material name="arm_lidar_plate_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.226589855 -0.134911661 -0.0923612968" rpy="1.57079633 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/lidar_plate.stl" />
+      </geometry>
+    </collision>
+    <!-- Part cover_fix -->
+    <visual>
+      <origin xyz="0.226589855 -0.134911661 -0.0923612968" rpy="1.57079633 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/cover_fix.stl" />
+      </geometry>
+      <material name="arm_cover_fix_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.226589855 -0.134911661 -0.0923612968" rpy="1.57079633 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/cover_fix.stl" />
+      </geometry>
+    </collision>
+    <!-- Part lidar_bracket -->
+    <visual>
+      <origin xyz="0.226589933 -0.119511768 -0.0630412403" rpy="-1.57079898 3.67321485e-06 -1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/lidar_bracket.stl" />
+      </geometry>
+      <material name="arm_lidar_bracket_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.226589933 -0.119511768 -0.0630412403" rpy="-1.57079898 3.67321485e-06 -1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/lidar_bracket.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bracket_lock -->
+    <visual>
+      <origin xyz="0.226589933 -0.119511768 -0.0630412403" rpy="-1.57079898 3.67321485e-06 -1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bracket_lock.stl" />
+      </geometry>
+      <material name="arm_bracket_lock_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.226589933 -0.119511768 -0.0630412403" rpy="-1.57079898 3.67321485e-06 -1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bracket_lock.stl" />
+      </geometry>
+    </collision>
+    <!-- Part par_dessus_bering -->
+    <visual>
+      <origin xyz="0.177000829 -0.394187179 0.0487479824" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/par_dessus_bering.stl" />
+      </geometry>
+      <material name="arm_par_dessus_bering_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.394187179 0.0487479824" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/par_dessus_bering.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_8_3 -->
+    <visual>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8__2.stl" />
+      </geometry>
+      <material name="arm_part_8_3_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part belt_cover -->
+    <visual>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/belt_cover.stl" />
+      </geometry>
+      <material name="arm_belt_cover_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/belt_cover.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_4 -->
+    <visual>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__3.stl" />
+      </geometry>
+      <material name="arm_part_1_4_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part mid_support_2_haut -->
+    <visual>
+      <origin xyz="0.124824713 -0.197499018 0.00479894331" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mid_support_2_haut.stl" />
+      </geometry>
+      <material name="arm_mid_support_2_haut_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.124824713 -0.197499018 0.00479894331" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mid_support_2_haut.stl" />
+      </geometry>
+    </collision>
+    <!-- Part jlin_haut_droite__2_2 -->
+    <visual>
+      <origin xyz="0.177000829 -0.00121217907 0.0487494259" rpy="-1.29346166e-17 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_haut_droite__2_2.stl" />
+      </geometry>
+      <material name="arm_jlin_haut_droite__2_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.00121217907 0.0487494259" rpy="-1.29346166e-17 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_haut_droite__2_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_2_3 -->
+    <visual>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2__2.stl" />
+      </geometry>
+      <material name="arm_part_2_3_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part mid_support_haut -->
+    <visual>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mid_support_haut.stl" />
+      </geometry>
+      <material name="arm_mid_support_haut_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mid_support_haut.stl" />
+      </geometry>
+    </collision>
+    <!-- Part jlin_bas_gauche -->
+    <visual>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_bas_gauche.stl" />
+      </geometry>
+      <material name="arm_jlin_bas_gauche_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_bas_gauche.stl" />
+      </geometry>
+    </collision>
+    <!-- Part mid_support_bas -->
+    <visual>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mid_support_bas.stl" />
+      </geometry>
+      <material name="arm_mid_support_bas_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mid_support_bas.stl" />
+      </geometry>
+    </collision>
+    <!-- Part jlin_haut_gauche -->
+    <visual>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_haut_gauche.stl" />
+      </geometry>
+      <material name="arm_jlin_haut_gauche_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_haut_gauche.stl" />
+      </geometry>
+    </collision>
+    <!-- Part jlin_hockey -->
+    <visual>
+      <origin xyz="0.124824713 -0.197500018 0.00479894331" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_hockey.stl" />
+      </geometry>
+      <material name="arm_jlin_hockey_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.124824713 -0.197500018 0.00479894331" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_hockey.stl" />
+      </geometry>
+    </collision>
+    <!-- Part mid_support_2_bas -->
+    <visual>
+      <origin xyz="0.124824713 -0.197499018 0.00479894331" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mid_support_2_bas.stl" />
+      </geometry>
+      <material name="arm_mid_support_2_bas_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.124824713 -0.197499018 0.00479894331" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mid_support_2_bas.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bas_tensionneur -->
+    <visual>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bas_tensionneur.stl" />
+      </geometry>
+      <material name="arm_bas_tensionneur_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bas_tensionneur.stl" />
+      </geometry>
+    </collision>
+    <!-- Part haut_tensionneur -->
+    <visual>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/haut_tensionneur.stl" />
+      </geometry>
+      <material name="arm_haut_tensionneur_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/haut_tensionneur.stl" />
+      </geometry>
+    </collision>
+    <!-- Part gt2_20t_sh8 -->
+    <visual>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/gt2_20t_sh8.stl" />
+      </geometry>
+      <material name="arm_gt2_20t_sh8_material">
+        <color rgba="0.894118 0.909804 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/gt2_20t_sh8.stl" />
+      </geometry>
+    </collision>
+    <!-- Part threaded_rod -->
+    <visual>
+      <origin xyz="0.177000829 -0.411612179 0.0487479184" rpy="-1.57076844 1.45024531 3.03223828e-05" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/threaded_rod.stl" />
+      </geometry>
+      <material name="arm_threaded_rod_material">
+        <color rgba="0.8 0.8 0.8 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.411612179 0.0487479184" rpy="-1.57076844 1.45024531 3.03223828e-05" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/threaded_rod.stl" />
+      </geometry>
+    </collision>
+    <!-- Part jlin_haut_droite_1_2 -->
+    <visual>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_haut_droite_1_2.stl" />
+      </geometry>
+      <material name="arm_jlin_haut_droite_1_2_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_haut_droite_1_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_3_3 -->
+    <visual>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3__2.stl" />
+      </geometry>
+      <material name="arm_part_3_3_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part jlin_bas_droite -->
+    <visual>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_bas_droite.stl" />
+      </geometry>
+      <material name="arm_jlin_bas_droite_material">
+        <color rgba="0.301961 0.301961 0.301961 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125000013 -0.197500018 0.00479894284" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_bas_droite.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_7_3 -->
+    <visual>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7__2.stl" />
+      </geometry>
+      <material name="arm_part_7_3_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.145300067 -0.084610093 0.0253148036" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_5 -->
+    <visual>
+      <origin xyz="0.0854852915 -0.461987265 0.0721805662" rpy="1.57079531 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__4.stl" />
+      </geometry>
+      <material name="arm_part_1_5_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0854852915 -0.461987265 0.0721805662" rpy="1.57079531 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__4.stl" />
+      </geometry>
+    </collision>
+    <!-- Part planet -->
+    <visual>
+      <origin xyz="0.166191468 0.0107877681 0.0631423986" rpy="1.04090142e-07 0.235305307 8.80638199e-07" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/planet.stl" />
+      </geometry>
+      <material name="arm_planet_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.166191468 0.0107877681 0.0631423986" rpy="1.04090142e-07 0.235305307 8.80638199e-07" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/planet.stl" />
+      </geometry>
+    </collision>
+    <!-- Part planet_2 -->
+    <visual>
+      <origin xyz="0.194870235 0.010787813 0.0509141225" rpy="1.04090142e-07 0.235305307 8.80638199e-07" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/planet.stl" />
+      </geometry>
+      <material name="arm_planet_2_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.194870235 0.010787813 0.0509141225" rpy="1.04090142e-07 0.235305307 8.80638199e-07" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/planet.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_6 -->
+    <visual>
+      <origin xyz="0.109000829 0.0225878209 0.0487496937" rpy="1.57076516 1.44161735 3.14156438" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__5.stl" />
+      </geometry>
+      <material name="arm_part_1_6_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.109000829 0.0225878209 0.0487496937" rpy="1.57076516 1.44161735 3.14156438" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__5.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_5 -->
+    <visual>
+      <origin xyz="0.169940885 0.00228788175 0.0321917575" rpy="1.5708001 0.235305307 8.80638199e-07" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3__2.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_5_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.169940885 0.00228788175 0.0321917575" rpy="1.5708001 0.235305307 8.80638199e-07" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_6 -->
+    <visual>
+      <origin xyz="0.166191468 0.00228776807 0.0631423674" rpy="-1.5708001 -0.235304654 -3.14159177" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3__2.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_6_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.166191468 0.00228776807 0.0631423674" rpy="-1.5708001 -0.235304654 -3.14159177" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part centre_sun -->
+    <visual>
+      <origin xyz="0.177000829 0.0371878209 0.0487495669" rpy="3.14156572 1.41224735 3.14156968" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/centre_sun.stl" />
+      </geometry>
+      <material name="arm_centre_sun_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 0.0371878209 0.0487495669" rpy="3.14156572 1.41224735 3.14156968" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/centre_sun.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_7 -->
+    <visual>
+      <origin xyz="0.177000829 -0.0216121791 0.0487493509" rpy="-1.57080228 0.905953346 3.14158797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__6.stl" />
+      </geometry>
+      <material name="arm_part_1_7_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.0216121791 0.0487493509" rpy="-1.57080228 0.905953346 3.14158797" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__6.stl" />
+      </geometry>
+    </collision>
+    <!-- Part sleeve_planet -->
+    <visual>
+      <origin xyz="0.194870235 -0.00157318702 0.0509140771" rpy="-3.1415852 0.235305307 8.80638199e-07" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/sleeve_planet.stl" />
+      </geometry>
+      <material name="arm_sleeve_planet_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.194870235 -0.00157318702 0.0509140771" rpy="-3.1415852 0.235305307 8.80638199e-07" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/sleeve_planet.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_8 -->
+    <visual>
+      <origin xyz="0.177000829 -0.0147121791 0.0487493763" rpy="1.57079505 0.365052346 3.14159125" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__7.stl" />
+      </geometry>
+      <material name="arm_part_1_8_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.0147121791 0.0487493763" rpy="1.57079505 0.365052346 3.14159125" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__7.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_9 -->
+    <visual>
+      <origin xyz="0.109000829 -0.0478121791 0.0487494351" rpy="-2.61557194 -1.57078901 -0.526017039" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__8.stl" />
+      </geometry>
+      <material name="arm_part_1_9_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.109000829 -0.0478121791 0.0487494351" rpy="-2.61557194 -1.57078901 -0.526017039" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__8.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od42_id30_ep7 -->
+    <visual>
+      <origin xyz="0.177000829 0.0166878209 0.0487494916" rpy="-1.57080005 -0.158546654 -3.14159207" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od42_id30_ep7.stl" />
+      </geometry>
+      <material name="arm_bearing_od42_id30_ep7_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 0.0166878209 0.0487494916" rpy="-1.57080005 -0.158546654 -3.14159207" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od42_id30_ep7.stl" />
+      </geometry>
+    </collision>
+    <!-- Part sleeve_planet_2 -->
+    <visual>
+      <origin xyz="0.166191468 -0.00157323193 0.0631423532" rpy="-1.2081923e-05 1.33548735 3.14157733" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/sleeve_planet.stl" />
+      </geometry>
+      <material name="arm_sleeve_planet_2_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.166191468 -0.00157323193 0.0631423532" rpy="-1.2081923e-05 1.33548735 3.14157733" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/sleeve_planet.stl" />
+      </geometry>
+    </collision>
+    <!-- Part carrier -->
+    <visual>
+      <origin xyz="0.177000829 -0.0102121791 0.0487493928" rpy="-2.68701814e-05 -1.45024265 -3.14156233" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/carrier.stl" />
+      </geometry>
+      <material name="arm_carrier_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.0102121791 0.0487493928" rpy="-2.68701814e-05 -1.45024265 -3.14156233" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/carrier.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_7 -->
+    <visual>
+      <origin xyz="0.194870235 0.00228781298 0.0509140913" rpy="-1.57081208 1.33548735 3.14157733" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3__2.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_7_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.194870235 0.00228781298 0.0509140913" rpy="-1.57081208 1.33548735 3.14157733" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part sun -->
+    <visual>
+      <origin xyz="0.177000829 0.00118782093 0.0487494347" rpy="-1.95917804e-05 1.41224735 3.14156968" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/sun.stl" />
+      </geometry>
+      <material name="arm_sun_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 0.00118782093 0.0487494347" rpy="-1.95917804e-05 1.41224735 3.14156968" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/sun.stl" />
+      </geometry>
+    </collision>
+    <!-- Part cover -->
+    <visual>
+      <origin xyz="0.177000829 -0.0112121791 0.0487493891" rpy="3.14158163 -1.04720265 -3.14158629" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/cover.stl" />
+      </geometry>
+      <material name="arm_cover_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.0112121791 0.0487493891" rpy="3.14158163 -1.04720265 -3.14158629" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/cover.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ring -->
+    <visual>
+      <origin xyz="0.177000829 -0.0113121791 0.0487493888" rpy="-1.29346166e-17 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ring.stl" />
+      </geometry>
+      <material name="arm_ring_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.0113121791 0.0487493888" rpy="-1.29346166e-17 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ring.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_10 -->
+    <visual>
+      <origin xyz="0.177000829 0.0361878209 0.0487495632" rpy="1.57082491 -1.44194 -2.834826e-05" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__9.stl" />
+      </geometry>
+      <material name="arm_part_1_10_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 0.0361878209 0.0487495632" rpy="1.57082491 -1.44194 -2.834826e-05" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__9.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_11 -->
+    <visual>
+      <origin xyz="0.177000829 -0.00171217907 0.048749424" rpy="-1.95917804e-05 1.41224735 3.14156968" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__10.stl" />
+      </geometry>
+      <material name="arm_part_1_11_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.177000829 -0.00171217907 0.048749424" rpy="-1.95917804e-05 1.41224735 3.14156968" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__10.stl" />
+      </geometry>
+    </collision>
+    <!-- Part planet_3 -->
+    <visual>
+      <origin xyz="0.169940885 0.0107878818 0.0321917887" rpy="2.20287677e-05 -1.42739 -2.54381401e-05" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/planet.stl" />
+      </geometry>
+      <material name="arm_planet_3_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.169940885 0.0107878818 0.0321917887" rpy="2.20287677e-05 -1.42739 -2.54381401e-05" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/planet.stl" />
+      </geometry>
+    </collision>
+    <!-- Part sleeve_planet_3 -->
+    <visual>
+      <origin xyz="0.169940885 -0.00157311825 0.0321917433" rpy="-1.2081923e-05 1.33548735 3.14157733" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/sleeve_planet.stl" />
+      </geometry>
+      <material name="arm_sleeve_planet_3_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.169940885 -0.00157311825 0.0321917433" rpy="-1.2081923e-05 1.33548735 3.14157733" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/sleeve_planet.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m6x1_00_x_30 -->
+    <visual>
+      <origin xyz="0.0799690458 -0.165282206 0.0560630807" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m6x1_00_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m6x1_00_x_30_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0799690458 -0.165282206 0.0560630807" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m6x1_00_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_12 -->
+    <visual>
+      <origin xyz="0.0624690262 -0.165282175 0.0475631271" rpy="-3.14158864 -0.32275 1.57079421" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__10.stl" />
+      </geometry>
+      <material name="arm_part_1_12_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0624690262 -0.165282175 0.0475631271" rpy="-3.14158864 -0.32275 1.57079421" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__10.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex -->
+    <visual>
+      <origin xyz="0.0499690066 -0.165282148 0.0401631603" rpy="4.87558198e-06 -4.36901183e-06 1.92785265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex.stl" />
+      </geometry>
+      <material name="arm_hex_material">
+        <color rgba="0.866667 0.321569 0.156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0499690066 -0.165282148 0.0401631603" rpy="4.87558198e-06 -4.36901183e-06 1.92785265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_13 -->
+    <visual>
+      <origin xyz="0.0674690262 -0.165282175 0.0475631139" rpy="-3.14158887 0.43923 -1.57079585" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__10.stl" />
+      </geometry>
+      <material name="arm_part_1_13_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0674690262 -0.165282175 0.0475631139" rpy="-3.14158887 0.43923 -1.57079585" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__10.stl" />
+      </geometry>
+    </collision>
+    <!-- Part carrier_tensio_m -->
+    <visual>
+      <origin xyz="0.0649690196 -0.165282166 0.0450631205" rpy="-1.29346166e-17 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/carrier_tensio_m.stl" />
+      </geometry>
+      <material name="arm_carrier_tensio_m_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0649690196 -0.165282166 0.0450631205" rpy="-1.29346166e-17 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/carrier_tensio_m.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_socket_head_cap_screw_m6x1_00_x_30_2 -->
+    <visual>
+      <origin xyz="0.0499690488 -0.165282206 0.0560631603" rpy="5.90727877e-07 -3.32149193e-06 2.94450265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m6x1_00_x_30.stl" />
+      </geometry>
+      <material name="arm_hex_socket_head_cap_screw_m6x1_00_x_30_2_material">
+        <color rgba="0.603922 0.647059 0.686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0499690488 -0.165282206 0.0560631603" rpy="5.90727877e-07 -3.32149193e-06 2.94450265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex_socket_head_cap_screw_m6x1_00_x_30.stl" />
+      </geometry>
+    </collision>
+    <!-- Part tensionneur -->
+    <visual>
+      <origin xyz="0.0649689214 -0.16528203 0.00806312048" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/tensionneur.stl" />
+      </geometry>
+      <material name="arm_tensionneur_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0649689214 -0.16528203 0.00806312048" rpy="6.32680839e-06 -3.67319536e-06 1.57079265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/tensionneur.stl" />
+      </geometry>
+    </collision>
+    <!-- Part carrier_tensio_m_2 -->
+    <visual>
+      <origin xyz="0.0649690328 -0.165282184 0.0500631205" rpy="-3.14158531 5.30717959e-06 1.94943591e-11" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/carrier_tensio_m.stl" />
+      </geometry>
+      <material name="arm_carrier_tensio_m_2_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0649690328 -0.165282184 0.0500631205" rpy="-3.14158531 5.30717959e-06 1.94943591e-11" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/carrier_tensio_m.stl" />
+      </geometry>
+    </collision>
+    <!-- Part hex_2 -->
+    <visual>
+      <origin xyz="0.0799690036 -0.165282148 0.0401630807" rpy="4.87558198e-06 -4.36901183e-06 1.92785265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex.stl" />
+      </geometry>
+      <material name="arm_hex_2_material">
+        <color rgba="0.866667 0.321569 0.156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0799690036 -0.165282148 0.0401630807" rpy="4.87558198e-06 -4.36901183e-06 1.92785265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/hex.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_14 -->
+    <visual>
+      <origin xyz="0.227501292 -0.461987265 0.0721901693" rpy="1.57079531 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__4.stl" />
+      </geometry>
+      <material name="arm_part_1_14_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.227501292 -0.461987265 0.0721901693" rpy="1.57079531 -2.65358979e-06 -3.14159265" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__4.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Frame lidar_link (dummy link + fixed joint) -->
+  <link name="lidar_link">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="lidar_link_frame" type="fixed">
+    <origin xyz="0.219919894 -0.127211715 -0.0777012509" rpy="1.57079633 -3.67319536e-06 1.57079265" />
+    <parent link="arm_jlin_haut_gauche" />
+    <child link="lidar_link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Frame mount (dummy link + fixed joint) -->
+  <link name="arm_base">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="mount_frame" type="fixed">
+    <origin xyz="0 2.77555756e-17 0" rpy="0 -5.29395592e-23 -3.13102806e-22" />
+    <parent link="arm_base" />
+    <child link="arm_jlin_haut_gauche" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Frame jl_left_stop (dummy link + fixed joint) -->
+  <link name="arm_jl_left_stop">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="jl_left_stop_frame" type="fixed">
+    <origin xyz="0.0794853234 0.00931069078 0.0841823133" rpy="1.57079531 -2.65358979e-06 -3.14159265" />
+    <parent link="arm_jlin_haut_gauche" />
+    <child link="arm_jl_left_stop" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Link jlin_hockey -->
+  <link name="arm_jlin_hockey">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+    <!-- Part jlin_hockey_2 -->
+    <visual>
+      <origin xyz="0.157787 0.0348 -0.07292" rpy="-1.5708 -0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_hockey__2.stl" />
+      </geometry>
+      <material name="arm_jlin_hockey_2_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.157787 0.0348 -0.07292" rpy="-1.5708 -0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/jlin_hockey__2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint from jlin_haut_gauche to jlin_hockey -->
+  <joint name="r3_arm_j1_v5_jlin_2026_hockey" type="fixed">
+    <origin xyz="0.1979201 -0.355287 -1.83024078e-06" rpy="-1.57079367 -3.67319536e-06 1.57079265" />
+    <parent link="arm_jlin_haut_gauche" />
+    <child link="arm_jlin_hockey" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <!-- Link part_1 -->
+  <link name="arm_part_1">
+    <inertial>
+      <origin xyz="5.31664e-06 0.00460263 0.00435025289" rpy="0 0 0" />
+      <mass value="0.0494789" />
+      <inertia ixx="3.44001e-05" ixy="2.84e-10" ixz="-0" iyy="3.76567e-05" iyz="0" izz="3.99889e-06" />
+    </inertial>
+    <!-- Part part_5_4 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5__2.stl" />
+      </geometry>
+      <material name="arm_part_5_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_9_3 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_9.stl" />
+      </geometry>
+      <material name="arm_part_9_3_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_9.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_2_4 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2.stl" />
+      </geometry>
+      <material name="arm_part_2_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_4_3 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_4.stl" />
+      </geometry>
+      <material name="arm_part_4_3_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_4.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_8_4 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8.stl" />
+      </geometry>
+      <material name="arm_part_8_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_15 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__2.stl" />
+      </geometry>
+      <material name="arm_part_1_15_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_7_4 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7.stl" />
+      </geometry>
+      <material name="arm_part_7_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_3_4 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3.stl" />
+      </geometry>
+      <material name="arm_part_3_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_6_3 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_6.stl" />
+      </geometry>
+      <material name="arm_part_6_3_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 0.0271502529" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_6.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_4_4 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_4.stl" />
+      </geometry>
+      <material name="arm_part_4_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_4.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_1_16 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__2.stl" />
+      </geometry>
+      <material name="arm_part_1_16_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_1__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_6_4 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_6.stl" />
+      </geometry>
+      <material name="arm_part_6_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_6.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_8_5 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8.stl" />
+      </geometry>
+      <material name="arm_part_8_5_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_8.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_2_5 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2.stl" />
+      </geometry>
+      <material name="arm_part_2_5_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_7_5 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7.stl" />
+      </geometry>
+      <material name="arm_part_7_5_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_7.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_9_4 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_9.stl" />
+      </geometry>
+      <material name="arm_part_9_4_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_9.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_3_5 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3.stl" />
+      </geometry>
+      <material name="arm_part_3_5_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part part_5_5 -->
+    <visual>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5__2.stl" />
+      </geometry>
+      <material name="arm_part_5_5_material">
+        <color rgba="0.776471 0.756863 0.737255 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="1.0803e-08 0.00162001 -0.0184497471" rpy="1.5708 0 -3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_5__2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Joint from jlin_haut_gauche to part_1 -->
+  <joint name="JL_mimic" type="prismatic">
+    <origin xyz="0.221501311 -0.0405395469 0.0800720627" rpy="1.57079531 -2.65358979e-06 -3.14159265" />
+    <parent link="arm_jlin_haut_gauche" />
+    <child link="arm_part_1" />
+    <axis xyz="0 0 -1" />
+    <limit effort="10" velocity="10" lower="0" upper="0.3285" />
+    <mimic joint="JL" multiplier="1" />
+  </joint>
+  <!-- Joint from ak60_6_kv80_v3_0 to jlin_haut_gauche -->
+  <joint name="JL" type="prismatic">
+    <origin xyz="0.0794853112 -0.040539294 0.0800634401" rpy="-1.5708 -2.65358979e-06 -3.14159265" />
+    <parent link="arm_jlin_haut_gauche" />
+    <child link="arm_ak60_6_kv80_v3_0" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="0" upper="0.3285" />
+  </joint>
+  <!-- Joint from harmonic_body to ak60_6_kv80_v3_0 -->
+  <joint name="J1" type="revolute">
+    <origin xyz="-0.0767584174 -0.0953866823 0" rpy="-1.19244904e-21 1.13995277e-22 -8.59563931e-07" />
+    <parent link="arm_ak60_6_kv80_v3_0" />
+    <child link="arm_harmonic_body" />
+    <axis xyz="0 0 -1" />
+    <limit effort="10" velocity="10" lower="-3.14159265" upper="3.14159265" />
+  </joint>
+  <!-- Joint from coupling_8mm to harmonic_body -->
+  <joint name="J2" type="revolute">
+    <origin xyz="1.13869358e-06 -0.309999954 0.0175008226" rpy="-3.14159053 1.58821249e-06 2.49859843" />
+    <parent link="arm_harmonic_body" />
+    <child link="arm_coupling_8mm" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" lower="-3.14159265" upper="3.14159265" />
+  </joint>
+  <!-- Link bearing_od10_id6_ep3 -->
+  <link name="arm_bearing_od10_id6_ep3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+    <!-- Part retainer -->
+    <visual>
+      <origin xyz="-0.0532586 0 -0.0449982" rpy="3.14159 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/retainer.stl" />
+      </geometry>
+      <material name="arm_retainer_material">
+        <color rgba="0.87451 0.447059 0.317647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0532586 0 -0.0449982" rpy="3.14159 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/retainer.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_8 -->
+    <visual>
+      <origin xyz="-0.0547586 0 -0.0449982" rpy="-3.14159 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_8_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0547586 0 -0.0449982" rpy="-3.14159 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_9 -->
+    <visual>
+      <origin xyz="-0.0399586 0 -0.0449982" rpy="-3.14159 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_9_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0399586 0 -0.0449982" rpy="-3.14159 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_10 -->
+    <visual>
+      <origin xyz="0 -0 -0.0596271" rpy="3.14159 -0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_10_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0 -0.0596271" rpy="3.14159 -0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part middle_gear -->
+    <visual>
+      <origin xyz="-0.053259 -0 -0.0449982" rpy="-0 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/middle_gear.stl" />
+      </geometry>
+      <material name="arm_middle_gear_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.053259 -0 -0.0449982" rpy="-0 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/middle_gear.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_11 -->
+    <visual>
+      <origin xyz="-0.0315586 -0 -0.0449982" rpy="-0 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_11_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0315586 -0 -0.0449982" rpy="-0 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part 6mm_shaft___50_mm -->
+    <visual>
+      <origin xyz="0 -0 -0.0510779" rpy="3.14159 -0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/6mm_shaft___50_mm.stl" />
+      </geometry>
+      <material name="arm_6mm_shaft___50_mm_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0 -0.0510779" rpy="3.14159 -0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/6mm_shaft___50_mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_12 -->
+    <visual>
+      <origin xyz="0 -0 -0.0607308" rpy="0 0 3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_12_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0 -0.0607308" rpy="0 0 3.14159" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part carrier_2 -->
+    <visual>
+      <origin xyz="-0.0532586 -0 -0.0449982" rpy="-0 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/carrier__2.stl" />
+      </geometry>
+      <material name="arm_carrier_2_material">
+        <color rgba="0.596078 0.121569 0.67451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0532586 -0 -0.0449982" rpy="-0 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/carrier__2.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Link coupling_6mm -->
+  <link name="arm_coupling_6mm">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-09" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+    <!-- Part 6mm_shaft___50_mm_2 -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/6mm_shaft___50_mm__2.stl" />
+      </geometry>
+      <material name="arm_6mm_shaft___50_mm_2_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/6mm_shaft___50_mm__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ring_cap -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ring_cap.stl" />
+      </geometry>
+      <material name="arm_ring_cap_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ring_cap.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_13 -->
+    <visual>
+      <origin xyz="-0 -0 -0.0105" rpy="0 -0 -0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_13_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 -0.0105" rpy="0 -0 -0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bearing_od10_id6_ep3_14 -->
+    <visual>
+      <origin xyz="-0 -0 -0.0075" rpy="0 0 -0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+      <material name="arm_bearing_od10_id6_ep3_14_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 -0.0075" rpy="0 0 -0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bearing_od10_id6_ep3.stl" />
+      </geometry>
+    </collision>
+    <!-- Part mandibule_gauche -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mandibule_gauche.stl" />
+      </geometry>
+      <material name="arm_mandibule_gauche_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mandibule_gauche.stl" />
+      </geometry>
+    </collision>
+    <!-- Part outer_conic_race -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/outer_conic_race.stl" />
+      </geometry>
+      <material name="arm_outer_conic_race_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/outer_conic_race.stl" />
+      </geometry>
+    </collision>
+    <!-- Part ring_2 -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ring__2.stl" />
+      </geometry>
+      <material name="arm_ring_2_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/ring__2.stl" />
+      </geometry>
+    </collision>
+    <!-- Part output_pince -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/output_pince.stl" />
+      </geometry>
+      <material name="arm_output_pince_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 -1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/output_pince.stl" />
+      </geometry>
+    </collision>
+    <!-- Part coupling_6mm -->
+    <visual>
+      <origin xyz="-0 0 0.00891248" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupling_6mm.stl" />
+      </geometry>
+      <material name="arm_coupling_6mm_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 0 0.00891248" rpy="-0 -0 1.5708" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupling_6mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part mandibule_droit -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mandibule_droit.stl" />
+      </geometry>
+      <material name="arm_mandibule_droit_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/mandibule_droit.stl" />
+      </geometry>
+    </collision>
+    <!-- Part conic_cage -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/conic_cage.stl" />
+      </geometry>
+      <material name="arm_conic_cage_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/conic_cage.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bague_6mm -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bague_6mm.stl" />
+      </geometry>
+      <material name="arm_bague_6mm_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bague_6mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part thrust_spacer -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/thrust_spacer.stl" />
+      </geometry>
+      <material name="arm_thrust_spacer_material">
+        <color rgba="0.768627 0.886275 0.952941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/thrust_spacer.stl" />
+      </geometry>
+    </collision>
+    <!-- Part enveloppe_machoir_bas -->
+    <visual>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/enveloppe_machoir_bas.stl" />
+      </geometry>
+      <material name="arm_enveloppe_machoir_bas_material">
+        <color rgba="0.498039 0.498039 0.498039 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0 -0 0.00891248" rpy="-0 0 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/enveloppe_machoir_bas.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Frame gripper_bottom_jaw (dummy link + fixed joint) -->
+  <link name="arm_gripper_bottom_jaw">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="gripper_bottom_jaw_frame" type="fixed">
+    <origin xyz="-0 -0 -0.1328" rpy="-1.5708 0 0" />
+    <parent link="arm_coupling_6mm" />
+    <child link="arm_gripper_bottom_jaw" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Link axe_pince -->
+  <link name="arm_axe_pince">
+    <inertial>
+      <origin xyz="-0.000104014 5.2e-11 -0.0486789" rpy="0 0 0" />
+      <mass value="0.14046" />
+      <inertia ixx="0.000123227" ixy="-0" ixz="4.962e-09" iyy="0.000123062" iyz="0" izz="8.20546e-06" />
+    </inertial>
+    <!-- Part part_20 -->
+    <visual>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_20.stl" />
+      </geometry>
+      <material name="arm_part_20_material">
+        <color rgba="0.917647 0.917647 0.917647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/part_20.stl" />
+      </geometry>
+    </collision>
+    <!-- Part coupler_10mm -->
+    <visual>
+      <origin xyz="0.0222576 -0.0517125 -0.0101" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupler_10mm.stl" />
+      </geometry>
+      <material name="arm_coupler_10mm_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 -0.0517125 -0.0101" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupler_10mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part output_worm -->
+    <visual>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/output_worm.stl" />
+      </geometry>
+      <material name="arm_output_worm_material">
+        <color rgba="0.231373 0.380392 0.705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/output_worm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part coupler_10mm_2 -->
+    <visual>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupler_10mm.stl" />
+      </geometry>
+      <material name="arm_coupler_10mm_2_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupler_10mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bracket_gauche -->
+    <visual>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bracket_gauche.stl" />
+      </geometry>
+      <material name="arm_bracket_gauche_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bracket_gauche.stl" />
+      </geometry>
+    </collision>
+    <!-- Part coupler_10mm_3 -->
+    <visual>
+      <origin xyz="0.0222576 -0.0517125 -0.0494483" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupler_10mm.stl" />
+      </geometry>
+      <material name="arm_coupler_10mm_3_material">
+        <color rgba="0.615686 0.811765 0.929412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 -0.0517125 -0.0494483" rpy="1.5708 1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/coupler_10mm.stl" />
+      </geometry>
+    </collision>
+    <!-- Part axe_pince -->
+    <visual>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/axe_pince.stl" />
+      </geometry>
+      <material name="arm_axe_pince_material">
+        <color rgba="0.647059 0.647059 0.647059 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/axe_pince.stl" />
+      </geometry>
+    </collision>
+    <!-- Part enveloppe_machoir_top -->
+    <visual>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/enveloppe_machoir_top.stl" />
+      </geometry>
+      <material name="arm_enveloppe_machoir_top_material">
+        <color rgba="0.980392 0.713725 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/enveloppe_machoir_top.stl" />
+      </geometry>
+    </collision>
+    <!-- Part bracket_droit -->
+    <visual>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bracket_droit.stl" />
+      </geometry>
+      <material name="arm_bracket_droit_material">
+        <color rgba="0.972549 0.529412 0.00392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.0222576 0.0517125 -0.0494483" rpy="-1.5708 -1.5708 0" />
+      <geometry>
+        <mesh filename="package://rover_description/urdf/arm/assets/bracket_droit.stl" />
+      </geometry>
+    </collision>
+  </link>
+  <!-- Frame gripper_top_jaw (dummy link + fixed joint) -->
+  <link name="arm_gripper_top_jaw">
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1e-9" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+  <joint name="gripper_top_jaw_frame" type="fixed">
+    <origin xyz="0.0222576 -0.0900613 -0.0493484" rpy="3.14159 -1.5708 0" />
+    <parent link="arm_axe_pince" />
+    <child link="arm_gripper_top_jaw" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <!-- Joint from coupling_6mm to axe_pince -->
+  <joint name="GRIPPER_CLOSE" type="revolute">
+    <origin xyz="0.0493483 -0.0225 -0.0428" rpy="1.5708 -0.00268022 1.5708" />
+    <parent link="arm_coupling_6mm" />
+    <child link="arm_axe_pince" />
+    <axis xyz="0 0 -1" />
+    <limit effort="10" velocity="10" lower="-1.16937" upper="0" />
+  </joint>
+  <!-- Joint from bearing_od10_id6_ep3 to coupling_6mm -->
+  <joint name="GRIPPER_ROT" type="continuous">
+    <origin xyz="-0.0612586 -0 -0.0449982" rpy="-1.5708 -1.43569 -1.5708" />
+    <parent link="arm_bearing_od10_id6_ep3" />
+    <child link="arm_coupling_6mm" />
+    <axis xyz="0 0 1" />
+    <limit effort="10" velocity="10" />
+  </joint>
+  <!-- Joint from coupling_8mm to bearing_od10_id6_ep3 -->
+  <joint name="GRIPPER_TILT" type="revolute">
+    <origin xyz="-0.253290273 -0.338074589 -0.0189972501" rpy="3.14158722 4.67985875e-06 0.927791281" />
+    <parent link="arm_coupling_8mm" />
+    <child link="arm_bearing_od10_id6_ep3" />
+    <axis xyz="0 0 -1" />
+    <limit effort="10" velocity="10" lower="-1.04719755" upper="1.22173048" />
+  </joint>
+</robot>
